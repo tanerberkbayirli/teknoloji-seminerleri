@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunum 2 — Sunucuların Belkemiği Linux</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #071311;
+      color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    .deck { position: relative; width: 100vw; height: 100vh; }
+
+    .slide {
+      position: absolute; inset: 0;
+      padding: 46px 64px 86px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
+
+    .bg-1 { background: radial-gradient(circle at 15% 20%, #10b981 0%, #047857 42%, #0f172a 100%); }
+    .bg-2 { background: radial-gradient(circle at 85% 20%, #06b6d4 0%, #0e7490 45%, #111827 100%); }
+    .bg-3 { background: radial-gradient(circle at 20% 80%, #f59e0b 0%, #b45309 45%, #1e1b4b 100%); }
+    .bg-4 { background: radial-gradient(circle at 80% 75%, #8b5cf6 0%, #5b21b6 48%, #0f172a 100%); }
+    .bg-5 { background: radial-gradient(circle at 15% 30%, #ec4899 0%, #9d174d 46%, #172554 100%); }
+    .bg-6 { background: radial-gradient(circle at 80% 25%, #22c55e 0%, #15803d 45%, #064e3b 100%); }
+    .bg-7 { background: radial-gradient(circle at 25% 25%, #3b82f6 0%, #1d4ed8 48%, #0f172a 100%); }
+
+    .left { display: flex; flex-direction: column; gap: 18px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.65rem, 2.9vw, 2.5rem); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(1rem, 1.3vw, 1.18rem); color: rgba(255, 255, 255, 0.9); line-height: 1.55; }
+
+    .bullets { list-style: none; display: grid; gap: 12px; }
+    .bullets li {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      padding: 13px 18px; border-radius: 14px;
+      font-size: clamp(0.9rem, 1.15vw, 1.04rem); line-height: 1.5;
+    }
+    .bullets li strong { color: #a7f3d0; }
+
+    .right {
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(16px);
+      border-radius: 26px; padding: 28px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      min-height: 360px;
+    }
+    .right svg { width: 100%; max-height: 62vh; height: auto; display: block; }
+
+    .flow { stroke-dasharray: 7 5; animation: dash 1.8s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .float { animation: flt 4s ease-in-out infinite; }
+    @keyframes flt { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .controls {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; z-index: 50;
+      background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px; border-radius: 999px;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .counter { font-size: 0.86rem; font-weight: 800; padding: 0 8px; color: #6ee7b7; }
+    .prog { position: fixed; top: 0; left: 0; height: 4px; background: #34d399; z-index: 60; transition: width 0.3s ease; }
+
+    .note-drawer {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      width: min(820px, 92vw);
+      background: rgba(15, 23, 42, 0.94); border: 1px solid #34d399;
+      color: #d1fae5; padding: 14px 20px; border-radius: 14px;
+      font-size: 0.92rem; line-height: 1.5; z-index: 45; display: none;
+    }
+    .note-drawer.open { display: block; }
+
+    @media (max-width: 900px) {
+      .slide { grid-template-columns: 1fr; padding: 26px 24px 84px; overflow-y: auto; }
+      .right { min-height: 220px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prog" id="prog"></div>
+
+  <div class="deck">
+    <!-- SLAYT 1: KAPAK -->
+    <section class="slide bg-1 active" data-note="Kernel yerine 'sistemin motoru', Repo yerine 'güvenli uygulama mağazası' ifadelerini kullan. Mars'taki uzay araçlarının bile Linux çalıştırdığını vurgula!">
+      <div class="left">
+        <span class="badge">🐧 Seminer 02 • 90–120 Dakika</span>
+        <h1>Sunucuların Belkemiği Linux: Sadece Sunuculara mı Uygun?</h1>
+        <p class="lead">Siyah ekranlı hacker efsanesini yıkıp Linux'un günlük ev, okul ve oyun bilgisayarlarında sunduğu hızı ve özgürlüğü keşfediyoruz.</p>
+        <ul class="bullets">
+          <li><strong>Dünyayı Çalıştırır:</strong> %90+ web sunucusu, TOP500 süper bilgisayar, Android, akıllı TV ve Mars uzay araçları.</li>
+          <li><strong>Dağıtım (Distro):</strong> Açık kaynaklı sistem motorunun üzerine kurulan farklı arayüz ve paketler.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <g class="float" text-anchor="middle">
+            <circle cx="210" cy="145" r="88" fill="rgba(52,211,153,0.22)" stroke="#6ee7b7" stroke-width="3" />
+            <text x="210" y="176" font-size="96">🐧</text>
+          </g>
+          <rect x="20" y="254" width="118" height="62" rx="14" fill="rgba(255,255,255,0.16)" />
+          <text x="79" y="282" text-anchor="middle" font-size="18" font-weight="800" fill="#6ee7b7">%90+</text>
+          <text x="79" y="302" text-anchor="middle" font-size="11" fill="#fff">Web Sunucusu</text>
+          <rect x="151" y="254" width="118" height="62" rx="14" fill="rgba(255,255,255,0.16)" />
+          <text x="210" y="282" text-anchor="middle" font-size="18" font-weight="800" fill="#fde047">%100</text>
+          <text x="210" y="302" text-anchor="middle" font-size="11" fill="#fff">Süper Bilgisayar</text>
+          <rect x="282" y="254" width="118" height="62" rx="14" fill="rgba(255,255,255,0.16)" />
+          <text x="341" y="282" text-anchor="middle" font-size="18" font-weight="800" fill="#38bdf8">Mars</text>
+          <text x="341" y="302" text-anchor="middle" font-size="11" fill="#fff">Uzay Araçları</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: NEDEN LINUX? -->
+    <section class="slide bg-2" data-note="Windows Görev Yöneticisi (4-5 GB RAM) ile Linux Mint Sistem Gözlemcisi (0.8-1 GB RAM) farkını vurgulamak salonda anında ikna edici etki yaratır.">
+      <div class="left">
+        <span class="badge">2. Bölüm • 20 Dakika</span>
+        <h2>Neden Linux? Somut 4 Kazanç</h2>
+        <ul class="bullets">
+          <li><strong>Eski PC'leri Canlandırır:</strong> 10 yıllık eski bir laptop bile telemetri yükü olmadan ilk günkü hızına döner.</li>
+          <li><strong>Daha Fazla Depolama:</strong> Temiz Windows 30–50 GB iken Linux sadece 8–15 GB yer kaplar.</li>
+          <li><strong>Oyunlarda FPS (Steam Proton):</strong> Kaynaklar oyuna aktarılır; özellikle AMD kartlarda daha yüksek ve stabil FPS.</li>
+          <li><strong>Sınırsız Özelleştirme:</strong> KDE, GNOME, Cinnamon — bilgisayarın patronu sensin!</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <text x="210" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#a5f3fc">BOŞTA KAYNAK KIYASLAMASI</text>
+          <text x="24" y="76" font-size="13" font-weight="700" fill="#fff">Boşta RAM Tüketimi</text>
+          <rect x="24" y="88" width="350" height="34" rx="10" fill="rgba(255,255,255,0.18)" />
+          <rect x="24" y="88" width="270" height="34" rx="10" fill="#f87171" />
+          <text x="302" y="110" font-size="12" font-weight="800" fill="#fff">4–5 GB</text>
+          <text x="36" y="110" font-size="12" font-weight="800" fill="#fff">Windows 11</text>
+
+          <rect x="24" y="132" width="350" height="34" rx="10" fill="rgba(255,255,255,0.18)" />
+          <rect x="24" y="132" width="76" height="34" rx="10" fill="#34d399" />
+          <text x="112" y="154" font-size="12" font-weight="800" fill="#6ee7b7">Linux Mint: ~0.8–1 GB</text>
+
+          <text x="24" y="206" font-size="13" font-weight="700" fill="#fff">Temiz Kurulum Disk Alanı</text>
+          <rect x="24" y="218" width="350" height="32" rx="10" fill="rgba(255,255,255,0.18)" />
+          <rect x="24" y="218" width="250" height="32" rx="10" fill="#fb923c" />
+          <text x="36" y="239" font-size="12" font-weight="800" fill="#fff">Windows: 30–50 GB</text>
+
+          <rect x="24" y="260" width="350" height="32" rx="10" fill="rgba(255,255,255,0.18)" />
+          <rect x="24" y="260" width="84" height="32" rx="10" fill="#10b981" />
+          <text x="118" y="281" font-size="12" font-weight="800" fill="#a7f3d0">Linux: 8–15 GB</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: TERMİNAL & EKSİLER -->
+    <section class="slide bg-3" data-note="Dürüstçe eksileri söylemek güveni artırır. Bu slayttan sonra 10-15 dk kahve molası!">
+      <div class="left">
+        <span class="badge">3. Bölüm • 15 Dakika • Sonrası Mola ☕</span>
+        <h2>Terminal Korkusu ve Dürüst Eksiler</h2>
+        <ul class="bullets">
+          <li><strong>Terminal Zorunlu Değil:</strong> Uygulama mağazası (Software Center) ile tıpkı telefon gibi tek tıkla kurulum yapılır.</li>
+          <li><strong>Rekabetçi Oyun Uyarısı:</strong> LoL (Vanguard), Valorant, Fortnite, EA FC gibi kernel anti-cheat oyunları çalışmaz.</li>
+          <li><strong>Sektörel Yazılımlar:</strong> Adobe Photoshop, Premiere Pro ve masaüstü MS Office doğrudan çalışmaz (yerine GIMP, Kdenlive, LibreOffice).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="24" width="372" height="126" rx="18" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="2" />
+          <text x="210" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#6ee7b7">✅ GÜVENLİ UYGULAMA MAĞAZASI</text>
+          <text x="210" y="92" text-anchor="middle" font-size="13" fill="#fff">Tek Tıkla Kur • Tek Tıkla Güncelle</text>
+          <text x="210" y="120" text-anchor="middle" font-size="12" fill="#d1fae5">Siyah ekran zorunluluğu tarih oldu!</text>
+
+          <rect x="24" y="174" width="372" height="132" rx="18" fill="rgba(239,68,68,0.22)" stroke="#f87171" stroke-width="2" />
+          <text x="210" y="210" text-anchor="middle" font-size="16" font-weight="800" fill="#fecaca">⚠️ KİMLERE UYGUN DEĞİL?</text>
+          <text x="210" y="242" text-anchor="middle" font-size="13" fill="#fff">• Valorant, LoL, Fortnite, EA FC (Anti-Cheat)</text>
+          <text x="210" y="270" text-anchor="middle" font-size="13" fill="#fff">• Adobe Photoshop / Premiere &amp; Masaüstü Office</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: EN İYİ 3 DAĞITIM -->
+    <section class="slide bg-4" data-note="Yüzlerce dağıtım arasında kafa karıştırmadan bu 3 net seçeneği ver: Mint, Ubuntu, Manjaro.">
+      <div class="left">
+        <span class="badge">4. Bölüm • 20 Dakika</span>
+        <h2>Yeni Başlayanlar İçin En İyi 3 Linux</h2>
+        <ul class="bullets">
+          <li><strong>1. Linux Mint:</strong> Windows'tan en yumuşak geçiş. Başlat menüsü ve görev çubuğu tanıdık, her şey kurulu gelir, çok hafif.</li>
+          <li><strong>2. Ubuntu:</strong> Dünyanın en popüler standardı. Dev topluluk ve Canonical desteğiyle her sorunun çözümü saniyeler içinde bulunur.</li>
+          <li><strong>3. Manjaro:</strong> Performans, güncellik ve oyun odaklı. Arch hızı + en güncel ekran kartı sürücüleri (Steam/Proton için harika).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <g font-weight="800">
+            <rect x="24" y="20" width="372" height="84" rx="16" fill="rgba(34,197,94,0.28)" stroke="#4ade80" stroke-width="2" />
+            <text x="52" y="56" font-size="18" fill="#86efac">🌿 1. Linux Mint</text>
+            <text x="52" y="82" font-size="12.5" font-weight="500" fill="#fff">Windows'a en yakın • En hafif &amp; sorunsuz başlangıç</text>
+
+            <rect x="24" y="122" width="372" height="84" rx="16" fill="rgba(249,115,22,0.28)" stroke="#fb923c" stroke-width="2" />
+            <text x="52" y="158" font-size="18" fill="#fed7aa">🟠 2. Ubuntu</text>
+            <text x="52" y="184" font-size="12.5" font-weight="500" fill="#fff">En büyük topluluk • Sunucu &amp; yazılım dünyasına köprü</text>
+
+            <rect x="24" y="224" width="372" height="84" rx="16" fill="rgba(20,184,166,0.28)" stroke="#2dd4bf" stroke-width="2" />
+            <text x="52" y="260" font-size="18" fill="#99f6e4">⚡ 3. Manjaro</text>
+            <text x="52" y="286" font-size="12.5" font-weight="500" fill="#fff">Arch hızı • En güncel sürücüler &amp; Steam/Proton oyun</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: WINDOWS'TAN KOPMADAN -->
+    <section class="slide bg-5" data-note="Verilerim silinir mi korkusunu tamamen bitir: Dual Boot ile iki sistem yan yana, Sanallaştırma ile pencere içinde sıfır risk!">
+      <div class="left">
+        <span class="badge">5. Bölüm • 15 Dakika</span>
+        <h2>Windows'tan Kopmak Zorunda Değilsin!</h2>
+        <ul class="bullets">
+          <li><strong>Dual Boot (Çift İşletim Sistemi):</strong> Açılışta seçim ekranı gelir — LoL/Valorant için Windows, günlük iş ve hız için Linux!</li>
+          <li><strong>Sanallaştırma (VirtualBox / VMware):</strong> Windows'u hiç bozmadan, tıpkı bir uygulama gibi pencere içinde sıfır riskle Linux çalıştır.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="90" y="20" width="240" height="58" rx="14" fill="rgba(255,255,255,0.18)" stroke="#fff" />
+          <text x="210" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">💻 PC Açılış Ekranı</text>
+          <path d="M160 80 L105 130" stroke="#fde047" stroke-width="3" class="flow" />
+          <path d="M260 80 L315 130" stroke="#34d399" stroke-width="3" class="flow" />
+          <rect x="20" y="132" width="175" height="106" rx="16" fill="rgba(59,130,246,0.32)" stroke="#60a5fa" stroke-width="2" />
+          <text x="107" y="172" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">🪟 Windows</text>
+          <text x="107" y="198" text-anchor="middle" font-size="11.5" fill="#dbeafe">Valorant / LoL / Adobe</text>
+          <rect x="225" y="132" width="175" height="106" rx="16" fill="rgba(16,185,129,0.32)" stroke="#34d399" stroke-width="2" />
+          <text x="312" y="172" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">🐧 Linux</text>
+          <text x="312" y="198" text-anchor="middle" font-size="11.5" fill="#d1fae5">Hız / İş / Özgürlük</text>
+          <rect x="44" y="262" width="332" height="44" rx="12" fill="rgba(255,255,255,0.14)" />
+          <text x="210" y="289" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef08a">Veya VirtualBox / VMware ile Pencere İçinde Dene!</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: KURULUM & KAYNAKLAR & DEMO -->
+    <section class="slide bg-6" data-note="10 dakikalık Live USB demosunda: Uygulama mağazasından program kur, masaüstü temasını saniyeler içinde değiştir ve RAM tüketimini canlı göster!">
+      <div class="left">
+        <span class="badge">6. Bölüm • 20 Dakika • 10 Dk Canlı Demo</span>
+        <h2>4 Adımda Kurulum &amp; Hayat Kurtaran Araçlar</h2>
+        <ul class="bullets">
+          <li><strong>4 Adım:</strong> ISO indir → USB'ye yazdır → USB'den başlat → <strong>Live Mode</strong> ile test et, beğenirsen "Kur"a bas.</li>
+          <li><strong>Ventoy:</strong> Tek USB'ye aynı anda Mint, Ubuntu ve Manjaro atıp hepsini sırayla dene!</li>
+          <li><strong>ProtonDB &amp; Linux Journey &amp; DistroWatch:</strong> Oyun uyumluluğu, oyunlaştırılmış öğrenme ve dağıtım kıyaslama.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="28" width="364" height="114" rx="18" fill="rgba(255,255,255,0.16)" stroke="#fde047" stroke-width="2" />
+          <text x="210" y="64" text-anchor="middle" font-size="17" font-weight="800" fill="#fef08a">🔌 VENTOY MUCİZESİ</text>
+          <text x="210" y="94" text-anchor="middle" font-size="13" fill="#fff">1 USB Bellek = Mint + Ubuntu + Manjaro</text>
+          <text x="210" y="120" text-anchor="middle" font-size="11.5" fill="#d1fae5">Formatlamadan kopyala-yapıştır ile canlı test!</text>
+
+          <rect x="28" y="168" width="364" height="134" rx="18" fill="rgba(15,23,42,0.6)" stroke="#6ee7b7" stroke-width="2" />
+          <text x="210" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#6ee7b7">🎬 CANLI DEMO (10 DK)</text>
+          <text x="210" y="236" text-anchor="middle" font-size="13" fill="#fff">1. Live USB Mint / Manjaro Açılışı</text>
+          <text x="210" y="260" text-anchor="middle" font-size="13" fill="#fff">2. Mağazadan Kurulum + Saniyede Tema Değişimi</text>
+          <text x="210" y="284" text-anchor="middle" font-size="13" fill="#fef08a">3. Canlı RAM Tüketimi Ekranı!</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <div class="note-drawer" id="noteDrawer"></div>
+
+  <div class="controls">
+    <a href="../index.html" class="ctrl-btn">← Ana Sayfa</a>
+    <button class="ctrl-btn" id="prevBtn" type="button">◀ Önceki</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="ctrl-btn" id="nextBtn" type="button">Sonraki ▶</button>
+    <button class="ctrl-btn" id="noteBtn" type="button">🎤 Not (N)</button>
+    <button class="ctrl-btn" id="fsBtn" type="button">⛶ Tam Ekran (F)</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const counter = document.getElementById("counter");
+    const prog = document.getElementById("prog");
+    const noteDrawer = document.getElementById("noteDrawer");
+    let idx = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      prog.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      noteDrawer.innerHTML = `<strong>🎤 Konuşmacı Notu:</strong> ${slides[idx].dataset.note || ""}`;
+    }
+    const next = () => { if (idx < slides.length - 1) { idx++; render(); } };
+    const prev = () => { if (idx > 0) { idx--; render(); } };
+
+    document.getElementById("nextBtn").onclick = next;
+    document.getElementById("prevBtn").onclick = prev;
+    document.getElementById("noteBtn").onclick = () => noteDrawer.classList.toggle("open");
+    document.getElementById("fsBtn").onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") next();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key.toLowerCase() === "n") noteDrawer.classList.toggle("open");
+      if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+    });
+    render();
+  </script>
+</body>
+</html>

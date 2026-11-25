@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunum 1 — Bitcoin ve Merkeziyetsiz Para Dünyası</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #090d16;
+      color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    .deck { position: relative; width: 100vw; height: 100vh; }
+
+    .slide {
+      position: absolute; inset: 0;
+      padding: 46px 64px 86px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
+
+    /* Colorful Vibrant Slide Themes */
+    .bg-1 { background: radial-gradient(circle at 15% 20%, #f59e0b 0%, #b45309 42%, #1e1b4b 100%); }
+    .bg-2 { background: radial-gradient(circle at 85% 20%, #ec4899 0%, #7e22ce 45%, #172554 100%); }
+    .bg-3 { background: radial-gradient(circle at 20% 80%, #10b981 0%, #0f766e 45%, #0f172a 100%); }
+    .bg-4 { background: radial-gradient(circle at 80% 75%, #3b82f6 0%, #4338ca 48%, #1e1b4b 100%); }
+    .bg-5 { background: radial-gradient(circle at 15% 30%, #f97316 0%, #be123c 48%, #1f1235 100%); }
+    .bg-6 { background: radial-gradient(circle at 80% 20%, #ef4444 0%, #991b1b 45%, #111827 100%); }
+    .bg-7 { background: radial-gradient(circle at 30% 20%, #06b6d4 0%, #2563eb 48%, #0f172a 100%); }
+
+    .left { display: flex; flex-direction: column; gap: 18px; z-index: 2; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(1rem, 1.35vw, 1.2rem); color: rgba(255, 255, 255, 0.9); line-height: 1.55; }
+
+    .bullets { list-style: none; display: grid; gap: 12px; }
+    .bullets li {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 14px 18px; border-radius: 14px;
+      font-size: clamp(0.92rem, 1.18vw, 1.06rem); line-height: 1.5;
+    }
+    .bullets li strong { color: #fef08a; }
+
+    .right {
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      min-height: 360px;
+    }
+    .right svg { width: 100%; max-height: 62vh; height: auto; display: block; }
+
+    .flow { stroke-dasharray: 7 5; animation: dash 1.8s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .float { animation: flt 4s ease-in-out infinite; }
+    @keyframes flt { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Bottom Controls */
+    .controls {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; z-index: 50;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px; border-radius: 999px;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      text-decoration: none;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .counter { font-size: 0.86rem; font-weight: 800; padding: 0 8px; color: #fde68a; }
+
+    .prog { position: fixed; top: 0; left: 0; height: 4px; background: #fde047; z-index: 60; transition: width 0.3s ease; }
+
+    .note-drawer {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      width: min(820px, 92vw);
+      background: rgba(15, 23, 42, 0.94); border: 1px solid #fbbf24;
+      color: #fef3c7; padding: 14px 20px; border-radius: 14px;
+      font-size: 0.92rem; line-height: 1.5; z-index: 45; display: none;
+    }
+    .note-drawer.open { display: block; }
+
+    @media (max-width: 900px) {
+      .slide { grid-template-columns: 1fr; padding: 26px 24px 84px; overflow-y: auto; }
+      .right { min-height: 220px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prog" id="prog"></div>
+
+  <div class="deck" id="deck">
+    <!-- SLAYT 1: KAPAK -->
+    <section class="slide bg-1 active" data-note="Seminerin başında mutlaka belirt: Burada anlatılanlar finansal okuryazarlık amaçlıdır, kesinlikle yatırım tavsiyesi değildir! 10.000 BTC pizza hikayesiyle salonu ısıt.">
+      <div class="left">
+        <span class="badge">₿ Seminer 01 • 90–120 Dakika</span>
+        <h1>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası</h1>
+        <p class="lead">Sıfır bilgi düzeyinden başlayarak paranın evrimini, blokzincir mantığını, cüzdan güvenliğini ve kripto dünyasının gerçeklerini keşfediyoruz.</p>
+        <ul class="bullets">
+          <li><strong>Hedef:</strong> Fiyat grafiği veya yatırım tavsiyesi değil — teknoloji ve para mantığı.</li>
+          <li><strong>Uyarı:</strong> Tüm içerik finansal okuryazarlık amaçlıdır (YTD).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="coinG" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="55%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </radialGradient>
+          </defs>
+          <circle cx="210" cy="170" r="130" fill="rgba(254,240,138,0.12)" stroke="rgba(255,255,255,0.28)" stroke-dasharray="8 6" class="flow" />
+          <g class="float">
+            <circle cx="210" cy="170" r="92" fill="url(#coinG)" stroke="#fef9c3" stroke-width="4" />
+            <text x="210" y="202" text-anchor="middle" font-size="108" font-weight="900" fill="#fff">₿</text>
+          </g>
+          <rect x="20" y="24" width="128" height="44" rx="12" fill="rgba(255,255,255,0.18)" />
+          <text x="84" y="51" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">21 Milyon Arz</text>
+          <rect x="272" y="272" width="128" height="44" rx="12" fill="rgba(255,255,255,0.18)" />
+          <text x="336" y="299" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2008 → Bugün</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: PARANIN EVRİMİ -->
+    <section class="slide bg-2" data-note="Günlük hayattan SWIFT bekleme süreleri ve enflasyon örnekleriyle başla. Çifte harcama sorununu 'arkadaşına fotoğraf atınca kopyası sende kalır' örneğiyle anlat.">
+      <div class="left">
+        <span class="badge">1. Bölüm • 15–20 Dakika</span>
+        <h2>Paranın Evrimi ve "Neden Kripto?"</h2>
+        <ul class="bullets">
+          <li><strong>Kısa Tarih:</strong> Takas → Altın → Kâğıt Para → Dijital Bankacılık.</li>
+          <li><strong>Mevcut Sistemin Sorunları:</strong> Enflasyon (sınırsız para basımı), aracı kurumlara bağımlılık (SWIFT bekleme), yüksek ücret ve sansür ihtimali.</li>
+          <li><strong>Temel Soru:</strong> Arada banka olmadan, internette kopyalanmadan değer gönderebilir miyiz? (<em>Çifte harcama sorunu</em>).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <g font-weight="800" fill="#fff" text-anchor="middle">
+            <rect x="30" y="24" width="360" height="58" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
+            <text x="210" y="59" font-size="16">🐚 Takas → 🪙 Altın (Kıtlık)</text>
+            <path d="M210 84 L210 106" stroke="#fde047" stroke-width="3" class="flow" />
+            <rect x="30" y="108" width="360" height="58" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
+            <text x="210" y="143" font-size="16">💵 Kâğıt Para &amp; Dijital Banka (Aracılar)</text>
+            <path d="M210 168 L210 190" stroke="#fde047" stroke-width="3" class="flow" />
+            <rect x="30" y="192" width="360" height="110" rx="18" fill="rgba(254,240,138,0.2)" stroke="#fde047" stroke-width="2" />
+            <text x="210" y="232" font-size="18" fill="#fef08a">⚡ 2008 Kırılması → Kripto</text>
+            <text x="210" y="262" font-size="13" fill="#fff">Aracısız • 7/24 • Sınır Tanımayan Değer</text>
+            <text x="210" y="284" font-size="12" fill="#e2e8f0">Çifte Harcama Probleminin Matematiksel Çözümü</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: BITCOIN & BLOKZİNCİR -->
+    <section class="slide bg-3" data-note="Hashrate, consensus gibi jargon yasak! Mahalledeki herkesin aynı anda tuttuğu şeffaf defter benzetmesini kullan; madencilerin muhasebeci ve güvenlik görevlisi olduğunu vurgula.">
+      <div class="left">
+        <span class="badge">2. Bölüm • 25–30 Dakika • En Kritik Bölüm</span>
+        <h2>Bitcoin ve Blokzincir Mantığı</h2>
+        <ul class="bullets">
+          <li><strong>Bitcoin Nedir?</strong> Satoshi Nakamoto'nun 2008 krizine tepkisi; 21 milyon sabit arzlı "Dijital Altın".</li>
+          <li><strong>Blokzincir Analojisi:</strong> Mahalledeki herkesin aynı anda not tuttuğu, şeffaf ve değiştirilemez ortak hesap defteri.</li>
+          <li><strong>Madencilik (Mining):</strong> Defteri koruyan küresel muhasebeciler ve güvenlik görevlileri; emek karşılığı BTC ödülü kazanır.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="18" width="176" height="150" rx="16" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.25)" />
+          <text x="104" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">MERKEZİ BANKA</text>
+          <line x1="104" y1="106" x2="54" y2="74" stroke="#94a3b8" stroke-width="2" />
+          <line x1="104" y1="106" x2="154" y2="74" stroke="#94a3b8" stroke-width="2" />
+          <line x1="104" y1="106" x2="54" y2="140" stroke="#94a3b8" stroke-width="2" />
+          <line x1="104" y1="106" x2="154" y2="140" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="104" cy="106" r="22" fill="#64748b" />
+          <text x="104" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">TEK MERKEZ</text>
+          <circle cx="54" cy="74" r="8" fill="#cbd5e1" /><circle cx="154" cy="74" r="8" fill="#cbd5e1" />
+          <circle cx="54" cy="140" r="8" fill="#cbd5e1" /><circle cx="154" cy="140" r="8" fill="#cbd5e1" />
+
+          <rect x="224" y="18" width="180" height="150" rx="16" fill="rgba(254,240,138,0.14)" stroke="#fde047" stroke-width="2" />
+          <text x="314" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">ORTAK DEFTER (P2P)</text>
+          <g stroke="#fde047" stroke-width="2" class="flow">
+            <line x1="264" y1="80" x2="314" y2="66" /><line x1="314" y1="66" x2="364" y2="82" />
+            <line x1="264" y1="80" x2="274" y2="138" /><line x1="274" y1="138" x2="354" y2="138" />
+            <line x1="354" y1="138" x2="364" y2="82" /><line x1="264" y1="80" x2="354" y2="138" />
+          </g>
+          <circle cx="264" cy="80" r="10" fill="#fbbf24" /><circle cx="314" cy="66" r="10" fill="#fbbf24" />
+          <circle cx="364" cy="82" r="10" fill="#fbbf24" /><circle cx="274" cy="138" r="10" fill="#fbbf24" />
+          <circle cx="354" cy="138" r="10" fill="#fbbf24" />
+
+          <rect x="20" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
+          <text x="75" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #1</text>
+          <text x="75" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Kilitli Kayıt</text>
+          <line x1="132" y1="242" x2="154" y2="242" stroke="#34d399" stroke-width="3" class="flow" />
+          <rect x="155" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
+          <text x="210" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #2</text>
+          <text x="210" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Zincire Bağlı</text>
+          <line x1="267" y1="242" x2="289" y2="242" stroke="#34d399" stroke-width="3" class="flow" />
+          <rect x="290" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
+          <text x="345" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #3</text>
+          <text x="345" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Değiştirilemez</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: ETHEREUM & WEB3 -->
+    <section class="slide bg-4" data-note="Otomat makinesi örneği akıllı sözleşmeyi 10 saniyede oturtur. Bu slayttan sonra 10-15 dakikalık kahve molası ver!">
+      <div class="left">
+        <span class="badge">3. Bölüm • 15–20 Dakika • Sonrası Kahve Molası ☕</span>
+        <h2>Altcoinler, Ethereum ve Web3 Ekosistemi</h2>
+        <ul class="bullets">
+          <li><strong>Altcoin:</strong> Bitcoin dışındaki tüm kripto paralar.</li>
+          <li><strong>Ethereum &amp; Akıllı Sözleşmeler:</strong> "Otomat makinesi" mantığı — parayı atarsın, şart sağlanırsa ürünü alırsın; kasiyere gerek yok.</li>
+          <li><strong>Stabil Coinler (USDT, USDC):</strong> Kripto dünyasının "doları"; fiyat oynaklığından korunma aracı.</li>
+          <li><strong>NFT &amp; DeFi:</strong> Dijital tapu ve bankasız finans dünyası.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="85" y="20" width="230" height="290" rx="24" fill="rgba(255,255,255,0.14)" stroke="#93c5fd" stroke-width="2.5" />
+          <text x="200" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#fef08a">AKILLI SÖZLEŞME OTOMATI</text>
+          <rect x="110" y="72" width="180" height="108" rx="12" fill="rgba(15,23,42,0.55)" stroke="#60a5fa" />
+          <text x="200" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#93c5fd">EĞER ödeme = 100 USDC</text>
+          <text x="200" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">→ Ürünü / Tapuyu Gönder</text>
+          <text x="200" y="160" text-anchor="middle" font-size="11" fill="#cbd5e1">(Noter / Kasiyer Yok!)</text>
+          <rect x="115" y="204" width="170" height="36" rx="10" fill="#3b82f6" />
+          <text x="200" y="227" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Otomatik &amp; 7/24 Çalışır</text>
+          <rect x="135" y="256" width="130" height="34" rx="8" fill="rgba(0,0,0,0.45)" />
+          <text x="200" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">🎁 Çıktı Hazır</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: CÜZDANLAR & BORSALAR -->
+    <section class="slide bg-5" data-note="Coinler USB'nin veya telefonun içinde değil, blokzincirde durur; cüzdan sadece o kasanın anahtarıdır! 12/24 kelimenin asla fotoğrafı çekilmez.">
+      <div class="left">
+        <span class="badge">4. Bölüm • 20 Dakika</span>
+        <h2>"Peki Bu Meret Nerede Duruyor?" Cüzdan &amp; Borsa</h2>
+        <ul class="bullets">
+          <li><strong>Borsalar (Paribu, BtcTurk, Binance):</strong> Bir döviz bürosu gibidir; kendi kişisel kasanız değildir.</li>
+          <li><strong>Sıcak vs. Soğuk Cüzdan:</strong> Mobil uygulamalar günlük cep cüzdanı; USB benzeri donanımlar çevrimdışı çelik kasadır.</li>
+          <li><strong>Altın Kural:</strong> <em>"Not your keys, not your coins"</em> — 12/24 kelimelik kurtarma ifadesi (Seed Phrase) hayati önemdedir.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <g text-anchor="middle" font-weight="800">
+            <rect x="24" y="24" width="372" height="78" rx="16" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)" />
+            <text x="210" y="56" font-size="16" fill="#fff">🏦 Borsa = Döviz Bürosu</text>
+            <text x="210" y="82" font-size="12" fill="#fecaca">Al-sat için pratik • Anahtar borsada</text>
+
+            <rect x="24" y="122" width="372" height="78" rx="16" fill="rgba(255,255,255,0.16)" stroke="#fde047" />
+            <text x="210" y="154" font-size="16" fill="#fef08a">📱 Sıcak Cüzdan = Cep Cüzdanı</text>
+            <text x="210" y="180" font-size="12" fill="#fff">İnternete bağlı • Günlük kullanım</text>
+
+            <rect x="24" y="220" width="372" height="84" rx="16" fill="rgba(16,185,129,0.25)" stroke="#34d399" stroke-width="2.5" />
+            <text x="210" y="254" font-size="17" fill="#a7f3d0">🔐 Soğuk Cüzdan = Çelik Kasa</text>
+            <text x="210" y="280" font-size="12" fill="#fff">Çevrimdışı USB Donanım + Kâğıtta 12/24 Kelime</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: GÜVENLİK & RİSK -->
+    <section class="slide bg-6" data-note="Telegram/WhatsApp 'tüyo' gruplarına dikkat çek. Borçla veya acil ihtiyaç parasıyla asla işlem yapılmaması gerektiğini net vurgula.">
+      <div class="left">
+        <span class="badge">5. Bölüm • 15–20 Dakika</span>
+        <h2>Dolandırıcılıklar, Oynaklık ve Risk Psikolojisi</h2>
+        <ul class="bullets">
+          <li><strong>Klasik Tuzaklar:</strong> Sahte airdrop'lar, "1 gönder 2 al" yalanı, Telegram/WhatsApp grupları ve sahte borsa linkleri (Phishing).</li>
+          <li><strong>Volatilite Gerçeği:</strong> %200 yükselebildiği gibi %50–70 de düşebilir.</li>
+          <li><strong>FOMO &amp; DYOR:</strong> Fırsatı kaçırma paniğiyle alma; kendi araştırmanı yap. <strong>Borçla asla işlem yapma!</strong></li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <text x="210" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#fef08a">⚠️ RİSK &amp; TUZAK RADARI</text>
+          <polyline points="35,230 95,120 145,210 215,75 280,255 345,140 390,175" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="215" cy="75" r="10" fill="#fde047" />
+          <text x="215" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">FOMO (Tepeden Alma!)</text>
+          <circle cx="280" cy="255" r="10" fill="#f87171" />
+          <text x="280" y="282" text-anchor="middle" font-size="12" font-weight="800" fill="#fecaca">Panik Satışı (%-60)</text>
+          <rect x="45" y="294" width="330" height="28" rx="8" fill="rgba(255,255,255,0.16)" />
+          <text x="210" y="313" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Kural: DYOR + Üzülmeyeceğin Bütçe + Sıfır Borç</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 7: CANLI DEMO & SORU-CEVAP -->
+    <section class="slide bg-7" data-note="Tarayıcıdan Mempool.space veya Etherscan aç! Gelecek 3 kesin soru: Devletler yasaklar mı? Fişi çekilebilir mi? Şimdi alınır mı?">
+      <div class="left">
+        <span class="badge">6. Bölüm • 15 Dakika • Final</span>
+        <h2>Canlı Blokzincir Demosu ve Soru-Cevap</h2>
+        <ul class="bullets">
+          <li><strong>Canlı Gösterim:</strong> <code>Mempool.space</code> veya <code>Etherscan</code> açarak tam şu saniye dünyada yapılan transferleri izliyoruz!</li>
+          <li><strong>En Çok Sorulan 3 Soru:</strong> "Devletler yasaklar mı?", "Bitcoin'in fişi çekilebilir mi?", "Şimdi alınır mı?"</li>
+          <li><strong>Son Söz:</strong> Önce teknolojiyi ve güvenliği öğren; kararı kendi risk bütçenle ver.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="34" width="364" height="252" rx="20" fill="rgba(15,23,42,0.72)" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="56" cy="58" r="6" fill="#f87171" /><circle cx="76" cy="58" r="6" fill="#fbbf24" /><circle cx="96" cy="58" r="6" fill="#34d399" />
+          <text x="210" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#7dd3fc">mempool.space — CANLI AĞ</text>
+          <rect x="52" y="92" width="90" height="90" rx="14" fill="#0284c7" class="float" />
+          <text x="97" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Blok #870k</text>
+          <text x="97" y="156" text-anchor="middle" font-size="10" fill="#bae6fd">3.412 İşlem</text>
+          <rect x="165" y="92" width="90" height="90" rx="14" fill="#0ea5e9" />
+          <text x="210" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Sıradaki</text>
+          <text x="210" y="156" text-anchor="middle" font-size="10" fill="#e0f2fe">~10 dk</text>
+          <rect x="278" y="92" width="90" height="90" rx="14" fill="#38bdf8" opacity="0.7" />
+          <text x="323" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Bekleyen</text>
+          <text x="323" y="156" text-anchor="middle" font-size="10" fill="#0f172a">Canlı Akış</text>
+          <text x="210" y="242" text-anchor="middle" font-size="16" font-weight="800" fill="#fef08a">🎤 Sorularınızı Alalım!</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <div class="note-drawer" id="noteDrawer"></div>
+
+  <div class="controls">
+    <a href="../index.html" class="ctrl-btn">← Ana Sayfa</a>
+    <button class="ctrl-btn" id="prevBtn" type="button">◀ Önceki</button>
+    <span class="counter" id="counter">1 / 7</span>
+    <button class="ctrl-btn" id="nextBtn" type="button">Sonraki ▶</button>
+    <button class="ctrl-btn" id="noteBtn" type="button">🎤 Not (N)</button>
+    <button class="ctrl-btn" id="fsBtn" type="button">⛶ Tam Ekran (F)</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const counter = document.getElementById("counter");
+    const prog = document.getElementById("prog");
+    const noteDrawer = document.getElementById("noteDrawer");
+    let idx = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      prog.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      noteDrawer.innerHTML = `<strong>🎤 Konuşmacı Notu:</strong> ${slides[idx].dataset.note || ""}`;
+    }
+    const next = () => { if (idx < slides.length - 1) { idx++; render(); } };
+    const prev = () => { if (idx > 0) { idx--; render(); } };
+
+    document.getElementById("nextBtn").onclick = next;
+    document.getElementById("prevBtn").onclick = prev;
+    document.getElementById("noteBtn").onclick = () => noteDrawer.classList.toggle("open");
+    document.getElementById("fsBtn").onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") next();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key.toLowerCase() === "n") noteDrawer.classList.toggle("open");
+      if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+    });
+    render();
+  </script>
+</body>
+</html>

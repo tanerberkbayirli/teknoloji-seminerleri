@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Seminerlik PowerPoint Sunum Taslağı ve Slayt Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --bg-mesh-1: rgba(245, 158, 11, 0.12);
+      --bg-mesh-2: rgba(16, 185, 129, 0.11);
+      --bg-mesh-3: rgba(99, 102, 241, 0.13);
+      --bg-mesh-4: rgba(14, 165, 233, 0.12);
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+
+      --c1: #d97706; --c1-2: #f59e0b; --c1-soft: #fef3c7; --c1-glow: rgba(245, 158, 11, 0.22);
+      --c2: #059669; --c2-2: #10b981; --c2-soft: #d1fae5; --c2-glow: rgba(16, 185, 129, 0.22);
+      --c3: #4f46e5; --c3-2: #818cf8; --c3-soft: #e0e7ff; --c3-glow: rgba(99, 102, 241, 0.24);
+      --c4: #0284c7; --c4-2: #38bdf8; --c4-soft: #e0f2fe; --c4-glow: rgba(14, 165, 233, 0.22);
+
+      --note-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      --note-border: #fcd34d;
+      --note-text: #78350f;
+      --note-strong: #92400e;
+      --shadow-sm: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 18px 40px -16px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 28px 60px -20px rgba(15, 23, 42, 0.18);
+      --radius: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --bg-mesh-1: rgba(245, 158, 11, 0.13);
+      --bg-mesh-2: rgba(16, 185, 129, 0.12);
+      --bg-mesh-3: rgba(99, 102, 241, 0.18);
+      --bg-mesh-4: rgba(56, 189, 248, 0.14);
+      --surface: #0f172a;
+      --surface-glass: rgba(15, 23, 42, 0.78);
+      --surface-soft: #172236;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+
+      --c1: #fbbf24; --c1-2: #f59e0b; --c1-soft: rgba(245, 158, 11, 0.14); --c1-glow: rgba(245, 158, 11, 0.28);
+      --c2: #34d399; --c2-2: #10b981; --c2-soft: rgba(16, 185, 129, 0.14); --c2-glow: rgba(16, 185, 129, 0.28);
+      --c3: #a5b4fc; --c3-2: #6366f1; --c3-soft: rgba(99, 102, 241, 0.16); --c3-glow: rgba(99, 102, 241, 0.3);
+      --c4: #38bdf8; --c4-2: #0ea5e9; --c4-soft: rgba(14, 165, 233, 0.15); --c4-glow: rgba(56, 189, 248, 0.28);
+
+      --note-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.11) 0%, rgba(217, 119, 6, 0.06) 100%);
+      --note-border: rgba(251, 191, 36, 0.35);
+      --note-text: #fde68a;
+      --note-strong: #fbbf24;
+      --shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    }
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Ambient Animated Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.85;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--bg-mesh-1); top: -110px; left: -80px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--bg-mesh-3); top: 120px; right: -120px; animation-delay: -5s; }
+    .orb-3 { width: 380px; height: 380px; background: var(--bg-mesh-2); bottom: 10%; left: 10%; animation-delay: -9s; }
+    .orb-4 { width: 380px; height: 380px; background: var(--bg-mesh-4); bottom: -80px; right: 12%; animation-delay: -13s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -24px) scale(1.06); }
+      100% { transform: translate(-22px, 26px) scale(0.96); }
+    }
+
+    /* Top Reading Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, var(--c1-2), var(--c2-2), var(--c3-2), var(--c4-2));
+      z-index: 999;
+      box-shadow: 0 0 12px var(--c3-glow);
+      transition: width 0.08s linear;
+    }
+
+    /* Glassmorphic Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1220px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800; font-size: 0.98rem; color: var(--text);
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #fff; padding: 4px 9px; border-radius: 8px;
+    }
+    [data-theme="dark"] .brand-badge {
+      background: linear-gradient(135deg, var(--c3-2), var(--c4-2));
+      color: #070b14;
+    }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    nav a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.84rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover { background: var(--surface-soft); color: var(--text); }
+    nav a.active {
+      background: var(--text); color: var(--surface);
+    }
+    .nav-tools { display: flex; align-items: center; gap: 6px; }
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tool-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero Section */
+    .hero { padding: 72px 0 42px; text-align: center; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 20px; box-shadow: var(--shadow-sm);
+      animation: fadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--c2-2);
+      box-shadow: 0 0 0 0 var(--c2-glow);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      line-height: 1.1; letter-spacing: -0.035em;
+      max-width: 860px; margin: 0 auto 18px;
+      animation: fadeUp 0.8s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(95deg, var(--c1-2), var(--c2-2), var(--c3-2), var(--c4-2));
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+    .hero p {
+      font-size: 1.07rem; color: var(--text-muted);
+      max-width: 720px; margin: 0 auto 38px;
+      animation: fadeUp 0.8s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 4 Seminar Index Cards */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+    @media (max-width: 980px) { .index-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .index-grid { grid-template-columns: 1fr; } }
+
+    .index-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-decoration: none;
+      color: var(--text);
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+    .index-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      opacity: 0.9;
+    }
+    .index-card.ic-1::before { background: linear-gradient(90deg, var(--c1), var(--c1-2)); }
+    .index-card.ic-2::before { background: linear-gradient(90deg, var(--c2), var(--c2-2)); }
+    .index-card.ic-3::before { background: linear-gradient(90deg, var(--c3), var(--c3-2)); }
+    .index-card.ic-4::before { background: linear-gradient(90deg, var(--c4), var(--c4-2)); }
+
+    .index-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lg);
+    }
+    .ic-1:hover { border-color: var(--c1-2); }
+    .ic-2:hover { border-color: var(--c2-2); }
+    .ic-3:hover { border-color: var(--c3-2); }
+    .ic-4:hover { border-color: var(--c4-2); }
+
+    .ic-icon {
+      font-size: 1.6rem;
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 5px 11px; border-radius: 999px; width: fit-content;
+    }
+    .p1 { background: var(--c1-soft); color: var(--c1); }
+    .p2 { background: var(--c2-soft); color: var(--c2); }
+    .p3 { background: var(--c3-soft); color: var(--c3); }
+    .p4 { background: var(--c4-soft); color: var(--c4); }
+
+    .index-card h3 { font-size: 1.02rem; line-height: 1.35; }
+    .index-card .meta {
+      font-size: 0.8rem; color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .index-card .arrow { transition: transform 0.25s ease; font-weight: 800; }
+    .index-card:hover .arrow { transform: translateX(4px); }
+
+    /* Seminar Deck Sections */
+    .deck-section {
+      padding: 68px 0 36px;
+      border-top: 1px solid var(--border);
+    }
+    .deck-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 18px; margin-bottom: 32px;
+    }
+    .deck-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      line-height: 1.18; letter-spacing: -0.025em; margin-top: 10px;
+      max-width: 780px;
+    }
+    .deck-meta {
+      font-size: 0.84rem; color: var(--text-muted); font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 9px 15px; border-radius: 12px; box-shadow: var(--shadow-sm);
+    }
+
+    /* Slide Cards & Scroll Reveal */
+    .slides-list { display: grid; gap: 26px; }
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+    .slide-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-top {
+      padding: 13px 24px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .slide-num {
+      font-size: 0.79rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .slide-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .d1 { background: var(--c1-2); } .d2 { background: var(--c2-2); }
+    .d3 { background: var(--c3-2); } .d4 { background: var(--c4-2); }
+
+    .slide-type {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 11px;
+      border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    .slide-canvas { padding: 30px 32px; }
+    @media (max-width: 640px) { .slide-canvas { padding: 22px 20px; } }
+    .slide-canvas h3 {
+      font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+      line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .slide-lead {
+      font-size: 0.98rem; color: var(--text-muted); margin-bottom: 18px;
+    }
+
+    /* Slide Grids */
+    .slide-cols { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px; align-items: center; }
+    .slide-cols-even { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .slide-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 840px) {
+      .slide-cols, .slide-cols-even, .slide-cols-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Bullets */
+    .slide-bullets { list-style: none; display: grid; gap: 11px; }
+    .slide-bullets li {
+      padding: 12px 16px; background: var(--surface-soft);
+      border-radius: 12px; font-size: 0.94rem;
+      border-left: 3.5px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+    .slide-bullets li:hover { transform: translateX(4px); }
+    .b1 li { border-left-color: var(--c1-2); }
+    .b2 li { border-left-color: var(--c2-2); }
+    .b3 li { border-left-color: var(--c3-2); }
+    .b4 li { border-left-color: var(--c4-2); }
+
+    /* Stat & Mini Cards */
+    .big-stat-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin: 16px 0 18px;
+    }
+    .stat-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 16px; text-align: center;
+      transition: transform 0.25s ease;
+    }
+    .stat-box:hover { transform: translateY(-3px); }
+    .stat-box .num { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.75rem; font-weight: 800; line-height: 1.15; margin-bottom: 5px; }
+    .stat-box .lbl { font-size: 0.82rem; color: var(--text-muted); }
+
+    .mini-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .mini-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .mini-card h4 { font-size: 1rem; margin-bottom: 7px; }
+    .mini-card p { font-size: 0.89rem; color: var(--text-muted); }
+
+    .quote-box {
+      padding: 18px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc; font-size: 0.96rem; font-weight: 600; margin: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .quote-box small {
+      display: block; margin-top: 6px; font-weight: 500; color: #94a3b8; font-size: 0.83rem;
+    }
+
+    /* Coffee Break Card */
+    .coffee-card {
+      border-radius: var(--radius);
+      padding: 22px 28px;
+      text-align: center;
+      border: 2px dashed var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+    .coffee-1 { background: var(--c1-soft); border-color: var(--c1-2); }
+    .coffee-2 { background: var(--c2-soft); border-color: var(--c2-2); }
+    .coffee-3 { background: var(--c3-soft); border-color: var(--c3-2); }
+    .coffee-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .coffee-card p { font-size: 0.9rem; opacity: 0.88; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; }
+    table.ppt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.ppt-table th, table.ppt-table td {
+      padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    table.ppt-table tr:last-child td { border-bottom: none; }
+    table.ppt-table th { background: var(--surface-soft); font-weight: 700; }
+
+    /* SVG Illustration Frame + SVG Animations */
+    .svg-frame {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .svg-frame svg { width: 100%; height: auto; display: block; }
+
+    .svg-flow {
+      stroke-dasharray: 6 5;
+      animation: dashFlow 1.8s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -22; }
+    }
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes svgPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.06); }
+    }
+    .svg-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ringBreath 4s ease-in-out infinite;
+    }
+    @keyframes ringBreath {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Speaker Notes Strip */
+    .speaker-note {
+      background: var(--note-bg);
+      border-top: 1px dashed var(--note-border);
+      padding: 15px 28px;
+      font-size: 0.88rem;
+      color: var(--note-text);
+      transition: all 0.25s ease;
+    }
+    .speaker-note strong { color: var(--note-strong); }
+    body.hide-notes .speaker-note { display: none; }
+
+    /* PPT Launch Banner at Bottom of Each Seminar */
+    .ppt-launch {
+      margin-top: 26px;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+    .ppt-launch h4 { font-size: 1.12rem; margin-bottom: 4px; }
+    .ppt-launch p { font-size: 0.88rem; opacity: 0.9; }
+    .ppt-launch.l1 { background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #b45309 100%); }
+    .ppt-launch.l2 { background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%); }
+    .ppt-launch.l3 { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #4338ca 100%); }
+    .ppt-launch.l4 { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #0369a1 100%); }
+    .ppt-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ffffff; color: #0f172a;
+      text-decoration: none; font-weight: 800; font-size: 0.92rem;
+      padding: 12px 22px; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ppt-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
+
+    /* Back to Top */
+    #topBtn {
+      position: fixed; bottom: 24px; right: 24px; z-index: 90;
+      width: 44px; height: 44px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 1.1rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none; transform: translateY(12px);
+      transition: all 0.25s ease;
+    }
+    #topBtn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #topBtn:hover { transform: translateY(-3px); }
+
+    footer {
+      margin-top: 72px; padding: 40px 24px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--text-muted); font-size: 0.88rem;
+    }
+
+    @media print {
+      .ambient-bg, header, #scrollProgress, #topBtn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .slide-card { break-inside: avoid; box-shadow: none; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">PPT STUDIO</span>
+        <span>4 Seminerlik Sunum Rehberi</span>
+      </a>
+      <nav id="mainNav">
+        <a href="#seminer-1">1. Kripto</a>
+        <a href="#seminer-2">2. Linux</a>
+        <a href="#seminer-3">3. Yapay Zeka</a>
+        <a href="#seminer-4">4. Siber Güvenlik</a>
+      </nav>
+      <div class="nav-tools">
+        <button id="notesToggle" class="tool-btn" type="button" title="Konuşmacı notlarını gizle veya göster">🎤 Notlar: Açık</button>
+        <button id="themeToggle" class="tool-btn" type="button" title="Açık / Koyu tema">🌙 Koyu</button>
+        <button onclick="window.print()" class="tool-btn" type="button" title="PDF olarak yazdır">🖨️ PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        PowerPoint'e Birebir Dönüştürülebilir • Slayt + Özel Görsel + Konuşmacı Notu
+      </div>
+      <h1>4 Canlı Seminer İçin <span class="grad">Görsel Sunum Taslağı</span> ve Sahne Rehberi</h1>
+      <p>
+        Sıfır bilgi düzeyindeki dinleyiciyi ilk dakikadan yakalayan, jargon yerine akılda kalıcı benzetmelerle
+        kurulmuş 4 tam seminer akışı. Üst menüden <strong>Konuşmacı Notlarını</strong> tek tıkla gizleyip
+        saf slayt görünümüne geçebilir veya <strong>PDF</strong> olarak dışa aktarabilirsin.
+      </p>
+
+      <div class="index-grid">
+        <a href="#seminer-1" class="index-card ic-1">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill p1">Seminer 01</span>
+            <span class="ic-icon p1">₿</span>
+          </div>
+          <h3>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası</h3>
+          <div class="meta"><span>90–120 dk • 6 Bölüm + Demo</span><span class="arrow">→</span></div>
+        </a>
+
+        <a href="#seminer-2" class="index-card ic-2">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill p2">Seminer 02</span>
+            <span class="ic-icon p2">🐧</span>
+          </div>
+          <h3>Sunucuların Belkemiği Linux: Sadece Sunuculara mı Uygun?</h3>
+          <div class="meta"><span>90–120 dk • Mint/Ubuntu/Manjaro</span><span class="arrow">→</span></div>
+        </a>
+
+        <a href="#seminer-3" class="index-card ic-3">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill p3">Seminer 03</span>
+            <span class="ic-icon p3">⚡</span>
+          </div>
+          <h3>Üretken Yapay Zeka: Prompt Değil, Üretkenlik</h3>
+          <div class="meta"><span>105–120 dk • Ajanlar &amp; 3 Demo</span><span class="arrow">→</span></div>
+        </a>
+
+        <a href="#seminer-4" class="index-card ic-4">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill p4">Seminer 04</span>
+            <span class="ic-icon p4">🛡️</span>
+          </div>
+          <h3>Herkes İçin Siber Güvenlik ve Dijital Mahremiyet</h3>
+          <div class="meta"><span>7 Slayt • %99,9 Güvenli Alan</span><span class="arrow">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SEMINER 1: BITCOIN & KRIPTO                                  -->
+    <!-- ============================================================ -->
+    <section id="seminer-1" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p1">Seminer 01 • Sıfır Bilgi Düzeyi • 90–120 Dakika</span>
+          <h2>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası: Kripto Para Semineri</h2>
+        </div>
+        <div class="deck-meta">⏱️ 6 Bölüm + Kahve Molası • Canlı Blokzincir Demosu</div>
+      </div>
+
+      <div class="slides-list">
+        <!-- 1.1 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 1. Bölüm — Paranın Evrimi ve "Neden Kripto?"</span>
+            <span class="slide-type">⏱️ 15–20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Teknik Terimlerden Önce Temel Problem: Para Nasıl Değişti?</h3>
+            <p class="slide-lead">
+              Takas → Altın → Kâğıt Para → Dijital Bankacılık. Peki dijitalleşen dünyada paramız neden hâlâ
+              eski kurallara ve aracı kurumlara bağlı?
+            </p>
+            <ul class="slide-bullets b1">
+              <li><strong>Mevcut Sistemin 4 Sorunu:</strong> Enflasyon (paranın sınırsız basılabilmesi), aracı kurumlara bağımlılık (bankalar, SWIFT bekleme süreleri), yüksek transfer ücretleri ve sansür / hesap dondurma ihtimali.</li>
+              <li><strong>Çifte Harcama Sorunu:</strong> Bir fotoğrafı arkadaşınıza gönderince kopyası sizde kalır; peki internette kopyalanmadan değer göndermek nasıl mümkün olur?</li>
+              <li><strong>Seminerin Temel Sorusu:</strong> <em>"Arada bir banka olmadan, internet üzerinden birbirimize güvenli bir şekilde değer gönderebilir miyiz?"</em></li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu &amp; Zorunlu Uyarı:</strong> Seminerin en başında mutlaka belirt: <em>"Burada anlatılanlar finansal okuryazarlık amaçlıdır, kesinlikle yatırım tavsiyesi değildir."</em> Jargon kullanmadan, günlük hayattan SWIFT gecikmesi ve enflasyon örnekleriyle başla.
+          </div>
+        </article>
+
+        <!-- 1.2 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 2. Bölüm — Bitcoin ve Blokzincir (Blockchain) Mantığı</span>
+            <span class="slide-type">⏱️ 25–30 Dakika • En Kritik Bölüm</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols">
+              <div>
+                <h3>Dijital Altın ve Şeffaf Ortak Hesap Defteri</h3>
+                <ul class="slide-bullets b1">
+                  <li><strong>Bitcoin Nedir?</strong> Satoshi Nakamoto'nun 2008 küresel finansal krizine tepkisi. Sadece <strong>21 milyon adet</strong> ile sınırlı arz ve "Dijital Altın" kavramı.</li>
+                  <li><strong>Blokzincir Analojisi:</strong> Mahalledeki herkesin aynı anda not tuttuğu, şeffaf ve kimsenin gizlice sayfasını yırtamadığı ortak hesap defteri (ortak Excel dosyası).</li>
+                  <li><strong>Merkeziyetsizlik &amp; Madencilik:</strong> Bu defteri tek bir patron değil; "muhasebeci ve güvenlik görevlisi" gibi çalışan madenciler korur ve emeklerinin karşılığında Bitcoin ödülü kazanır.</li>
+                </ul>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 430 235" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="btcG" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fbbf24" />
+                      <stop offset="100%" stop-color="#d97706" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="10" y="12" width="182" height="140" rx="14" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <text x="101" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">MERKEZİ (BANKA)</text>
+                  <line x1="101" y1="92" x2="50" y2="62" stroke="#94a3b8" stroke-width="1.5" />
+                  <line x1="101" y1="92" x2="152" y2="62" stroke="#94a3b8" stroke-width="1.5" />
+                  <line x1="101" y1="92" x2="50" y2="124" stroke="#94a3b8" stroke-width="1.5" />
+                  <line x1="101" y1="92" x2="152" y2="124" stroke="#94a3b8" stroke-width="1.5" />
+                  <circle cx="101" cy="92" r="19" fill="#475569" />
+                  <text x="101" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">MERKEZ</text>
+                  <circle cx="50" cy="62" r="7" fill="#94a3b8" /><circle cx="152" cy="62" r="7" fill="#94a3b8" />
+                  <circle cx="50" cy="124" r="7" fill="#94a3b8" /><circle cx="152" cy="124" r="7" fill="#94a3b8" />
+
+                  <rect x="238" y="12" width="182" height="140" rx="14" fill="var(--surface)" stroke="#f59e0b" stroke-width="1.6" />
+                  <text x="329" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">ORTAK DEFTER (P2P)</text>
+                  <g stroke="#f59e0b" stroke-width="1.5" class="svg-flow">
+                    <line x1="276" y1="68" x2="329" y2="56" /><line x1="329" y1="56" x2="382" y2="72" />
+                    <line x1="276" y1="68" x2="288" y2="124" /><line x1="288" y1="124" x2="372" y2="124" />
+                    <line x1="372" y1="124" x2="382" y2="72" /><line x1="276" y1="68" x2="372" y2="124" />
+                    <line x1="329" y1="56" x2="288" y2="124" />
+                  </g>
+                  <circle class="svg-pulse" cx="276" cy="68" r="8.5" fill="url(#btcG)" />
+                  <circle class="svg-pulse" cx="329" cy="56" r="8.5" fill="url(#btcG)" />
+                  <circle class="svg-pulse" cx="382" cy="72" r="8.5" fill="url(#btcG)" />
+                  <circle class="svg-pulse" cx="288" cy="124" r="8.5" fill="url(#btcG)" />
+                  <circle class="svg-pulse" cx="372" cy="124" r="8.5" fill="url(#btcG)" />
+
+                  <!-- Mini Blockchain Strip -->
+                  <rect x="22" y="172" width="108" height="48" rx="10" fill="url(#btcG)" />
+                  <text x="76" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #1</text>
+                  <text x="76" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">21M Sabit Arz</text>
+                  <line x1="130" y1="196" x2="161" y2="196" stroke="#f59e0b" stroke-width="2.5" class="svg-flow" />
+                  <rect x="161" y="172" width="108" height="48" rx="10" fill="url(#btcG)" opacity="0.9" />
+                  <text x="215" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #2</text>
+                  <text x="215" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">Değiştirilemez</text>
+                  <line x1="269" y1="196" x2="300" y2="196" stroke="#f59e0b" stroke-width="2.5" class="svg-flow" />
+                  <rect x="300" y="172" width="108" height="48" rx="10" fill="url(#btcG)" opacity="0.8" />
+                  <text x="354" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #3</text>
+                  <text x="354" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">Herkese Açık</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> <em>Hashrate, consensus, nonce</em> gibi teknik jargona girme! "İşlem gücü", "ortak onay", "dijital noter" gibi Türkçe benzetmelerle anlat. 10.000 BTC'ye alınan 2 pizza hikayesini bu bölümde ara espri olarak kullanabilirsin.
+          </div>
+        </article>
+
+        <!-- 1.3 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 3. Bölüm — Altcoinler, Ethereum ve Web3 Ekosistemi</span>
+            <span class="slide-type">⏱️ 15–20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Bitcoin Dışındaki Dünya Ne İşe Yarıyor?</h3>
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>🪙 Altcoin &amp; Ethereum (Otomat Makinesi)</h4>
+                <p><strong>Altcoin:</strong> Bitcoin dışındaki tüm kripto paralar. <strong>Ethereum &amp; Akıllı Sözleşmeler:</strong> Tıpkı bir otomat makinesi gibidir — parayı atarsın, şart sağlanırsa ürünü alırsın; kasiyere veya notere gerek yoktur.</p>
+              </div>
+              <div class="mini-card">
+                <h4>💵 Stabil Coin, NFT ve DeFi (Kısaca)</h4>
+                <p><strong>Stabil Coin (USDT, USDC):</strong> Kripto dünyasının "doları"; fiyat oynaklığından korunma aracı.<br /><strong>NFT:</strong> Dijital tapu. <strong>DeFi:</strong> Banka şubesi olmadan çalışan finans.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Bu bölümde detaya boğulma; özellikle "otomat makinesi" benzetmesi akıllı sözleşmeyi 10 saniyede herkesin zihninde oturtur.
+          </div>
+        </article>
+
+        <!-- Coffee Break 1 -->
+        <div class="coffee-card coffee-1 reveal">
+          <h3>☕ 10–15 Dakikalık Kahve Molası</h3>
+          <p>İlk 3 bölümdeki kavramsal temelin sindirilmesi ve katılımcı sorularının demlenmesi için ideal ara.</p>
+        </div>
+
+        <!-- 1.4 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 4. Bölüm — Pratik Kullanım: Cüzdanlar ve Borsalar</span>
+            <span class="slide-type">⏱️ 20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>"Peki Bu Meret Nerede Duruyor?"</h3>
+            <div class="slide-cols">
+              <div class="slide-bullets b1">
+                <li><strong>🏦 Kripto Borsaları (Paribu, BtcTurk, Binance):</strong> <em>"Burası bir döviz bürosu gibidir, kendi kişisel kasanız değildir"</em> vurgusu.</li>
+                <li><strong>📱 Sıcak vs. Soğuk Cüzdan:</strong> Sıcak cüzdan (mobil/tarayıcı) günlük cep cüzdanı; Soğuk cüzdan (USB benzeri donanım) çevrimdışı çelik kasadır.</li>
+                <li><strong>🔑 Altın Kural:</strong> <em>"Not your keys, not your coins"</em> (Anahtar sende değilse para senin değildir). 12/24 kelimelik kurtarma ifadesini (Seed Phrase) sadece kâğıda yaz!</li>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg">
+                  <text x="210" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">KRİPTO SAKLAMA HİYERARŞİSİ</text>
+                  <rect x="16" y="42" width="114" height="118" rx="12" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <text x="73" y="74" text-anchor="middle" font-size="22">🏦</text>
+                  <text x="73" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Borsa</text>
+                  <text x="73" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Döviz Bürosu</text>
+                  <text x="73" y="135" text-anchor="middle" font-size="8.5" fill="#dc2626">Anahtar Sende Değil</text>
+
+                  <path d="M132 100 L150 100" stroke="#f59e0b" stroke-width="2" class="svg-flow" />
+
+                  <rect x="153" y="42" width="114" height="118" rx="12" fill="var(--surface)" stroke="#f59e0b" />
+                  <text x="210" y="74" text-anchor="middle" font-size="22">📱</text>
+                  <text x="210" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Sıcak Cüzdan</text>
+                  <text x="210" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Günlük Cep</text>
+                  <text x="210" y="135" text-anchor="middle" font-size="8.5" fill="#d97706">İnternete Bağlı</text>
+
+                  <path d="M269 100 L287 100" stroke="#10b981" stroke-width="2" class="svg-flow" />
+
+                  <rect x="290" y="42" width="114" height="118" rx="12" fill="var(--c1-soft)" stroke="#d97706" stroke-width="1.8" />
+                  <text x="347" y="74" text-anchor="middle" font-size="22">🔐</text>
+                  <text x="347" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Soğuk Cüzdan</text>
+                  <text x="347" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Çelik Kasa (USB)</text>
+                  <text x="347" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">Çevrimdışı Güvenlik</text>
+
+                  <text x="210" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--c1)">🔑 12/24 Kelime = Kasanın Tek Anahtarı (Asla Dijital Fotoğraf Çekme!)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Katılımcıların en çok yanıldığı nokta "coinler telefonumun veya USB'nin içinde duruyor" sanmasıdır. Kısaca açıkla: Coinler blokzincirde durur; cüzdan sadece o kasanın anahtarıdır!
+          </div>
+        </article>
+
+        <!-- 1.5 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 5. Bölüm — Güvenlik, Dolandırıcılıklar ve Risk Yönetimi</span>
+            <span class="slide-type">⏱️ 15–20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Yeni Başlayanların En Çok Para Kaybettiği Tuzaklar</h3>
+            <ul class="slide-bullets b1">
+              <li><strong>Klasik Dolandırıcılıklar:</strong> Sahte airdrop'lar, "Bana 1 gönder 2 göndereyim" tuzakları, Telegram/WhatsApp yatırım grupları ve sahte borsa linkleri (Phishing).</li>
+              <li><strong>Volatilite (Oynaklık) Gerçeği:</strong> Kripto paralar %200 yükselebildiği gibi, kısa sürede %50–70 de düşebilir.</li>
+              <li><strong>Yatırım Psikolojisi — FOMO &amp; DYOR:</strong> Fırsatı kaçırma paniğiyle (FOMO) tepe fiyattan alma; mutlaka kendi araştırmanı yap (DYOR). <strong>Borçla veya acil ihtiyaç parasıyla asla işlem yapma!</strong></li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Birisi size Telegram'da 'garanti 10 kat kazanç' diyorsa, tek garantisi sizin paranızın onun cebine gideceğidir" diyerek net bir uyarı bırak.
+          </div>
+        </article>
+
+        <!-- 1.6 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 6. Bölüm — Canlı Demo, Soru-Cevap ve Sunum İpuçları</span>
+            <span class="slide-type">⏱️ 15 Dakika • Kapanış</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Soyut Kavramı Somutlaştır: Canlı Blokzincir Turu</h3>
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>🌐 Ekranda Canlı Gösterim</h4>
+                <p>Tarayıcıdan <strong>Mempool.space</strong> veya <strong>Etherscan</strong> açarak tam o saniyede dünya genelinde gerçekleşen gerçek transferleri ve dolan blokları canlı izlet.</p>
+              </div>
+              <div class="mini-card">
+                <h4>❓ Salondan Kesin Gelecek 3 Soru</h4>
+                <p>1) "Devletler yasaklar mı?"<br />2) "Bitcoin'in fişi çekilebilir mi?"<br />3) "Peki şimdi alınır mı?"</p>
+              </div>
+            </div>
+            <div class="quote-box">
+              🎯 Sunum İpuçları (Sıfır Kitle İçin): Jargon Yasağı (gas fee yerine işlem ücreti de) • Başta ve sonda "Yatırım tavsiyesi değildir" uyarısı • Bolca günlük benzetme (altın, noter, ortak Excel, otomat makinesi).
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Şimdi alınır mı?" sorusuna hazır cevap: "Benim işim size ne alacağınızı değil, neyi neden incelemeniz gerektiğini göstermek. Önce teknolojiyi ve güvenliği öğrenin, kararı kendi risk bütçenizle verin."
+          </div>
+        </article>
+      </div>
+
+      <div class="ppt-launch l1 reveal">
+        <div>
+          <h4>📽️ Seminer 1 — Tam Ekran Renkli Sunum Hazır</h4>
+          <p>Sol tarafta başlık &amp; maddeler, sağ tarafta özel görseller • Klavye ok tuşları ve Tam Ekran (F) destekli.</p>
+        </div>
+        <a class="ppt-btn" href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener">Sunumu Yeni Sayfada Aç →</a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SEMINER 2: LINUX                                             -->
+    <!-- ============================================================ -->
+    <section id="seminer-2" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p2">Seminer 02 • Sıfır Bilgi Düzeyi • 90–120 Dakika</span>
+          <h2>Sunucuların Belkemiğini Oluşturan Linux Nedir: Sadece Sunuculara mı Uygun?</h2>
+        </div>
+        <div class="deck-meta">⏱️ 6 Bölüm + Kahve Molası • Mint, Ubuntu, Manjaro &amp; Live USB Demo</div>
+      </div>
+
+      <div class="slides-list">
+        <!-- 2.1 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 1. Bölüm — Görünmez Kahraman: Linux Nedir ve Nerelerde Kullanılır?</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>🐧 Sadece "Siyah Ekranlı Hacker İşletim Sistemi" Değil!</h3>
+            <div class="big-stat-row">
+              <div class="stat-box"><div class="num" style="color:var(--c2);">%90+</div><div class="lbl">İnternetteki Web Sunucuları</div></div>
+              <div class="stat-box"><div class="num" style="color:var(--c2);">%100</div><div class="lbl">En Hızlı 500 Süper Bilgisayar</div></div>
+              <div class="stat-box"><div class="num" style="color:var(--c2);">Her Yerde</div><div class="lbl">Android, Akıllı TV ve Mars Uzay Araçları</div></div>
+            </div>
+            <ul class="slide-bullets b2">
+              <li><strong>Sadece Sunuculara mı Uygun?</strong> Hayır! Sunucularda tercih edilmesinin sebebi (hız, güvenlik, çökmeme, ücretsiz olması) onu günlük ev ve ofis bilgisayarları için de mükemmel yapar.</li>
+              <li><strong>Dağıtım (Distro) Mantığı:</strong> Windows/macOS tek şirketin ürettiği tek tip sistemlerdir. Linux ise açık kaynaklı bir <em>sistem motorudur (çekirdek)</em>; farklı topluluklar bu motorun üzerine kendi arayüz ve araçlarını ekleyerek <strong>Linux Dağıtımları</strong> oluşturur.</li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Jargon yerine anlaşılır karşılıklar kullan: <em>Kernel</em> yerine "sistemin motoru", <em>Desktop Environment</em> yerine "masaüstü teması/arayüzü" de. Mars'taki uzay araçlarının bile Linux çalıştırdığını söylemek salonun ilgisini anında çeker!
+          </div>
+        </article>
+
+        <!-- 2.2 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 2. Bölüm — Neden Linux Kullanmalısın? Kazandırdıkları Neler?</span>
+            <span class="slide-type">⏱️ 20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols">
+              <div>
+                <h3>Günlük Kullanıcı İçin 4 Somut Kazanç</h3>
+                <ul class="slide-bullets b2">
+                  <li><strong>Eski Bilgisayarları Canlandırır:</strong> Windows'un arka plan telemetri, güncelleme ve servis yükü yoktur; 10 yıllık eski bir laptop bile ilk günkü hızına döner.</li>
+                  <li><strong>Daha Fazla Depolama:</strong> Temiz Windows 30–50 GB yer kaplarken, Linux 8–15 GB kaplar; diskin sana kalır.</li>
+                  <li><strong>Oyunlarda Daha Fazla FPS:</strong> Steam'in <strong>Proton</strong> teknolojisiyle Windows oyunlarının çoğu çalışır; özellikle AMD ekran kartlı sistemlerde daha yüksek ve stabil FPS alınabilir.</li>
+                  <li><strong>Sınırsız Özelleştirme:</strong> Başlat menüsü, animasyonlar, ikonlar ve masaüstü arayüzü (KDE, GNOME, Cinnamon) tamamen senin kontrolünde!</li>
+                </ul>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 420 225" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="lnxG" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#059669" />
+                      <stop offset="100%" stop-color="#34d399" />
+                    </linearGradient>
+                  </defs>
+                  <text x="210" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-muted)">BOŞTA KAYNAK TÜKETİMİ KIYASLAMASI</text>
+
+                  <text x="18" y="54" font-size="11" font-weight="700" fill="var(--text)">Boşta RAM Tüketimi</text>
+                  <rect x="18" y="64" width="265" height="24" rx="8" fill="#64748b" opacity="0.82" />
+                  <text x="292" y="80" font-size="10.5" font-weight="700" fill="var(--text-muted)">Win: ~4–5 GB</text>
+                  <rect x="18" y="94" width="66" height="24" rx="8" fill="url(#lnxG)" />
+                  <text x="92" y="110" font-size="10.5" font-weight="800" fill="var(--c2)">Linux Mint: ~0.8–1 GB</text>
+
+                  <text x="18" y="148" font-size="11" font-weight="700" fill="var(--text)">Temiz Kurulum Disk Alanı</text>
+                  <rect x="18" y="158" width="246" height="22" rx="8" fill="#94a3b8" opacity="0.8" />
+                  <text x="272" y="173" font-size="10.5" font-weight="700" fill="var(--text-muted)">Win: 30–50 GB</text>
+                  <rect x="18" y="186" width="76" height="22" rx="8" fill="url(#lnxG)" />
+                  <text x="102" y="201" font-size="10.5" font-weight="800" fill="var(--c2)">Linux: 8–15 GB</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> <strong>Sunum İpucu:</strong> Boştayken Windows Görev Yöneticisi'nin (4–5 GB RAM) ekran görüntüsü ile Linux Mint Sistem Gözlemcisi'nin (800 MB–1 GB RAM) ekran görüntüsünü slaytta yan yana koymak salonda anında ikna edici etki yaratır.
+          </div>
+        </article>
+
+        <!-- 2.3 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 3. Bölüm — "Siyah Ekrana Kod Yazmak Zorunda mıyım?" ve Zayıf Yönleri</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Terminal Korkusuna Son — ve Dürüst Eksiler</h3>
+            <div class="slide-cols-even">
+              <div class="mini-card" style="border-color: var(--c2-2); background: var(--c2-soft);">
+                <h4>✅ Terminal Artık Zorunluluk Değil</h4>
+                <p>Uygulama mağazaları (<strong>Software Center</strong> / güvenli uygulama mağazası) ve modern arayüzler sayesinde tıpkı telefon kullanır gibi tek tıkla her işinizi halledebilirsiniz. İlk başta Windows'tan biraz farklı gelse de alışınca hız ve kontrol getirisi çok yüksektir.</p>
+              </div>
+              <div class="mini-card">
+                <h4>⚠️ Kimlere Uygun Değil? (Dürüst Tablo)</h4>
+                <p><strong>Rekabetçi Online Oyunlar:</strong> League of Legends (Vanguard), Valorant, Fortnite, EA FC (FIFA) gibi kernel-level anti-cheat isteyen oyunlar Linux'ta çalışmaz.<br /><strong>Bazı Sektörel Programlar:</strong> Adobe Photoshop, Premiere Pro ve masaüstü MS Office doğrudan çalışmaz (alternatifler: GIMP, Kdenlive, LibreOffice).</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Eksileri dürüstçe söylemek güvenilirliğini tavan yaptırır. "Repo" demek yerine "güvenli uygulama mağazası" ifadesini kullan.
+          </div>
+        </article>
+
+        <!-- Coffee Break 2 -->
+        <div class="coffee-card coffee-2 reveal">
+          <h3>☕ 10–15 Dakikalık Kahve Molası</h3>
+          <p>İkinci yarıda en iyi 3 dağıtım, Windows'u silmeden geçiş yöntemleri ve Live USB canlı demo geliyor.</p>
+        </div>
+
+        <!-- 2.4 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 4. Bölüm — Yeni Başlayanlar İçin En İyi 3 Linux Önerisi</span>
+            <span class="slide-type">⏱️ 20 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Yüzlerce Dağıtım Arasında Kaybolma: Sadece Bu 3'ü Yeter!</h3>
+            <div class="slide-cols-3">
+              <div class="mini-card" style="border-top: 4px solid var(--c2-2);">
+                <h4>1. Linux Mint</h4>
+                <p><strong>Windows'tan En Yumuşak Geçiş.</strong> Başlat menüsü, görev çubuğu ve pencere yapısıyla en tanıdık arayüz. Kurulduğu an tarayıcı, ofis, medya ve sürücüler hazır gelir; çok hafif ve sorunsuzdur.</p>
+              </div>
+              <div class="mini-card" style="border-top: 4px solid var(--c2-2);">
+                <h4>2. Ubuntu</h4>
+                <p><strong>Dünyanın En Popüler Standardı.</strong> Bireysel kullanıcı ile sunucu/yazılım dünyası arasındaki en güçlü köprü. Dev topluluk ve Canonical desteği sayesinde her sorunun çözümü saniyeler içinde bulunur.</p>
+              </div>
+              <div class="mini-card" style="border-top: 4px solid var(--c2-2);">
+                <h4>3. Manjaro</h4>
+                <p><strong>Performans, Güncellik &amp; Oyun Odaklı.</strong> Arch Linux'un hızını karmaşık kurulum olmadan sunar. En güncel ekran kartı sürücülerini hızla aldığı için Steam/Proton oyun performansında öne çıkar.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Her bir dağıtımın temiz birer masaüstü ekran görüntüsünü PowerPoint slaytına yan yana koy. Dinleyici gözüyle görünce "aa bu bayağı şıkmış!" diyecek.
+          </div>
+        </article>
+
+        <!-- 2.5 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 5. Bölüm — Windows'tan Kopmak Zorunda Değilsiniz</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>"Ya Yapamazsam, Verilerim Silinirse?" Korkusuna 2 Güvenli Çözüm</h3>
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>🔀 Dual Boot (Çift İşletim Sistemi)</h4>
+                <p>Windows'un yanına Linux kurmaktır. Bilgisayar açılırken seçim ekranı gelir: LoL/Valorant oynayacaksan <strong>Windows</strong>'u, günlük iş/hız/özelleştirme istiyorsan <strong>Linux</strong>'u seçersin.</p>
+              </div>
+              <div class="mini-card">
+                <h4>🪟 Sanallaştırma (VirtualBox / VMware)</h4>
+                <p>Windows'u hiç bozmadan, tıpkı bir oyun veya tarayıcı açar gibi pencere içinde Linux çalıştırmaktır. Diski bölmeden sıfır riskle ödev veya deneme için idealdir.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Sanallaştırma konusunu meraklısı için derinleştirilebilecek bir alan olarak yüzeysel tut; asıl vurguyu "Windows'u silmek zorunda değilsin" rahatlığına yap.
+          </div>
+        </article>
+
+        <!-- 2.6 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 6. Bölüm — Nasıl Kurulur, Faydalı Kaynaklar ve Canlı Demo</span>
+            <span class="slide-type">⏱️ 20 Dakika • 10 Dk Live USB Demo</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols">
+              <div>
+                <h3>4 Adımda Kurulum &amp; 4 Ücretsiz Kaynak</h3>
+                <ul class="slide-bullets b2">
+                  <li><strong>4 Adım:</strong> ISO indir → USB'ye yazdır → USB'den başlat → <strong>Live Mode</strong> ile kurmadan test et, beğenirsen "Kur"a bas!</li>
+                  <li><strong>Ventoy:</strong> Tek USB içine aynı anda Mint, Ubuntu ve Manjaro ISO'larını atıp sırayla deneme aracı.</li>
+                  <li><strong>ProtonDB (protondb.com):</strong> Steam oyunlarının Linux uyumluluğunu (Platin, Altın vb.) önceden kontrol et.</li>
+                  <li><strong>Linux Journey &amp; DistroWatch:</strong> <code>linuxjourney.com</code> ile oyunlaştırılmış öğrenme; <code>distrowatch.com</code> ile kıyaslama.</li>
+                </ul>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+                  <text x="200" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">VENTOY + LIVE USB KURULUM AKIŞI</text>
+                  <rect x="20" y="42" width="108" height="122" rx="12" fill="var(--surface)" stroke="#10b981" stroke-width="1.6" />
+                  <text x="74" y="70" text-anchor="middle" font-size="22">🔌</text>
+                  <text x="74" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Tek Ventoy USB</text>
+                  <text x="74" y="116" text-anchor="middle" font-size="9" fill="var(--c2)">• Mint.iso</text>
+                  <text x="74" y="131" text-anchor="middle" font-size="9" fill="var(--c2)">• Ubuntu.iso</text>
+                  <text x="74" y="146" text-anchor="middle" font-size="9" fill="var(--c2)">• Manjaro.iso</text>
+
+                  <path d="M130 103 L156 103" stroke="#10b981" stroke-width="2.2" class="svg-flow" />
+
+                  <rect x="158" y="54" width="96" height="98" rx="12" fill="var(--c2-soft)" stroke="#059669" />
+                  <text x="206" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Live Mode</text>
+                  <text x="206" y="108" text-anchor="middle" font-size="9" fill="var(--text-muted)">Kurmadan</text>
+                  <text x="206" y="122" text-anchor="middle" font-size="9" fill="var(--text-muted)">Sıfır Riskle</text>
+                  <text x="206" y="136" text-anchor="middle" font-size="9" fill="var(--text-muted)">Test Et!</text>
+
+                  <path d="M256 103 L282 103" stroke="#10b981" stroke-width="2.2" class="svg-flow" />
+
+                  <rect x="284" y="54" width="96" height="98" rx="12" fill="#059669" />
+                  <text x="332" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Beğendin mi?</text>
+                  <text x="332" y="114" text-anchor="middle" font-size="9.5" fill="#d1fae5">15 Dakikada</text>
+                  <text x="332" y="130" text-anchor="middle" font-size="9.5" fill="#d1fae5">Kur veya Dual Boot</text>
+
+                  <text x="200" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--c2)">🎬 Canlı Demo: Mağazadan program kur • Temayı değiştir • RAM'i göster!</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Canlı demoda özellikle RAM monitörünü açıp "Bakın tarayıcı bile açıkken hâlâ ne kadar az bellek yiyor" demek kapanışta en güçlü etkiyi bırakır.
+          </div>
+        </article>
+      </div>
+
+      <div class="ppt-launch l2 reveal">
+        <div>
+          <h4>📽️ Seminer 2 — Linux Tam Ekran Renkli Sunum Hazır</h4>
+          <p>Sol tarafta başlık &amp; maddeler, sağ tarafta özel görseller • Klavye ok tuşları ve Tam Ekran (F) destekli.</p>
+        </div>
+        <a class="ppt-btn" href="sunumlar/seminer-2-linux.html" target="_blank" rel="noopener">Sunumu Yeni Sayfada Aç →</a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SEMINER 3: ÜRETKEN YAPAY ZEKA                                -->
+    <!-- ============================================================ -->
+    <section id="seminer-3" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p3">Seminer 03 • Üretken Yapay Zeka • 105–120 Dakika</span>
+          <h2>Sadece Prompt Eğitimi Değil, Bir Üretkenlik Eğitimi</h2>
+        </div>
+        <div class="deck-meta">⏱️ 6 Bölüm + Kahve Molası • Ajanlar, Paket Matematiği &amp; 3 Canlı Demo</div>
+      </div>
+
+      <div class="slides-list">
+        <!-- 3.1 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 1. Bölüm — Yapay Zeka Aslında Nedir?</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>"Sihirli Kutu" Algısını Yıkalım: Otomatik Tamamlama Makinesi</h3>
+            <ul class="slide-bullets b3">
+              <li><strong>Next-Token Prediction (Sonraki Kelime Tahmini):</strong> Telefon klavyesindeki kelime önerisinin milyarlarca kat gelişmiş hali. Yapay zeka "bilmez" veya "hissetmez"; eğitildiği metinlere bakarak bir sonraki en olası kelimeyi tahmin eder.</li>
+              <li><strong>Halüsinasyon Neden Olur?</strong> Kelime tahmin motoru olduğu için "Bilmiyorum" demek yerine cümleyi mantıklı bir olasılıkla tamamlamaya çalışır — bu yüzden bazen kendinden çok emin şekilde uydurur!</li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Telefon klavyesi örneğini salonda canlandır: "Klavyeye 'Bugün hava çok...' yazınca telefon 'güzel' öneriyor ya; işte büyük dil modelleri bunun trilyonlarca sayfa kitap okumuş versiyonudur. Bu mantığı anlayan, yapay zekanın neden bazen tarih veya kaynak uydurduğunu anında çözer."
+          </div>
+        </article>
+
+        <!-- 3.2 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 2. Bölüm — İki Farklı Karakter: ChatGPT Tarzı vs. Claude Tarzı</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Her Modelin Farklı Bir "Çalışma Arkadaşı" Karakteri Vardır</h3>
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>🪖 ChatGPT Tarzı (Emir Kulu / Asker)</h4>
+                <p>Ne dersen harfiyen yapar. Eksik veya mantıksız bir komut versen bile sorgulamadan uygulamaya çalışır. <strong>Hızlı taslak çıkarmak ve net talimatları uygulamak</strong> için idealdir.</p>
+              </div>
+              <div class="mini-card" style="border-color: var(--c3-2); background: var(--c3-soft);">
+                <h4>🤝 Claude Tarzı (İnisiyatif Alan Ortak)</h4>
+                <p>Sadece söyleneni yapmaz, niyetini anlar. Eksik bıraktığın yerleri mantık yürüterek doldurur, "Şunu da şöyle yapsak daha iyi olur" diyerek bağlamı genişletir. <strong>Yazı, analiz ve kodlamada</strong> daha doğal ve bütüncül sonuç verir.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Dinleyicilere şunu vurgula: "Tek bir modele aşık olmayın! Biri net emirleri hızla uygulayan asker gibi, diğeri ise 'abi burası eksik kalmış, şunu da ekleyelim' diyen inisiyatif sahibi iş ortağı gibidir."
+          </div>
+        </article>
+
+        <!-- 3.3 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 3. Bölüm — Neden Biri Anında Yazıyor, Diğeri Uzun Uzun Düşünüyor?</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols">
+              <div>
+                <h3>Standart Modeller vs. Akıl Yürütme (Reasoning)</h3>
+                <ul class="slide-bullets b3">
+                  <li><strong>⚡ Anında Tahmin (Standart):</strong> Enter'a bastığın an ilk kelimeyi üretmeye başlar. Hızlıdır ama karmaşık mantık ve çok adımlı planlamada ilk aklına geleni söylediği için hata yapabilir.</li>
+                  <li><strong>🧠 Önce Düşünen (o1, o3, Claude Thinking, Gemini Thinking):</strong> Cevabı yazmadan önce arka planda kendi kendine konuşur: <em>"Şöyle yaparsam hata olur, dur şu yolu deneyeyim"</em> diyerek kendini kontrol eder.</li>
+                </ul>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 410 200" xmlns="http://www.w3.org/2000/svg">
+                  <text x="205" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">REFLEKS vs. AKIL YÜRÜTME (REASONING)</text>
+                  <!-- Row 1 -->
+                  <rect x="14" y="42" width="84" height="44" rx="10" fill="var(--surface)" stroke="var(--border-strong)" />
+                  <text x="56" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Soru</text>
+                  <path d="M100 64 L298 64" stroke="#94a3b8" stroke-width="2" class="svg-flow" />
+                  <text x="199" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-muted)">⚡ Anında Tahmin (Refleks)</text>
+                  <rect x="302" y="42" width="94" height="44" rx="10" fill="#64748b" />
+                  <text x="349" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Hızlı Cevap</text>
+
+                  <!-- Row 2 -->
+                  <rect x="14" y="114" width="84" height="58" rx="10" fill="var(--surface)" stroke="#6366f1" stroke-width="1.5" />
+                  <text x="56" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Zor Problem</text>
+                  <path d="M100 143 L126 143" stroke="#6366f1" stroke-width="2.2" class="svg-flow" />
+                  <rect x="128" y="110" width="146" height="66" rx="12" fill="var(--c3-soft)" stroke="#4f46e5" stroke-width="1.6" />
+                  <text x="201" y="136" text-anchor="middle" font-size="10" font-weight="800" fill="var(--c3)">🧠 İç Düşünce Zinciri</text>
+                  <text x="201" y="153" text-anchor="middle" font-size="8.8" fill="var(--text-muted)">Dene → Hatayı Bul → Düzelt</text>
+                  <path d="M276 143 L300 143" stroke="#6366f1" stroke-width="2.2" class="svg-flow" />
+                  <rect x="302" y="114" width="94" height="58" rx="10" fill="#4f46e5" />
+                  <text x="349" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Doğrulanmış</text>
+                  <text x="349" y="155" text-anchor="middle" font-size="9.5" fill="#e0e7ff">Net Çözüm</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Standart model refleksle konuşan insan gibidir; Reasoning modeli ise önce müsvedde kâğıdına karalayıp kontrol ettikten sonra temiz cevabı veren mühendis gibidir."
+          </div>
+        </article>
+
+        <!-- 3.4 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 4. Bölüm — Sohbet Etmek vs. Ajan (Agent) Kullanmak</span>
+            <span class="slide-type">⏱️ 25 Dakika • Seminerin Kırılma Noktası</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Soru-Cevap Botundan Otonom İşçiye Geçiş</h3>
+            <div class="slide-cols-even" style="margin-bottom: 16px;">
+              <div class="mini-card">
+                <h4>💬 Sohbet (Chat) Modu</h4>
+                <p>Sen sorarsın, o metin verir. Kopyalayıp kendi bilgisayarına yapıştırmak, dosyayı düzenlemek, kodu çalıştırmak hâlâ senin işindir.</p>
+              </div>
+              <div class="mini-card" style="border-color: var(--c3-2); background: var(--c3-soft);">
+                <h4>🤖 Ajan (Agent) Modu</h4>
+                <p>Ona bir hedef verirsin; kendi kendine plan yapar, dosyalarını okur, internette araştırır, kodu yazar, hatayı görür ve düzeltir!</p>
+              </div>
+            </div>
+            <div class="slide-cols-3">
+              <div class="mini-card">
+                <h4>💻 Web Claude vs. Claude Code</h4>
+                <p>Web'deki Claude sadece konuşur. <strong>Claude Code</strong> ise doğrudan bilgisayarının terminaline girer; klasörlerini okur, onlarca dosyayı düzenler, testleri çalıştırır ve projeyi inşa eder.</p>
+              </div>
+              <div class="mini-card">
+                <h4>☁️ ChatGPT Codex</h4>
+                <p>OpenAI'ın bulut tabanlı yazılım/görev ajanı. Arka planda kendi sanal bilgisayarında çalışarak sana paralel işler üretir.</p>
+              </div>
+              <div class="mini-card">
+                <h4>🛠️ Hermes Agent &amp; Açık Kaynak</h4>
+                <p>Kendi bilgisayarında/sunucunda çalışan, farklı modelleri birbirine bağlayabilen ve tarayıcı, dosya sistemi, API gibi araçlarla doğrudan etkileşime giren otonom ajan mimarileri.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Seminerin en vurucu bölümü! Dinleyicilerin gözünün açılacağı yer burası: "Yapay zekayla sadece sohbet ediyorsanız bu teknolojinin hâlâ %20'sini kullanıyorsunuz. Asıl devrim, bilgisayarınıza dokunup işi baştan sona bitiren ajanlarda."
+          </div>
+        </article>
+
+        <!-- Coffee Break 3 -->
+        <div class="coffee-card coffee-3 reveal">
+          <h3>☕ 10–15 Dakikalık Kahve Molası</h3>
+          <p>Ajan kavramının sindirilmesi ve bütçe + 3 canlı demo bölümüne taze zihinle geçiş.</p>
+        </div>
+
+        <!-- 3.5 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 5. Bölüm — Bütçe ve Paket Matematiği (Türkiye &amp; Öğrenci Avantajları)</span>
+            <span class="slide-type">⏱️ 15 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Aylık $20 Ödemek Zorunda Değilsin: En Mantıklı Üretkenlik Paketleri</h3>
+            <div class="table-wrap">
+              <table class="ppt-table">
+                <thead>
+                  <tr><th>Seçenek</th><th>Yaklaşık Maliyet</th><th>Neler Sunuyor?</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Küresel Standart</strong><br /><small>ChatGPT Plus, Claude Pro, Standart Gemini</small></td>
+                    <td><strong>~$20 / ay</strong><br /><small>(~700+ TL bandı)</small></td>
+                    <td>Dünya genelinde standart bireysel abonelik seviyesi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>🎓 Türkiye Google / Öğrenci Paketi</strong></td>
+                    <td><strong>~180 TL / ay</strong></td>
+                    <td>Yüksek kapasiteli bulut depolama (5 TB'a varan alan seçenekleri), Gmail/Docs/Drive içi doğrudan yapay zeka ve <strong>Google Antigravity</strong> gibi geliştirici/ajan araçlarında yüksek kullanım limitleri.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>🎬 YouTube Premium Kombinasyonu</strong></td>
+                    <td><strong>+220 TL farkla</strong></td>
+                    <td>Zaten YouTube Premium/Lite kullananlar için cüzi farkla <strong>YouTube Premium + Yapay Zeka + Depolama</strong> tek çatı altında birleşerek çok daha kârlı bir üretkenlik paketi sunar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Paket fiyatları ve kampanya koşulları dönemsel olarak güncellendiği için <strong>seminer günü güncel fiyat sayfasının ekran görüntüsünü</strong> slayta mutlaka ekle! Öğrenci kitlesi bu slayta bayılır.
+          </div>
+        </article>
+
+        <!-- 3.6 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 6. Bölüm — Üretkenlik İpuçları ve 3 Canlı Demo</span>
+            <span class="slide-type">⏱️ 20 Dakika • Kapanış &amp; Soru-Cevap</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Sihirli Prompt Yoktur, Bağlam (Context) Vardır!</h3>
+            <p class="slide-lead">
+              Yapay zekaya sadece rol vermek yerine; ona <strong>örnek verin</strong>, <strong>hedef kitleyi anlatın</strong>
+              ve elinizdeki <strong>ham veriyi</strong> (PDF, notlar, tablolar) yükleyin.
+            </p>
+            <div class="slide-cols-3">
+              <div class="mini-card">
+                <h4>📄 Demo 1: PDF'ten Rehbere</h4>
+                <p>Karmaşık bir PDF/makale yükleyip ondan anında etkileşimli bir çalışma rehberi veya karşılaştırma tablosu çıkarma.</p>
+              </div>
+              <div class="mini-card" style="border-color: var(--c3-2); background: var(--c3-soft);">
+                <h4>⚡ Demo 2: 2 Dakikada Ajan</h4>
+                <p>Bir ajan aracıyla (Claude Code veya Google Antigravity ile) sıfırdan 2 dakikada çalışan basit bir web aracı veya otomasyon inşa etme.</p>
+              </div>
+              <div class="mini-card">
+                <h4>🎙️ Demo 3: Yürürken Beyin Fırtınası</h4>
+                <p>Sesli mod ile yolda yürürken fikirleri sesli konuşup eve gelince düzenlenmiş hazır metne dönüştürme.</p>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Demo 2 (2 dakikada sıfırdan çalışan uygulama/otomasyon) salonda alkış getiren finaldir. Ardından Soru-Cevap ile kapat: "Prompt ezberlemeyin; kendi iş akışınızı kurun!"
+          </div>
+        </article>
+      </div>
+
+      <div class="ppt-launch l3 reveal">
+        <div>
+          <h4>📽️ Seminer 3 — Üretken Yapay Zeka Tam Ekran Renkli Sunum Hazır</h4>
+          <p>Sol tarafta başlık &amp; maddeler, sağ tarafta özel görseller • Klavye ok tuşları ve Tam Ekran (F) destekli.</p>
+        </div>
+        <a class="ppt-btn" href="sunumlar/seminer-3-yapay-zeka.html" target="_blank" rel="noopener">Sunumu Yeni Sayfada Aç →</a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SEMINER 4: SİBER GÜVENLİK                                    -->
+    <!-- ============================================================ -->
+    <section id="seminer-4" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p4">Seminer 04 • Siber Güvenlik Semineri</span>
+          <h2>Herkes İçin Siber Güvenlik ve Dijital Mahremiyet</h2>
+        </div>
+        <div class="deck-meta">📊 7 Slayt • Hedef: Paranoya değil, 15 dakikada %99,9'luk güvenli alan</div>
+      </div>
+
+      <div class="slides-list">
+        <!-- 4.1 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.1 — Açılış: "Beni Kim Hacklesin Ya?"</span>
+            <span class="slide-type">Kanca ve Yapay Zeka Çağı Slaytı</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>🕵️ Saldırganlar Seni Özel Seçmiyor — Yapay Zeka Ağ Atıyor!</h3>
+            <p class="slide-lead">
+              Filmlerdeki gibi karanlık bir odada senin adını hedef alan bir hacker yok. Yapay zekanın gelişmesiyle
+              saldırıların doğası tamamen değişti: Artık otomatik sistemler aynı anda <strong>10.000 kişiye kusursuz Türkçeyle</strong>
+              hazırlanmış sahte mesajlar gönderiyor. Bu 10.000 kişiden sadece 5–10 kişi (%0,1 bile değil!) tuzağa düşse
+              saldırgan hedefine ulaşıyor. Bizim amacımız siber güvenlik uzmanı olmak değil; o <strong>%99,9'luk güvenli çoğunluğun</strong> içinde kalmak.
+            </p>
+            <div class="big-stat-row">
+              <div class="stat-box"><div class="num" style="color:var(--c4);">&lt; 1 sn</div><div class="lbl"><code>123456</code> veya <code>AdSoyad1995</code> gibi zayıf parolaların kırılma süresi</div></div>
+              <div class="stat-box"><div class="num" style="color:var(--c4);">5–10 / 10.000</div><div class="lbl">Yapay zeka destekli toplu saldırıların kâra geçmesi için gereken kurban</div></div>
+              <div class="stat-box"><div class="num" style="color:var(--c4);">15 dk</div><div class="lbl">Kişisel dijital kalkanını kurup %99,9'luk güvenli alana geçme süresi</div></div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Salona gülümseyerek sor: "3 farklı sitede aynı parolayı kullananlar? (Dürüst olun, kimse bakmıyor!)" — Eller kalkınca ekle: "Saldırganların seni özel seçmesine gerek yok; sızan bir sitedeki o tek anahtarı yapay zeka botları saniyeler içinde diğer tüm kapılarda deniyor. Bugün o tek anahtarın tüm evi açmasını engelleyeceğiz."
+          </div>
+        </article>
+
+        <!-- 4.2 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.2 — Sosyal Mühendislik: Sistemi Değil, İnsanı Hacklemek</span>
+            <span class="slide-type">Gerçek Örnek ve Vaka Analizi Slaytı</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>🚨 Sahte Mesajı 3 Saniyede Yakalamanın 3 Kırmızı Bayrağı</h3>
+            <p class="slide-lead">
+              Güvenlik ihlallerinin %80'inden fazlası teknik bir açıktan değil, <strong>sosyal mühendislikten</strong> (insan psikolojisini manipüle etmekten) kaynaklanır.
+            </p>
+            <div class="quote-box" style="background: linear-gradient(135deg, #7f1d1d, #991b1b);">
+              "Sayın Müşterimiz, adres eksikliği nedeniyle kargonuz iade edilecektir. 2 saat içinde 14 TL işlem ücreti ödemek için tıklayın: http://ptt-kargo-teslimat88.xyz"
+              <small style="color:#fecaca;">Örnek Oltalama (Phishing) SMS'i</small>
+            </div>
+            <div class="slide-cols-3">
+              <div class="mini-card"><h4>⏰ Yapay Aciliyet</h4><p>"2 saat içinde", "hesabın kapanacak" veya "hakkınızda icra takibi başlatıldı" gibi ifadelerle panik yaratıp mantıklı düşünmeni engeller.</p></div>
+              <div class="mini-card"><h4>🌐 Sahte Alan Adı</h4><p><code>.xyz</code>, <code>.top</code> veya harf oyunlu uzantılar (<code>ptt-kargo-teslimat88</code> gibi); resmi kurum adresine benzese de sahtedir.</p></div>
+              <div class="mini-card"><h4>💳 Küçük Ödeme Yemi</h4><p>Amaç 14 TL almak değildir; o ekrana girdiğin kredi kartı bilgilerini ve telefonuna gelen banka SMS onay kodunu çalmaktır.</p></div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> Bu SMS'i ekrana yansıtıp dinleyicilere sor: "Burada kaç tane tuzak görüyorsunuz?" Cevapları aldıktan sonra altın kuralı ver: "Şüpheli linke ASLA tıklama. Kargo veya banka mesajı mı geldi? Mesajı kapat, telefonundaki resmi uygulamanın kendisini açıp oradan kontrol et."
+          </div>
+        </article>
+
+        <!-- 4.3 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.3 — Tek Kilide Güvenme: 4 Katmanlı Savunma Kalkanı</span>
+            <span class="slide-type">Görsel Diyagram Slaytı</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols">
+              <div>
+                <h3>Bir Kale Tek Bir Kapıyla Korunmaz</h3>
+                <ul class="slide-bullets b4">
+                  <li><strong>1. İnsan Farkındalığı:</strong> Sahte aciliyet mesajlarını, oltalama linklerini ve yapay zeka ses taklitlerini tanıma.</li>
+                  <li><strong>2. Kimlik ve Erişim (En Kritik Katman):</strong> Parola Yöneticisi + Uygulama Tabanlı 2FA / Passkey.</li>
+                  <li><strong>3. Ağ ve İletişim:</strong> Güvenli Wi-Fi kullanımı, HTTPS doğrulaması ve uçtan uca şifreli mesajlaşma.</li>
+                  <li><strong>4. Cihaz ve Yedekleme:</strong> Otomatik sistem güncellemeleri ve fidye yazılımlarına karşı 3-2-1 yedekleme.</li>
+                </ul>
+              </div>
+              <div class="svg-frame">
+                <svg viewBox="0 0 420 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect class="svg-ring" x="12" y="12" width="396" height="200" rx="16" fill="var(--surface)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="6 4" />
+                  <text x="210" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--c4)">1. İnsan Farkındalığı (Oltalama &amp; AI Ses Taklidi)</text>
+                  <rect x="36" y="48" width="348" height="148" rx="14" fill="var(--c4-soft)" stroke="#0284c7" stroke-width="1.4" />
+                  <text x="210" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">2. Kimlik &amp; Erişim (Parola Yöneticisi • 2FA • Passkey)</text>
+                  <rect x="64" y="84" width="292" height="94" rx="12" fill="#0284c7" />
+                  <text x="210" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">3. Ağ &amp; İletişim (Wi-Fi • HTTPS • E2EE)</text>
+                  <rect x="96" y="124" width="228" height="40" rx="10" fill="#0369a1" stroke="#bae6fd" stroke-width="1.2" />
+                  <text x="210" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">4. Cihaz, Güncelleme &amp; 3-2-1 Yedek</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Şifren bir gün büyük bir alışveriş sitesinin veri sızıntısında ortaya çıkabilir — bu senin hatan bile olmayabilir. Ama 2. katmanda güçlü bir kilit varsa saldırgan şifreni bilse bile kapıda kalır. Katmanlı savunma budur."
+          </div>
+        </article>
+
+        <!-- 4.4 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.4 — Dijital Kasanız: Parola Yöneticileri</span>
+            <span class="slide-type">Pratik Çözüm Slaytı • Neden Herkes Kullanmalı?</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>100 Parola Ezberleme — Akıllı Sisteme Geç</h3>
+            <p class="slide-lead">
+              İnsan beyni onlarca karmaşık şifreyi akılda tutmak için evrimleşmedi. Çözüm:
+              <strong>Bitwarden, 1Password, Apple Parolalar, Proton Pass</strong>.
+            </p>
+            <ul class="slide-bullets b4">
+              <li><strong>Tek Bir Ana Parola (Master Password):</strong> Karmaşık semboller yerine uzun bir parola cümlesi seç: <code>P@r0l4!</code> yerine <code>mavi-kedi-kahve-bulut-42</code> hem kolay hatırlanır hem kırılması yüzyıllar sürer.</li>
+              <li><strong>Her Siteye Benzersiz Şifre:</strong> Geri kalan tüm siteler için senin yerine <code>x9#mK2$vL9@pQ4!zR7</code> gibi 20 karakterli, kırılması imkânsız şifreler üretir ve saklar.</li>
+              <li><strong>Otomatik Oltalama Koruması (Süper Güç):</strong> Sadece gerçek site adresinde şifreyi otomatik doldurur; sahte bir banka sitesine girersen doldurmaz ve seni anında uyarır!</li>
+              <li><strong>Sıfır Bilgi (Zero-Knowledge) Şifreleme:</strong> Verilerin cihazında şifrelenir; parola yöneticisi şirketinin kendisi bile şifrelerini göremez.</li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Parola yöneticisi kullanmak, cebinde 80 tane ağır anahtar taşımak yerine hepsini çelik bir kasaya koyup sadece o kasanın şifresini bilmeye benzer. Üstelik sahte sitelere şifre girmeni de otomatik engeller."
+          </div>
+        </article>
+
+        <!-- 4.5 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.5 — İkinci Kilit: 2FA, Authenticator Sistemleri ve Passkey</span>
+            <span class="slide-type">Pratik Çözüm Slaytı • Şifren Çalınsa Bile Güvende</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Her 2FA Aynı Güçte Değildir</h3>
+            <div class="table-wrap">
+              <table class="ppt-table">
+                <thead>
+                  <tr><th>Koruma Yöntemi</th><th>Güvenlik Seviyesi</th><th>Nasıl Çalışır ve Neden Önemli?</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. SMS ile Doğrulama</strong></td>
+                    <td>Orta (Zayıf Halka)</td>
+                    <td>Telefonuna kod gelir. Hiç yoktan iyidir ama SIM kopyalama veya sahte siteye kodu girme riskine açıktır.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Authenticator Uygulamaları</strong><br /><small>Google Auth, Microsoft Auth, 2FAS, Ente</small></td>
+                    <td><strong>Yüksek (Altın Standart)</strong></td>
+                    <td>İnternete bile ihtiyaç duymadan 30 saniyede bir değişen tek kullanımlık kod üretir. Saldırgan telefonunu fiziksel olarak çalmadıkça giremez.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Passkey (Geçiş Anahtarı)</strong></td>
+                    <td><strong>Maksimum (Gelecek)</strong></td>
+                    <td>Parolayı tamamen ortadan kaldırır. Telefonundaki parmak izi veya yüz tanıma ile giriş yaparsın; oltalama siteleri tarafından çalınamaz.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="quote-box" style="background: linear-gradient(135deg, #0369a1, #0284c7);">
+              ⚠️ Altın Uyarı: Authenticator uygulaması kurarken ekranda verilen kurtarma kodlarını (backup codes) mutlaka bir kâğıda yazıp saklayın veya bulut yedeğini açın; telefonunuz kaybolursa kendi hesabınıza da giremezsiniz!
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "E-posta hesabınız dijital hayatınızın merkezidir; banka şifrenizi bile e-posta ile sıfırlarsınız. Bugün salondan çıktığınızda ilk iş ana e-posta hesabınızda SMS yerine bir Authenticator uygulaması açın."
+          </div>
+        </article>
+
+        <!-- 4.6 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.6 — Kafe Wi-Fi'ı, HTTPS ve VPN Efsaneleri</span>
+            <span class="slide-type">Efsane vs. Gerçek Slaytı</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Kafe Wi-Fi'ında Gerçekte Ne Oluyor?</h3>
+            <div class="table-wrap">
+              <table class="ppt-table">
+                <thead><tr><th>Yaygın İnanış</th><th>Gerçek Durum</th></tr></thead>
+                <tbody>
+                  <tr><td>"Adres çubuğunda kilit (HTTPS) varsa site güvenlidir."</td><td><strong>Yanlış!</strong> Kilit sadece bağlantının şifreli olduğunu gösterir. Dolandırıcı siteler de dakikalar içinde ücretsiz HTTPS sertifikası alabilir.</td></tr>
+                  <tr><td>"VPN açınca internette tamamen görünmez olurum."</td><td><strong>Yanlış!</strong> VPN trafiğini şifreler ve IP adresini gizler; ama giriş yaptığın sosyal medya hesapları ve tarayıcı çerezleri seni hâlâ tanır.</td></tr>
+                  <tr><td>"Ücretsiz VPN kullanayım, ne fark eder?"</td><td><strong>Riskli!</strong> Bir ürün tamamen ücretsizse ürün sizin internet trafiğiniz olabilir. Güvenilir servisleri veya kendi telefon internetinizi tercih edin.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Kafede otururken bankacılık işlemi veya kredi kartıyla alışveriş mi yapacaksınız? Kafe Wi-Fi'ı yerine 2 dakikalığına kendi telefonunuzun mobil internetini (hotspot) açmak en ucuz ve en temiz siber güvenlik önlemidir."
+          </div>
+        </article>
+
+        <!-- 4.7 -->
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> Slayt 4.7 — Kapanış: Bugün 15 Dakikada Yapacağın 5 Şey</span>
+            <span class="slide-type">Eylem Kontrol Listesi Slaytı</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>%99,9'luk Güvenli Alana Geçiş Listesi</h3>
+            <ul class="slide-bullets b4">
+              <li>✅ <strong>Ana E-Postanı Kilitle:</strong> Gmail / Outlook hesabında mutlaka Authenticator tabanlı 2FA (veya Passkey) aktif et.</li>
+              <li>✅ <strong>Parola Yöneticisine Geç:</strong> Bitwarden veya telefonunun yerleşik parola yöneticisini kur; kritik hesaplarının parolalarını benzersiz yap.</li>
+              <li>✅ <strong>Güncellemeleri Aç:</strong> Telefon ve bilgisayarında otomatik güncellemeleri erteleme (güncellemeler yeni özellikten çok güvenlik yamasıdır).</li>
+              <li>✅ <strong>3-2-1 Yedekleme Yap:</strong> Değerli fotoğraf ve belgelerinin 3 kopyasını, 2 farklı ortamda tut; en az 1 tanesi bulutta veya harici diskte olsun.</li>
+              <li>✅ <strong>Aile İçi Gizli Parola Belirle:</strong> Yapay zeka ses klonlama dolandırıcılığına karşı anne-babanla ve yakınlarınla sadece ikinizin bildiği gizli bir aile parolası belirle.</li>
+            </ul>
+          </div>
+          <div class="speaker-note">
+            <strong>🎤 Konuşmacı Notu:</strong> "Son maddeyi (gizli aile parolası) akşam eve gider gitmez ailenizle konuşun. Yapay zeka artık 3 saniyelik ses kaydından birinin sesini birebir taklit edebiliyor. Telefonda panikle para isteyen bir ses duyduğunuzda 'Parolamız ne?' sorusu saniyeler içinde oyunu bozar."
+          </div>
+        </article>
+      </div>
+
+      <div class="ppt-launch l4 reveal">
+        <div>
+          <h4>📽️ Seminer 4 — Siber Güvenlik Tam Ekran Renkli Sunum Hazır</h4>
+          <p>Sol tarafta başlık &amp; maddeler, sağ tarafta özel görseller • Klavye ok tuşları ve Tam Ekran (F) destekli.</p>
+        </div>
+        <a class="ppt-btn" href="sunumlar/seminer-4-siber-guvenlik.html" target="_blank" rel="noopener">Sunumu Yeni Sayfada Aç →</a>
+      </div>
+    </section>
+  </main>
+
+  <button id="topBtn" type="button" title="Yukarı çık">↑</button>
+
+  <footer>
+    <p><strong>4 Seminerlik PowerPoint Sunum Rehberi</strong> • Kripto, Linux, Üretken Yapay Zeka &amp; Siber Güvenlik • Üstteki <strong>PDF</strong> butonuyla temiz çıktı alabilirsiniz.</p>
+  </footer>
+
+  <script>
+    // 1. Scroll progress bar + Back to top + Active Nav highlighting
+    const progressEl = document.getElementById("scrollProgress");
+    const topBtn = document.getElementById("topBtn");
+    const sections = document.querySelectorAll(".deck-section");
+    const navLinks = document.querySelectorAll("#mainNav a");
+
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      topBtn.classList.toggle("show", window.scrollY > 500);
+
+      let currentId = "";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // 2. Smooth Scroll-Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 3. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Koyu" : "☀️ Açık";
+    });
+
+    // 4. Speaker Notes Show/Hide Toggle (Great for projecting clean slides!)
+    const notesToggle = document.getElementById("notesToggle");
+    notesToggle.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-notes");
+      notesToggle.textContent = hidden ? "🎤 Notlar: Gizli" : "🎤 Notlar: Açık";
+    });
+  </script>
+</body>
+</html>
