@@ -14,7 +14,24 @@
       overflow: hidden;
       user-select: none;
     }
-    .deck { position: relative; width: 100vw; height: 100vh; }
+    .deck { position: relative; width: 100vw; height: 100vh; perspective: 1400px; overflow: hidden; }
+
+    /* Ambient floating orbs behind slides */
+    .bg-orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .bg-orbs span {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28;
+      animation: orbDrift 14s ease-in-out infinite alternate;
+    }
+    .bg-orbs span:nth-child(1) { width: 420px; height: 420px; background: #fbbf24; top: -120px; left: -90px; }
+    .bg-orbs span:nth-child(2) { width: 480px; height: 480px; background: #6366f1; bottom: -140px; right: -100px; animation-delay: -5s; }
+    .bg-orbs span:nth-child(3) { width: 320px; height: 320px; background: #2dd4bf; top: 45%; left: 48%; animation-delay: -9s; }
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.12); }
+      100% { transform: translate(-30px, 35px) scale(0.94); }
+    }
 
     .slide {
       position: absolute; inset: 0;
@@ -25,10 +42,48 @@
       align-items: center;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.97) translateY(18px);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(70px) scale(0.95);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
     }
-    .slide.active { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
+    .slide.from-left { transform: translateX(-70px) scale(0.95); }
+    .slide.exit-left { opacity: 0; transform: translateX(-70px) scale(0.95); }
+    .slide.exit-right { opacity: 0; transform: translateX(70px) scale(0.95); }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
+
+    /* Staggered element entrance when slide activates */
+    .slide .badge,
+    .slide h1,
+    .slide h2,
+    .slide .lead,
+    .slide .bullets li,
+    .slide .bridge-box,
+    .slide .right {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .slide .bullets li { transform: translateX(-22px); }
+    .slide .right { transform: translateY(24px) scale(0.93) rotateY(-6deg); }
+
+    .slide.active .badge { opacity: 1; transform: translateY(0); transition-delay: 0.06s; }
+    .slide.active h1,
+    .slide.active h2 { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+    .slide.active .lead { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+    .slide.active .bullets li:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.26s; }
+    .slide.active .bullets li:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.36s; }
+    .slide.active .bullets li:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.46s; }
+    .slide.active .bullets li:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.56s; }
+    .slide.active .bridge-box { opacity: 1; transform: translateY(0); transition-delay: 0.62s; }
+    .slide.active .right { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); transition-delay: 0.22s; }
+
+    .slide.active .bullets li:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(254, 240, 138, 0.55);
+      transform: translateX(6px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition-delay: 0s;
+    }
 
     /* Vibrant Slide Themes */
     .bg-1  { background: radial-gradient(circle at 15% 20%, #f59e0b 0%, #b45309 42%, #1e1b4b 100%); }
@@ -96,10 +151,38 @@
     }
     .right svg { width: 100%; max-height: 64vh; height: auto; display: block; }
 
-    .flow { stroke-dasharray: 7 5; animation: dash 1.8s linear infinite; }
+    .flow { stroke-dasharray: 7 5; animation: dash 1.6s linear infinite; }
     @keyframes dash { to { stroke-dashoffset: -24; } }
-    .float { animation: flt 4s ease-in-out infinite; }
-    @keyframes flt { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .float { animation: flt 3.8s ease-in-out infinite; }
+    @keyframes flt { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spinSlow 24s linear infinite; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .pulse-node { transform-box: fill-box; transform-origin: center; animation: pulseNode 2.4s ease-in-out infinite; }
+    @keyframes pulseNode { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.72; } }
+    .glow-breath { animation: glowBreath 3s ease-in-out infinite; }
+    @keyframes glowBreath { 0%,100% { filter: drop-shadow(0 0 4px rgba(254, 240, 138, 0.25)); } 50% { filter: drop-shadow(0 0 16px rgba(254, 240, 138, 0.7)); } }
+
+    /* Animated SVG elements when slide is active */
+    .slide svg .svg-pop { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.82) translateY(12px); transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide.active svg .svg-pop { opacity: 1; transform: scale(1) translateY(0); }
+    .slide.active svg .d1 { transition-delay: 0.25s; }
+    .slide.active svg .d2 { transition-delay: 0.4s; }
+    .slide.active svg .d3 { transition-delay: 0.55s; }
+    .slide.active svg .d4 { transition-delay: 0.7s; }
+
+    .slide svg .bar-grow { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide.active svg .bar-grow { transform: scaleY(1); }
+
+    /* Shimmering progress bar */
+    .prog {
+      position: fixed; top: 0; left: 0; height: 4px; z-index: 60;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8, #fde047);
+      background-size: 200% 100%;
+      animation: progShimmer 3s linear infinite;
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes progShimmer { to { background-position: 200% 0; } }
 
     /* Bottom Controls */
     .controls {
@@ -121,16 +204,15 @@
     .ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
     .counter { font-size: 0.86rem; font-weight: 800; padding: 0 8px; color: #fde68a; }
 
-    .prog { position: fixed; top: 0; left: 0; height: 4px; background: #fde047; z-index: 60; transition: width 0.3s ease; }
-
     .note-drawer {
-      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(14px);
       width: min(860px, 92vw);
       background: rgba(15, 23, 42, 0.95); border: 1px solid #fbbf24;
       color: #fef3c7; padding: 14px 20px; border-radius: 14px;
-      font-size: 0.92rem; line-height: 1.5; z-index: 45; display: none;
+      font-size: 0.92rem; line-height: 1.5; z-index: 45;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .note-drawer.open { display: block; }
+    .note-drawer.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 900px) {
       .slide { grid-template-columns: 1fr; padding: 24px 22px 84px; overflow-y: auto; }
@@ -140,6 +222,7 @@
 </head>
 <body>
   <div class="prog" id="prog"></div>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <div class="deck" id="deck">
     <!-- SLAYT 1: KAPAK -->
@@ -164,19 +247,15 @@
               <stop offset="100%" stop-color="#b45309" />
             </radialGradient>
           </defs>
-          <circle cx="210" cy="170" r="134" fill="rgba(254,240,138,0.1)" stroke="rgba(255,255,255,0.28)" stroke-dasharray="8 6" class="flow" />
-          <g class="float">
+          <circle cx="210" cy="170" r="134" fill="rgba(254,240,138,0.1)" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-dasharray="10 8" class="spin-slow" />
+          <g class="float glow-breath">
             <circle cx="210" cy="170" r="82" fill="url(#coinG)" stroke="#fef9c3" stroke-width="4" />
             <text x="210" y="198" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">₿</text>
           </g>
-          <rect x="14" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
-          <text x="76" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">BTC • PoW</text>
-          <rect x="282" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
-          <text x="344" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#c7d2fe">ETH &amp; L2</text>
-          <rect x="14" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
-          <text x="76" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#99f6e4">SOL • XMR</text>
-          <rect x="282" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
-          <text x="344" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">SUI • DePIN</text>
+          <g class="svg-pop d1"><rect x="14" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" /><text x="76" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">BTC • PoW</text></g>
+          <g class="svg-pop d2"><rect x="282" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" /><text x="344" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#c7d2fe">ETH &amp; L2</text></g>
+          <g class="svg-pop d3"><rect x="14" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" /><text x="76" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#99f6e4">SOL • XMR</text></g>
+          <g class="svg-pop d4"><rect x="282" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" /><text x="344" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">SUI • DePIN</text></g>
         </svg>
       </div>
     </section>
@@ -298,9 +377,9 @@
             <line x1="145" y1="286" x2="278" y2="286" /><line x1="278" y1="286" x2="332" y2="234" />
             <line x1="170" y1="232" x2="278" y2="286" />
           </g>
-          <circle cx="88" cy="246" r="10" fill="#10b981" /><circle cx="170" cy="232" r="10" fill="#10b981" />
-          <circle cx="256" cy="246" r="10" fill="#fde047" /><circle cx="332" cy="234" r="10" fill="#10b981" />
-          <circle cx="145" cy="286" r="10" fill="#10b981" /><circle cx="278" cy="286" r="10" fill="#10b981" />
+          <circle class="pulse-node" cx="88" cy="246" r="10" fill="#10b981" /><circle class="pulse-node" style="animation-delay:0.4s" cx="170" cy="232" r="10" fill="#10b981" />
+          <circle class="pulse-node" style="animation-delay:0.8s" cx="256" cy="246" r="10" fill="#fde047" /><circle class="pulse-node" style="animation-delay:1.2s" cx="332" cy="234" r="10" fill="#10b981" />
+          <circle class="pulse-node" style="animation-delay:1.6s" cx="145" cy="286" r="10" fill="#10b981" /><circle class="pulse-node" style="animation-delay:2s" cx="278" cy="286" r="10" fill="#10b981" />
         </svg>
       </div>
     </section>
@@ -330,12 +409,12 @@
           <rect x="24" y="170" width="372" height="148" rx="18" fill="rgba(15,23,42,0.58)" stroke="rgba(255,255,255,0.25)" />
           <text x="210" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#fdba74">PATOSHI PATTERN • ŞEFFAF ZİNCİR İZİ (2009–2010)</text>
           <g fill="#f59e0b">
-            <rect x="48" y="220" width="12" height="58" rx="3" /><rect x="68" y="232" width="12" height="46" rx="3" />
-            <rect x="88" y="216" width="12" height="62" rx="3" /><rect x="108" y="240" width="12" height="38" rx="3" />
-            <rect x="128" y="224" width="12" height="54" rx="3" /><rect x="148" y="218" width="12" height="60" rx="3" />
-            <rect x="168" y="236" width="12" height="42" rx="3" /><rect x="188" y="222" width="12" height="56" rx="3" />
-            <rect x="208" y="230" width="12" height="48" rx="3" /><rect x="228" y="246" width="12" height="32" rx="3" />
-            <rect x="248" y="254" width="12" height="24" rx="3" /><rect x="268" y="264" width="12" height="14" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.25s" x="48" y="220" width="12" height="58" rx="3" /><rect class="bar-grow" style="transition-delay:0.31s" x="68" y="232" width="12" height="46" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.37s" x="88" y="216" width="12" height="62" rx="3" /><rect class="bar-grow" style="transition-delay:0.43s" x="108" y="240" width="12" height="38" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.49s" x="128" y="224" width="12" height="54" rx="3" /><rect class="bar-grow" style="transition-delay:0.55s" x="148" y="218" width="12" height="60" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.61s" x="168" y="236" width="12" height="42" rx="3" /><rect class="bar-grow" style="transition-delay:0.67s" x="188" y="222" width="12" height="56" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.73s" x="208" y="230" width="12" height="48" rx="3" /><rect class="bar-grow" style="transition-delay:0.79s" x="228" y="246" width="12" height="32" rx="3" />
+            <rect class="bar-grow" style="transition-delay:0.85s" x="248" y="254" width="12" height="24" rx="3" /><rect class="bar-grow" style="transition-delay:0.91s" x="268" y="264" width="12" height="14" rx="3" />
           </g>
           <rect x="292" y="220" width="84" height="58" rx="10" fill="rgba(255,255,255,0.1)" stroke="#94a3b8" stroke-dasharray="4 3" />
           <text x="334" y="246" text-anchor="middle" font-size="11" font-weight="800" fill="#e2e8f0">0 Hareket</text>
@@ -604,29 +683,37 @@
       </div>
       <div class="right">
         <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="22" width="184" height="140" rx="16" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
-          <text x="110" y="56" text-anchor="middle" font-size="24">💧</text>
-          <text x="110" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#7dd3fc">Sui &amp; Move</text>
-          <text x="110" y="108" text-anchor="middle" font-size="11" fill="#fff">Nesne Tabanlı Model</text>
-          <text x="110" y="128" text-anchor="middle" font-size="10.5" fill="#bae6fd">Yüksek Paralelleştirme</text>
+          <g class="svg-pop d1">
+            <rect x="18" y="22" width="184" height="140" rx="16" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+            <text x="110" y="56" text-anchor="middle" font-size="24">💧</text>
+            <text x="110" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#7dd3fc">Sui &amp; Move</text>
+            <text x="110" y="108" text-anchor="middle" font-size="11" fill="#fff">Nesne Tabanlı Model</text>
+            <text x="110" y="128" text-anchor="middle" font-size="10.5" fill="#bae6fd">Yüksek Paralelleştirme</text>
+          </g>
 
-          <rect x="218" y="22" width="184" height="140" rx="16" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="2" />
-          <text x="310" y="56" text-anchor="middle" font-size="24">📡</text>
-          <text x="310" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#6ee7b7">DePIN &amp; Storage</text>
-          <text x="310" y="108" text-anchor="middle" font-size="11" fill="#fff">Filecoin • Arweave</text>
-          <text x="310" y="128" text-anchor="middle" font-size="10.5" fill="#d1fae5">Dağıtık Fiziksel Altyapı</text>
+          <g class="svg-pop d2">
+            <rect x="218" y="22" width="184" height="140" rx="16" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="2" />
+            <text x="310" y="56" text-anchor="middle" font-size="24">📡</text>
+            <text x="310" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#6ee7b7">DePIN &amp; Storage</text>
+            <text x="310" y="108" text-anchor="middle" font-size="11" fill="#fff">Filecoin • Arweave</text>
+            <text x="310" y="128" text-anchor="middle" font-size="10.5" fill="#d1fae5">Dağıtık Fiziksel Altyapı</text>
+          </g>
 
-          <rect x="18" y="178" width="184" height="140" rx="16" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="2" />
-          <text x="110" y="212" text-anchor="middle" font-size="24">💬</text>
-          <text x="110" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#ddd6fe">DeSoc (Sosyal)</text>
-          <text x="110" y="264" text-anchor="middle" font-size="11" fill="#fff">Farcaster • Lens</text>
-          <text x="110" y="284" text-anchor="middle" font-size="10.5" fill="#ede9fe">Taşınabilir Kimlik</text>
+          <g class="svg-pop d3">
+            <rect x="18" y="178" width="184" height="140" rx="16" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="2" />
+            <text x="110" y="212" text-anchor="middle" font-size="24">💬</text>
+            <text x="110" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#ddd6fe">DeSoc (Sosyal)</text>
+            <text x="110" y="264" text-anchor="middle" font-size="11" fill="#fff">Farcaster • Lens</text>
+            <text x="110" y="284" text-anchor="middle" font-size="10.5" fill="#ede9fe">Taşınabilir Kimlik</text>
+          </g>
 
-          <rect x="218" y="178" width="184" height="140" rx="16" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2" />
-          <text x="310" y="212" text-anchor="middle" font-size="24">🏛️</text>
-          <text x="310" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#fef08a">RWA Tokenizasyon</text>
-          <text x="310" y="264" text-anchor="middle" font-size="11" fill="#fff">Tahvil • Altın • Emlak</text>
-          <text x="310" y="284" text-anchor="middle" font-size="10.5" fill="#fef3c7">7/24 Küresel Erişim</text>
+          <g class="svg-pop d4">
+            <rect x="218" y="178" width="184" height="140" rx="16" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2" />
+            <text x="310" y="212" text-anchor="middle" font-size="24">🏛️</text>
+            <text x="310" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#fef08a">RWA Tokenizasyon</text>
+            <text x="310" y="264" text-anchor="middle" font-size="11" fill="#fff">Tahvil • Altın • Emlak</text>
+            <text x="310" y="284" text-anchor="middle" font-size="10.5" fill="#fef3c7">7/24 Küresel Erişim</text>
+          </g>
         </svg>
       </div>
     </section>
@@ -673,14 +760,43 @@
     const noteDrawer = document.getElementById("noteDrawer");
     let idx = 0;
 
-    function render() {
-      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+    function goTo(newIdx, dir = 1) {
+      if (newIdx < 0 || newIdx >= slides.length || newIdx === idx) return;
+      const prevSlide = slides[idx];
+      const nextSlide = slides[newIdx];
+
+      const prevCard = prevSlide.querySelector(".right");
+      if (prevCard) prevCard.style.transform = "";
+
+      prevSlide.classList.remove("active", "from-left", "exit-left", "exit-right");
+      prevSlide.classList.add(dir > 0 ? "exit-left" : "exit-right");
+
+      nextSlide.classList.remove("exit-left", "exit-right", "from-left");
+      if (dir < 0) nextSlide.classList.add("from-left");
+      void nextSlide.offsetWidth; // force reflow so directional entrance animates smoothly
+      nextSlide.classList.add("active");
+
+      idx = newIdx;
+      updateMeta();
+    }
+
+    function updateMeta() {
       counter.textContent = `${idx + 1} / ${slides.length}`;
       prog.style.width = `${((idx + 1) / slides.length) * 100}%`;
       noteDrawer.innerHTML = `<strong>🎤 Konuşmacı Notu:</strong> ${slides[idx].dataset.note || ""}`;
     }
-    const next = () => { if (idx < slides.length - 1) { idx++; render(); } };
-    const prev = () => { if (idx > 0) { idx--; render(); } };
+
+    const next = () => goTo(idx + 1, 1);
+    const prev = () => goTo(idx - 1, -1);
+
+    // Subtle 3D mouse parallax on active visual card
+    window.addEventListener("mousemove", (e) => {
+      const card = slides[idx]?.querySelector(".right");
+      if (!card) return;
+      const rx = ((e.clientY / window.innerHeight) - 0.5) * -7;
+      const ry = ((e.clientX / window.innerWidth) - 0.5) * 7;
+      card.style.transform = `translateY(0) scale(1) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
 
     document.getElementById("nextBtn").onclick = next;
     document.getElementById("prevBtn").onclick = prev;
@@ -690,12 +806,12 @@
       else document.exitFullscreen();
     };
     window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === " ") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
       if (e.key.toLowerCase() === "n") noteDrawer.classList.toggle("open");
       if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
     });
-    render();
+    updateMeta();
 
     // Fetch live BTC price to display real-time value of Satoshi's ~1.1M BTC
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
