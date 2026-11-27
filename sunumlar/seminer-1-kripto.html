@@ -21,12 +21,13 @@
       position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
     }
     .bg-orbs span {
-      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28;
-      animation: orbDrift 14s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.22;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+      transition: background 1.8s ease;
     }
-    .bg-orbs span:nth-child(1) { width: 420px; height: 420px; background: #fbbf24; top: -120px; left: -90px; }
-    .bg-orbs span:nth-child(2) { width: 480px; height: 480px; background: #6366f1; bottom: -140px; right: -100px; animation-delay: -5s; }
-    .bg-orbs span:nth-child(3) { width: 320px; height: 320px; background: #2dd4bf; top: 45%; left: 48%; animation-delay: -9s; }
+    .bg-orbs span:nth-child(1) { width: 460px; height: 460px; background: #f7931a; top: -130px; left: -100px; }
+    .bg-orbs span:nth-child(2) { width: 520px; height: 520px; background: #b45309; bottom: -160px; right: -120px; animation-delay: -6s; }
+    .bg-orbs span:nth-child(3) { width: 340px; height: 340px; background: #627eea; top: 45%; left: 50%; animation-delay: -11s; opacity: 0.14; }
     @keyframes orbDrift {
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(40px, -30px) scale(1.12); }
@@ -85,20 +86,20 @@
       transition-delay: 0s;
     }
 
-    /* Vibrant Slide Themes */
-    .bg-1  { background: radial-gradient(circle at 15% 20%, #f59e0b 0%, #b45309 42%, #1e1b4b 100%); }
-    .bg-2  { background: radial-gradient(circle at 85% 20%, #dc2626 0%, #7f1d1d 44%, #111827 100%); }
-    .bg-3  { background: radial-gradient(circle at 20% 80%, #ec4899 0%, #7e22ce 45%, #172554 100%); }
-    .bg-4  { background: radial-gradient(circle at 80% 25%, #10b981 0%, #0f766e 45%, #0f172a 100%); }
-    .bg-5  { background: radial-gradient(circle at 18% 25%, #d97706 0%, #92400e 42%, #0f172a 100%); }
-    .bg-6  { background: radial-gradient(circle at 80% 75%, #6366f1 0%, #4338ca 48%, #1e1b4b 100%); }
-    .bg-7  { background: radial-gradient(circle at 20% 20%, #0ea5e9 0%, #1d4ed8 46%, #0f172a 100%); }
-    .bg-8  { background: radial-gradient(circle at 85% 25%, #14b8a6 0%, #6d28d9 48%, #0f172a 100%); }
-    .bg-9  { background: radial-gradient(circle at 20% 75%, #f97316 0%, #374151 48%, #090d16 100%); }
-    .bg-10 { background: radial-gradient(circle at 80% 20%, #eab308 0%, #b45309 42%, #1e1b4b 100%); }
-    .bg-11 { background: radial-gradient(circle at 15% 30%, #f43f5e 0%, #7e22ce 48%, #111827 100%); }
-    .bg-12 { background: radial-gradient(circle at 80% 70%, #06b6d4 0%, #4f46e5 48%, #0f172a 100%); }
-    .bg-13 { background: radial-gradient(circle at 30% 20%, #0284c7 0%, #1d4ed8 46%, #090d16 100%); }
+    /* Subtle, cohesive color progression: Bitcoin Orange -> Ethereum Indigo/Blue -> Solana Teal/Blue -> Deep Ecosystem Blue */
+    .bg-1  { background: radial-gradient(circle at 18% 22%, rgba(247, 147, 26, 0.42) 0%, rgba(146, 64, 14, 0.22) 38%, #0b0f1a 82%); }
+    .bg-2  { background: radial-gradient(circle at 80% 22%, rgba(234, 88, 12, 0.36) 0%, rgba(124, 45, 18, 0.20) 40%, #0b0f1a 84%); }
+    .bg-3  { background: radial-gradient(circle at 22% 76%, rgba(245, 158, 11, 0.34) 0%, rgba(120, 53, 15, 0.20) 40%, #0b101d 84%); }
+    .bg-4  { background: radial-gradient(circle at 78% 28%, rgba(217, 119, 6, 0.32) 0%, rgba(55, 65, 115, 0.24) 44%, #0b101f 84%); }
+    .bg-5  { background: radial-gradient(circle at 20% 28%, rgba(217, 119, 6, 0.28) 0%, rgba(79, 70, 229, 0.22) 45%, #0b1122 85%); }
+    .bg-6  { background: radial-gradient(circle at 78% 72%, rgba(98, 126, 234, 0.38) 0%, rgba(67, 56, 202, 0.22) 44%, #0b1124 85%); }
+    .bg-7  { background: radial-gradient(circle at 22% 24%, rgba(59, 130, 246, 0.38) 0%, rgba(79, 70, 229, 0.22) 44%, #0a1224 85%); }
+    .bg-8  { background: radial-gradient(circle at 82% 26%, rgba(20, 184, 166, 0.30) 0%, rgba(99, 102, 241, 0.26) 44%, #0a1224 85%); }
+    .bg-9  { background: radial-gradient(circle at 24% 74%, rgba(56, 189, 248, 0.24) 0%, rgba(242, 104, 34, 0.18) 42%, #0a101d 85%); }
+    .bg-10 { background: radial-gradient(circle at 78% 24%, rgba(59, 130, 246, 0.32) 0%, rgba(245, 158, 11, 0.14) 44%, #0a1122 85%); }
+    .bg-11 { background: radial-gradient(circle at 20% 30%, rgba(98, 126, 234, 0.34) 0%, rgba(37, 99, 235, 0.22) 44%, #0a1122 85%); }
+    .bg-12 { background: radial-gradient(circle at 80% 68%, rgba(56, 189, 248, 0.36) 0%, rgba(37, 99, 235, 0.24) 44%, #091224 85%); }
+    .bg-13 { background: radial-gradient(circle at 30% 22%, rgba(56, 189, 248, 0.32) 0%, rgba(98, 126, 234, 0.24) 44%, #09101f 85%); }
 
     .left { display: flex; flex-direction: column; gap: 16px; z-index: 2; }
     .badge {
@@ -780,10 +781,29 @@
       updateMeta();
     }
 
+    const orbEls = [...document.querySelectorAll(".bg-orbs span")];
+    const orbPalettes = [
+      ["#f7931a", "#b45309", "#d97706"], // 1: Bitcoin Orange
+      ["#ea580c", "#9a3412", "#f59e0b"], // 2: Genesis Amber
+      ["#f59e0b", "#b45309", "#d97706"], // 3: Double-Spending Warm
+      ["#d97706", "#78350f", "#4f46e5"], // 4: PoW -> Subtle transition
+      ["#d97706", "#4f46e5", "#627eea"], // 5: Bridge to ETH
+      ["#627eea", "#4338ca", "#3b82f6"], // 6: Ethereum Indigo-Blue
+      ["#3b82f6", "#4f46e5", "#0ea5e9"], // 7: Ethereum L2 Blue
+      ["#14b8a6", "#6366f1", "#38bdf8"], // 8: Solana Teal-Blue
+      ["#38bdf8", "#f26822", "#3b82f6"], // 9: Monero Cool/Warm
+      ["#3b82f6", "#627eea", "#f59e0b"], // 10: Wallets
+      ["#627eea", "#2563eb", "#38bdf8"], // 11: CEX vs DEX
+      ["#38bdf8", "#2563eb", "#14b8a6"], // 12: Sui / DePIN / DeSoc / RWA
+      ["#38bdf8", "#627eea", "#2563eb"], // 13: Closing Blue
+    ];
+
     function updateMeta() {
       counter.textContent = `${idx + 1} / ${slides.length}`;
       prog.style.width = `${((idx + 1) / slides.length) * 100}%`;
       noteDrawer.innerHTML = `<strong>🎤 Konuşmacı Notu:</strong> ${slides[idx].dataset.note || ""}`;
+      const pal = orbPalettes[idx] || orbPalettes[0];
+      orbEls.forEach((el, i) => { if (pal[i]) el.style.background = pal[i]; });
     }
 
     const next = () => goTo(idx + 1, 1);
