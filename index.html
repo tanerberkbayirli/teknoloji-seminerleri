@@ -332,28 +332,6 @@
     <div class="orb orb-3"></div><div class="orb orb-4"></div>
   </div>
 
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-badge">IEEE SEMİNER</span>
-        <span>Kripto Ekosisteminin Evrimi ve Mimarisi</span>
-      </a>
-      <nav id="mainNav">
-        <a href="#tur-1">1. Tur</a>
-        <a href="#tur-2">2. Tur</a>
-        <a href="#tur-3">3. Tur</a>
-        <a href="#tur-4">4. Tur</a>
-        <a href="#tur-5">5. Tur</a>
-        <a href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener" class="cta-nav">Tam Ekran Sunum →</a>
-      </nav>
-      <div class="nav-tools">
-        <button id="notesToggle" class="tool-btn" type="button">🎤 Notlar: Açık</button>
-        <button id="themeToggle" class="tool-btn" type="button">🌙 Koyu</button>
-        <button onclick="window.print()" class="tool-btn" type="button">🖨️ PDF</button>
-      </div>
-    </div>
-  </header>
-
   <main class="container">
     <section class="hero">
       <div class="hero-tag">
@@ -684,26 +662,18 @@
   <button id="topBtn" type="button" title="Yukarı çık">↑</button>
 
   <footer>
-    <p><strong>1. Seminer: Kripto Ekosisteminin Evrimi ve Mimarisi</strong> • IEEE • Üstteki <strong>PDF</strong> butonuyla temiz sahne çıktısı alabilirsiniz.</p>
+    <p><strong>1. Seminer: Kripto Ekosisteminin Evrimi ve Mimarisi</strong> • IEEE</p>
   </footer>
 
   <script>
     const progressEl = document.getElementById("scrollProgress");
     const topBtn = document.getElementById("topBtn");
-    const sections = document.querySelectorAll(".deck-section");
-    const navLinks = document.querySelectorAll("#mainNav a[href^='#']");
 
     window.addEventListener("scroll", () => {
       const doc = document.documentElement;
       const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
       progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
       topBtn.classList.toggle("show", window.scrollY > 450);
-
-      let currentId = "";
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
-      });
-      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
     });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
@@ -716,20 +686,6 @@
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", () => {
-      const html = document.documentElement;
-      const isDark = html.getAttribute("data-theme") === "dark";
-      html.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeToggle.textContent = isDark ? "🌙 Koyu" : "☀️ Açık";
-    });
-
-    const notesToggle = document.getElementById("notesToggle");
-    notesToggle.addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-notes");
-      notesToggle.textContent = hidden ? "🎤 Notlar: Gizli" : "🎤 Notlar: Açık";
-    });
 
     // Live BTC price for Satoshi's ~1.1M BTC in the guide
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
