@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitcoin ve Kripto Para — PowerPoint Sunum Taslağı ve Slayt Rehberi</title>
+  <title>1. Seminer: Kripto Ekosisteminin Evrimi ve Mimarisi (IEEE)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -15,17 +15,17 @@
       --bg-mesh-3: rgba(99, 102, 241, 0.13);
       --bg-mesh-4: rgba(14, 165, 233, 0.12);
       --surface: #ffffff;
-      --surface-glass: rgba(255, 255, 255, 0.82);
+      --surface-glass: rgba(255, 255, 255, 0.84);
       --surface-soft: #f1f5f9;
       --text: #0f172a;
       --text-muted: #475569;
       --border: rgba(15, 23, 42, 0.09);
       --border-strong: rgba(15, 23, 42, 0.16);
 
-      --c1: #d97706; --c1-2: #f59e0b; --c1-soft: #fef3c7; --c1-glow: rgba(245, 158, 11, 0.22);
-      --c2: #059669; --c2-2: #10b981; --c2-soft: #d1fae5; --c2-glow: rgba(16, 185, 129, 0.22);
-      --c3: #4f46e5; --c3-2: #818cf8; --c3-soft: #e0e7ff; --c3-glow: rgba(99, 102, 241, 0.24);
-      --c4: #0284c7; --c4-2: #38bdf8; --c4-soft: #e0f2fe; --c4-glow: rgba(14, 165, 233, 0.22);
+      --c1: #d97706; --c1-2: #f59e0b; --c1-soft: #fef3c7;
+      --c2: #4f46e5; --c2-2: #6366f1; --c2-soft: #e0e7ff;
+      --c3: #059669; --c3-2: #10b981; --c3-soft: #d1fae5;
+      --c4: #0284c7; --c4-2: #38bdf8; --c4-soft: #e0f2fe;
 
       --note-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       --note-border: #fcd34d;
@@ -44,17 +44,17 @@
       --bg-mesh-3: rgba(99, 102, 241, 0.18);
       --bg-mesh-4: rgba(56, 189, 248, 0.14);
       --surface: #0f172a;
-      --surface-glass: rgba(15, 23, 42, 0.78);
+      --surface-glass: rgba(15, 23, 42, 0.8);
       --surface-soft: #172236;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.25);
 
-      --c1: #fbbf24; --c1-2: #f59e0b; --c1-soft: rgba(245, 158, 11, 0.14); --c1-glow: rgba(245, 158, 11, 0.28);
-      --c2: #34d399; --c2-2: #10b981; --c2-soft: rgba(16, 185, 129, 0.14); --c2-glow: rgba(16, 185, 129, 0.28);
-      --c3: #a5b4fc; --c3-2: #6366f1; --c3-soft: rgba(99, 102, 241, 0.16); --c3-glow: rgba(99, 102, 241, 0.3);
-      --c4: #38bdf8; --c4-2: #0ea5e9; --c4-soft: rgba(14, 165, 233, 0.15); --c4-glow: rgba(56, 189, 248, 0.28);
+      --c1: #fbbf24; --c1-2: #f59e0b; --c1-soft: rgba(245, 158, 11, 0.14);
+      --c2: #a5b4fc; --c2-2: #6366f1; --c2-soft: rgba(99, 102, 241, 0.16);
+      --c3: #34d399; --c3-2: #10b981; --c3-soft: rgba(16, 185, 129, 0.14);
+      --c4: #38bdf8; --c4-2: #0ea5e9; --c4-soft: rgba(14, 165, 233, 0.15);
 
       --note-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.11) 0%, rgba(217, 119, 6, 0.06) 100%);
       --note-border: rgba(251, 191, 36, 0.35);
@@ -75,10 +75,7 @@
       overflow-x: hidden;
       transition: background 0.35s ease, color 0.35s ease;
     }
-
-    h1, h2, h3, h4 {
-      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-    }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }
     code {
       font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 0.86em;
@@ -88,43 +85,24 @@
       border: 1px solid var(--border);
     }
 
-    /* Ambient Animated Background */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.85;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.85; animation: floatOrb 18s ease-in-out infinite alternate; }
     .orb-1 { width: 420px; height: 420px; background: var(--bg-mesh-1); top: -110px; left: -80px; }
     .orb-2 { width: 460px; height: 460px; background: var(--bg-mesh-3); top: 120px; right: -120px; animation-delay: -5s; }
     .orb-3 { width: 380px; height: 380px; background: var(--bg-mesh-2); bottom: 10%; left: 10%; animation-delay: -9s; }
     .orb-4 { width: 380px; height: 380px; background: var(--bg-mesh-4); bottom: -80px; right: 12%; animation-delay: -13s; }
-
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(28px, -24px) scale(1.06); }
       100% { transform: translate(-22px, 26px) scale(0.96); }
     }
 
-    /* Top Reading Progress Bar */
     #scrollProgress {
-      position: fixed;
-      top: 0; left: 0; height: 3.5px; width: 0%;
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
       background: linear-gradient(90deg, var(--c1-2), var(--c2-2), var(--c3-2), var(--c4-2));
-      z-index: 999;
-      box-shadow: 0 0 12px var(--c3-glow);
-      transition: width 0.08s linear;
+      z-index: 999; transition: width 0.08s linear;
     }
 
-    /* Glassmorphic Header */
     header {
       position: sticky; top: 0; z-index: 100;
       background: var(--surface-glass);
@@ -138,717 +116,565 @@
       gap: 12px; flex-wrap: wrap;
     }
     .brand {
-      font-weight: 800; font-size: 0.98rem; color: var(--text);
+      font-weight: 800; font-size: 0.96rem; color: var(--text);
       text-decoration: none; display: flex; align-items: center; gap: 10px;
       letter-spacing: -0.02em;
     }
     .brand-badge {
       font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.06em;
-      background: linear-gradient(135deg, #0f172a, #334155);
+      background: linear-gradient(135deg, #d97706, #f59e0b);
       color: #fff; padding: 4px 9px; border-radius: 8px;
-    }
-    [data-theme="dark"] .brand-badge {
-      background: linear-gradient(135deg, var(--c3-2), var(--c4-2));
-      color: #070b14;
     }
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
     nav a {
       text-decoration: none; color: var(--text-muted);
-      font-size: 0.84rem; font-weight: 600;
-      padding: 7px 12px; border-radius: 10px;
-      transition: all 0.2s ease;
+      font-size: 0.83rem; font-weight: 600;
+      padding: 7px 11px; border-radius: 10px; transition: all 0.2s ease;
     }
     nav a:hover { background: var(--surface-soft); color: var(--text); }
-    nav a.active {
-      background: var(--text); color: var(--surface);
+    nav a.active { background: var(--text); color: var(--surface); }
+    nav a.cta-nav {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff; font-weight: 700;
     }
+    nav a.cta-nav:hover { opacity: 0.92; color: #fff; }
+
     .nav-tools { display: flex; align-items: center; gap: 6px; }
     .tool-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 5px;
     }
-    .tool-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
+    .tool-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
     .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    /* Hero Section */
-    .hero { padding: 72px 0 42px; text-align: center; }
+    .hero { padding: 68px 0 38px; text-align: center; }
     .hero-tag {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 7px 16px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--border);
       font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
-      margin-bottom: 20px; box-shadow: var(--shadow-sm);
-      animation: fadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--c2-2);
-      box-shadow: 0 0 0 0 var(--c2-glow);
-      animation: pulseDot 2s infinite;
-    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c1-2); animation: pulseDot 2s infinite; }
     @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
     }
     .hero h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
       line-height: 1.1; letter-spacing: -0.035em;
-      max-width: 860px; margin: 0 auto 18px;
-      animation: fadeUp 0.8s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+      max-width: 880px; margin: 0 auto 16px;
     }
     .hero h1 .grad {
       background: linear-gradient(95deg, var(--c1-2), var(--c2-2), var(--c3-2), var(--c4-2));
       background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmer 7s linear infinite;
     }
-    @keyframes shimmer {
-      to { background-position: 220% center; }
-    }
-    .hero p {
-      font-size: 1.07rem; color: var(--text-muted);
-      max-width: 720px; margin: 0 auto 38px;
-      animation: fadeUp 0.8s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
+    @keyframes shimmer { to { background-position: 220% center; } }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 740px; margin: 0 auto 30px; }
 
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .primary-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 0.94rem;
+      padding: 13px 24px; border-radius: 14px;
+      box-shadow: 0 12px 26px rgba(217, 119, 6, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(217, 119, 6, 0.36); }
 
-    /* Seminar Index Card */
+    /* 5-Tur Index Grid */
     .index-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 520px);
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 52px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 14px; margin-bottom: 44px;
     }
+    @media (max-width: 1050px) { .index-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .index-grid { grid-template-columns: 1fr; } }
 
     .index-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      text-decoration: none;
-      color: var(--text);
-      text-align: left;
-      box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; text-decoration: none; color: var(--text);
+      text-align: left; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       overflow: hidden;
     }
-    .index-card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      opacity: 0.9;
-    }
-    .index-card.ic-1::before { background: linear-gradient(90deg, var(--c1), var(--c1-2)); }
-    .index-card.ic-2::before { background: linear-gradient(90deg, var(--c2), var(--c2-2)); }
-    .index-card.ic-3::before { background: linear-gradient(90deg, var(--c3), var(--c3-2)); }
-    .index-card.ic-4::before { background: linear-gradient(90deg, var(--c4), var(--c4-2)); }
+    .index-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .ic-1::before { background: linear-gradient(90deg, var(--c1), var(--c1-2)); }
+    .ic-2::before { background: linear-gradient(90deg, var(--c2), var(--c2-2)); }
+    .ic-3::before { background: linear-gradient(90deg, var(--c3), var(--c3-2)); }
+    .ic-4::before { background: linear-gradient(90deg, var(--c4), var(--c4-2)); }
+    .ic-5::before { background: linear-gradient(90deg, #64748b, #94a3b8); }
+    .index-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .index-card h3 { font-size: 0.94rem; line-height: 1.35; }
+    .index-card .meta { font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); }
 
-    .index-card:hover {
-      transform: translateY(-7px);
-      box-shadow: var(--shadow-lg);
-    }
-    .ic-1:hover { border-color: var(--c1-2); }
-    .ic-2:hover { border-color: var(--c2-2); }
-    .ic-3:hover { border-color: var(--c3-2); }
-    .ic-4:hover { border-color: var(--c4-2); }
-
-    .ic-icon {
-      font-size: 1.6rem;
-      width: 44px; height: 44px; border-radius: 12px;
-      display: grid; place-items: center;
-    }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.05em; padding: 5px 11px; border-radius: 999px; width: fit-content;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; width: fit-content;
     }
     .p1 { background: var(--c1-soft); color: var(--c1); }
     .p2 { background: var(--c2-soft); color: var(--c2); }
     .p3 { background: var(--c3-soft); color: var(--c3); }
     .p4 { background: var(--c4-soft); color: var(--c4); }
 
-    .index-card h3 { font-size: 1.02rem; line-height: 1.35; }
-    .index-card .meta {
-      font-size: 0.8rem; color: var(--text-muted);
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .index-card .arrow { transition: transform 0.25s ease; font-weight: 800; }
-    .index-card:hover .arrow { transform: translateX(4px); }
+    .deck-section { padding: 54px 0 28px; border-top: 1px solid var(--border); }
+    .deck-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 26px; }
+    .deck-head h2 { font-size: clamp(1.45rem, 2.8vw, 2.15rem); line-height: 1.18; letter-spacing: -0.025em; margin-top: 8px; }
+    .deck-meta { font-size: 0.83rem; color: var(--text-muted); font-weight: 600; background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; }
 
-    /* Seminar Deck Sections */
-    .deck-section {
-      padding: 68px 0 36px;
-      border-top: 1px solid var(--border);
-    }
-    .deck-head {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      flex-wrap: wrap; gap: 18px; margin-bottom: 32px;
-    }
-    .deck-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.3rem);
-      line-height: 1.18; letter-spacing: -0.025em; margin-top: 10px;
-      max-width: 780px;
-    }
-    .deck-meta {
-      font-size: 0.84rem; color: var(--text-muted); font-weight: 600;
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 9px 15px; border-radius: 12px; box-shadow: var(--shadow-sm);
-    }
-
-    /* Slide Cards & Scroll Reveal */
-    .slides-list { display: grid; gap: 26px; }
+    .slides-list { display: grid; gap: 22px; }
     .slide-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .slide-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .slide-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .slide-top {
-      padding: 13px 24px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px;
+      padding: 12px 24px; background: var(--surface-soft); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .slide-num {
-      font-size: 0.79rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--text-muted);
-      display: flex; align-items: center; gap: 8px;
-    }
+    .slide-num { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
     .slide-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .d1 { background: var(--c1-2); } .d2 { background: var(--c2-2); }
     .d3 { background: var(--c3-2); } .d4 { background: var(--c4-2); }
+    .slide-type { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
 
-    .slide-type {
-      font-size: 0.76rem; font-weight: 700; padding: 4px 11px;
-      border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border); color: var(--text-muted);
-    }
+    .slide-canvas { padding: 26px 30px; }
+    @media (max-width: 640px) { .slide-canvas { padding: 20px 18px; } }
+    .slide-canvas h3 { font-size: clamp(1.16rem, 2vw, 1.42rem); line-height: 1.25; margin-bottom: 12px; }
+    .slide-lead { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 16px; }
 
-    .slide-canvas { padding: 30px 32px; }
-    @media (max-width: 640px) { .slide-canvas { padding: 22px 20px; } }
-    .slide-canvas h3 {
-      font-size: clamp(1.2rem, 2.2vw, 1.48rem);
-      line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.02em;
-    }
-    .slide-lead {
-      font-size: 0.98rem; color: var(--text-muted); margin-bottom: 18px;
-    }
+    .slide-cols { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+    .slide-cols-even { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    @media (max-width: 840px) { .slide-cols, .slide-cols-even { grid-template-columns: 1fr; } }
 
-    /* Slide Grids */
-    .slide-cols { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px; align-items: center; }
-    .slide-cols-even { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-    .slide-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 840px) {
-      .slide-cols, .slide-cols-even, .slide-cols-3 { grid-template-columns: 1fr; }
-    }
-
-    /* Bullets */
-    .slide-bullets { list-style: none; display: grid; gap: 11px; }
+    .slide-bullets { list-style: none; display: grid; gap: 10px; }
     .slide-bullets li {
-      padding: 12px 16px; background: var(--surface-soft);
-      border-radius: 12px; font-size: 0.94rem;
-      border-left: 3.5px solid var(--border);
-      transition: transform 0.2s ease;
+      padding: 11px 15px; background: var(--surface-soft); border-radius: 12px;
+      font-size: 0.93rem; border-left: 3.5px solid var(--border);
     }
-    .slide-bullets li:hover { transform: translateX(4px); }
     .b1 li { border-left-color: var(--c1-2); }
     .b2 li { border-left-color: var(--c2-2); }
     .b3 li { border-left-color: var(--c3-2); }
     .b4 li { border-left-color: var(--c4-2); }
 
-    /* Stat & Mini Cards */
-    .big-stat-row {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px; margin: 16px 0 18px;
-    }
-    .stat-box {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px 16px; text-align: center;
-      transition: transform 0.25s ease;
-    }
-    .stat-box:hover { transform: translateY(-3px); }
-    .stat-box .num { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.75rem; font-weight: 800; line-height: 1.15; margin-bottom: 5px; }
-    .stat-box .lbl { font-size: 0.82rem; color: var(--text-muted); }
+    .mini-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .mini-card h4 { font-size: 0.98rem; margin-bottom: 6px; }
+    .mini-card p { font-size: 0.88rem; color: var(--text-muted); }
 
-    .mini-card {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .mini-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-    .mini-card h4 { font-size: 1rem; margin-bottom: 7px; }
-    .mini-card p { font-size: 0.89rem; color: var(--text-muted); }
-
-    .quote-box {
-      padding: 18px 22px; border-radius: 14px;
+    .bridge-strip {
+      margin-top: 14px; padding: 13px 16px; border-radius: 12px;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc; font-size: 0.96rem; font-weight: 600; margin: 14px 0;
-      box-shadow: var(--shadow-sm);
-    }
-    .quote-box small {
-      display: block; margin-top: 6px; font-weight: 500; color: #94a3b8; font-size: 0.83rem;
+      color: #fef9c3; font-size: 0.9rem; font-weight: 600;
     }
 
-    /* Coffee Break Card */
-    .coffee-card {
-      border-radius: var(--radius);
-      padding: 22px 28px;
-      text-align: center;
-      border: 2px dashed var(--border-strong);
-      position: relative;
-      overflow: hidden;
-    }
-    .coffee-1 { background: var(--c1-soft); border-color: var(--c1-2); }
-    .coffee-2 { background: var(--c2-soft); border-color: var(--c2-2); }
-    .coffee-3 { background: var(--c3-soft); border-color: var(--c3-2); }
-    .coffee-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
-    .coffee-card p { font-size: 0.9rem; opacity: 0.88; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; }
-    table.ppt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    table.ppt-table th, table.ppt-table td {
-      padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);
-    }
-    table.ppt-table tr:last-child td { border-bottom: none; }
-    table.ppt-table th { background: var(--surface-soft); font-weight: 700; }
-
-    /* SVG Illustration Frame + SVG Animations */
-    .svg-frame {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-    }
+    .svg-frame { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .svg-frame svg { width: 100%; height: auto; display: block; }
 
-    .svg-flow {
-      stroke-dasharray: 6 5;
-      animation: dashFlow 1.8s linear infinite;
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -22; }
-    }
-    .svg-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgPulse 2.8s ease-in-out infinite;
-    }
-    @keyframes svgPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.72; transform: scale(1.06); }
-    }
-    .svg-ring {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: ringBreath 4s ease-in-out infinite;
-    }
-    @keyframes ringBreath {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 0.4; }
-    }
-
-    /* Speaker Notes Strip */
     .speaker-note {
-      background: var(--note-bg);
-      border-top: 1px dashed var(--note-border);
-      padding: 15px 28px;
-      font-size: 0.88rem;
-      color: var(--note-text);
-      transition: all 0.25s ease;
+      background: var(--note-bg); border-top: 1px dashed var(--note-border);
+      padding: 13px 26px; font-size: 0.87rem; color: var(--note-text);
     }
     .speaker-note strong { color: var(--note-strong); }
     body.hide-notes .speaker-note { display: none; }
 
-    /* PPT Launch Banner at Bottom of Each Seminar */
     .ppt-launch {
-      margin-top: 26px;
-      padding: 22px 26px;
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: #ffffff;
+      margin-top: 34px; padding: 24px 28px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; color: #fff;
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #b45309 100%);
       box-shadow: var(--shadow-md);
     }
-    .ppt-launch h4 { font-size: 1.12rem; margin-bottom: 4px; }
-    .ppt-launch p { font-size: 0.88rem; opacity: 0.9; }
-    .ppt-launch.l1 { background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #b45309 100%); }
-    .ppt-launch.l2 { background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%); }
-    .ppt-launch.l3 { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #4338ca 100%); }
-    .ppt-launch.l4 { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #0369a1 100%); }
+    .ppt-launch h4 { font-size: 1.14rem; margin-bottom: 4px; }
+    .ppt-launch p { font-size: 0.88rem; opacity: 0.92; }
     .ppt-btn {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #ffffff; color: #0f172a;
-      text-decoration: none; font-weight: 800; font-size: 0.92rem;
-      padding: 12px 22px; border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: #fff; color: #0f172a; text-decoration: none;
+      font-weight: 800; font-size: 0.92rem; padding: 12px 22px; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); transition: transform 0.2s ease;
     }
-    .ppt-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
+    .ppt-btn:hover { transform: translateY(-2px); }
 
-    /* Back to Top */
     #topBtn {
       position: fixed; bottom: 24px; right: 24px; z-index: 90;
       width: 44px; height: 44px; border-radius: 14px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-size: 1.1rem; font-weight: 800;
-      cursor: pointer; box-shadow: var(--shadow-md);
-      opacity: 0; pointer-events: none; transform: translateY(12px);
-      transition: all 0.25s ease;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none; transform: translateY(12px); transition: all 0.25s ease;
     }
     #topBtn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    #topBtn:hover { transform: translateY(-3px); }
 
-    footer {
-      margin-top: 72px; padding: 40px 24px; border-top: 1px solid var(--border);
-      text-align: center; color: var(--text-muted); font-size: 0.88rem;
-    }
+    footer { margin-top: 64px; padding: 36px 24px; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.87rem; }
 
     @media print {
       .ambient-bg, header, #scrollProgress, #topBtn { display: none !important; }
       body { background: #fff; color: #000; }
       .reveal { opacity: 1 !important; transform: none !important; }
-      .slide-card { break-inside: avoid; box-shadow: none; margin-bottom: 18px; }
+      .slide-card { break-inside: avoid; box-shadow: none; margin-bottom: 16px; }
     }
   </style>
 </head>
 <body>
   <div id="scrollProgress"></div>
   <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
+    <div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="orb orb-3"></div><div class="orb orb-4"></div>
   </div>
 
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand">
-        <span class="brand-badge">PPT STUDIO</span>
-        <span>Kripto Para Sunum Rehberi</span>
+        <span class="brand-badge">IEEE SEMİNER</span>
+        <span>Kripto Ekosisteminin Evrimi ve Mimarisi</span>
       </a>
       <nav id="mainNav">
-        <a href="#seminer-1">Seminer Akışı</a>
-        <a href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener">Tam Ekran Sunum →</a>
+        <a href="#tur-1">1. Tur</a>
+        <a href="#tur-2">2. Tur</a>
+        <a href="#tur-3">3. Tur</a>
+        <a href="#tur-4">4. Tur</a>
+        <a href="#tur-5">5. Tur</a>
+        <a href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener" class="cta-nav">Tam Ekran Sunum →</a>
       </nav>
       <div class="nav-tools">
-        <button id="notesToggle" class="tool-btn" type="button" title="Konuşmacı notlarını gizle veya göster">🎤 Notlar: Açık</button>
-        <button id="themeToggle" class="tool-btn" type="button" title="Açık / Koyu tema">🌙 Koyu</button>
-        <button onclick="window.print()" class="tool-btn" type="button" title="PDF olarak yazdır">🖨️ PDF</button>
+        <button id="notesToggle" class="tool-btn" type="button">🎤 Notlar: Açık</button>
+        <button id="themeToggle" class="tool-btn" type="button">🌙 Koyu</button>
+        <button onclick="window.print()" class="tool-btn" type="button">🖨️ PDF</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- HERO -->
     <section class="hero">
       <div class="hero-tag">
         <span class="pulse-dot"></span>
-        PowerPoint'e Birebir Dönüştürülebilir • Slayt + Özel Görsel + Konuşmacı Notu
+        1. Seminer • Hedef Kitle: Mühendislik / Teknoloji Öğrencileri (IEEE) • 45–50 Dakika
       </div>
-      <h1>Kripto Para Semineri İçin <span class="grad">Görsel Sunum Taslağı</span> ve Sahne Rehberi</h1>
+      <h1>Kripto Ekosisteminin <span class="grad">Evrimi ve Mimarisi</span></h1>
       <p>
-        Sıfır bilgi düzeyindeki dinleyiciyi ilk dakikadan yakalayan, jargon yerine akılda kalıcı benzetmelerle
-        kurulmuş tam seminer akışı. Üst menüden <strong>Konuşmacı Notlarını</strong> tek tıkla gizleyip
-        saf slayt görünümüne geçebilir veya <strong>PDF</strong> olarak dışa aktarabilirsin.
+        2008 küresel finansal krizinden Bitcoin'in doğumuna; Ethereum, Layer-2 ölçeklenmesi, Solana ve Monero mimarilerinden
+        cüzdan/borsa altyapısına ve Sui, DePIN, DeSoc, RWA dünyasına uzanan 5 turluk teknik sahne rehberi.
       </p>
 
+      <div class="hero-actions">
+        <a class="primary-btn" href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener">📽️ 13 Slaytlık Tam Ekran Sunumu Aç →</a>
+      </div>
+
       <div class="index-grid">
-        <a href="#seminer-1" class="index-card ic-1">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="pill p1">Seminer 01</span>
-            <span class="ic-icon p1">₿</span>
-          </div>
-          <h3>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası</h3>
-          <div class="meta"><span>90–120 dk • 6 Bölüm + Demo</span><span class="arrow">→</span></div>
+        <a href="#tur-1" class="index-card ic-1">
+          <span class="pill p1">1. Tur • 0–12 dk</span>
+          <h3>Paradigma Değişimi &amp; Bitcoin'in Doğuşu</h3>
+          <div class="meta"><span>2008 • PoW • 1.1M BTC</span><span>→</span></div>
+        </a>
+        <a href="#tur-2" class="index-card ic-2">
+          <span class="pill p2">2. Tur • 12–26 dk</span>
+          <h3>Bitcoin Sonrası Çağ &amp; Alternatif Mimariler</h3>
+          <div class="meta"><span>ETH • L2 • SOL • XMR</span><span>→</span></div>
+        </a>
+        <a href="#tur-3" class="index-card ic-3">
+          <span class="pill p3">3. Tur • 26–37 dk</span>
+          <h3>Pratik Altyapı: Cüzdanlar &amp; Borsalar</h3>
+          <div class="meta"><span>Keys • CEX vs. DEX</span><span>→</span></div>
+        </a>
+        <a href="#tur-4" class="index-card ic-4">
+          <span class="pill p4">4. Tur • 37–45 dk</span>
+          <h3>Büyük Resim: Sadece Al-Sat Değildir</h3>
+          <div class="meta"><span>Sui • DePIN • DeSoc • RWA</span><span>→</span></div>
+        </a>
+        <a href="#tur-5" class="index-card ic-5">
+          <span class="pill p1">5. Tur • 45–50 dk</span>
+          <h3>Soru – Cevap &amp; Atölye Daveti</h3>
+          <div class="meta"><span>Q&amp;A • 2 Saatlik Atölye</span><span>→</span></div>
         </a>
       </div>
     </section>
 
-    <!-- ============================================================ -->
-    <!-- SEMINER 1: BITCOIN & KRIPTO                                  -->
-    <!-- ============================================================ -->
-    <section id="seminer-1" class="deck-section">
+    <!-- 1. TUR -->
+    <section id="tur-1" class="deck-section">
       <div class="deck-head reveal">
         <div>
-          <span class="pill p1">Seminer 01 • Sıfır Bilgi Düzeyi • 90–120 Dakika</span>
-          <h2>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası: Kripto Para Semineri</h2>
+          <span class="pill p1">1. Tur • 0 – 12 Dakika</span>
+          <h2>Paradigma Değişimi ve Bitcoin'in Doğuşu</h2>
         </div>
-        <div class="deck-meta">⏱️ 6 Bölüm + Kahve Molası • Canlı Blokzincir Demosu</div>
+        <div class="deck-meta">⏱️ 4 Alt Başlık • Genesis Block + Patoshi Köprüsü</div>
       </div>
 
       <div class="slides-list">
-        <!-- 1.1 -->
         <article class="slide-card reveal">
           <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 1. Bölüm — Paranın Evrimi ve "Neden Kripto?"</span>
-            <span class="slide-type">⏱️ 15–20 Dakika</span>
-          </div>
-          <div class="slide-canvas">
-            <h3>Teknik Terimlerden Önce Temel Problem: Para Nasıl Değişti?</h3>
-            <p class="slide-lead">
-              Takas → Altın → Kâğıt Para → Dijital Bankacılık. Peki dijitalleşen dünyada paramız neden hâlâ
-              eski kurallara ve aracı kurumlara bağlı?
-            </p>
-            <ul class="slide-bullets b1">
-              <li><strong>Mevcut Sistemin 4 Sorunu:</strong> Enflasyon (paranın sınırsız basılabilmesi), aracı kurumlara bağımlılık (bankalar, SWIFT bekleme süreleri), yüksek transfer ücretleri ve sansür / hesap dondurma ihtimali.</li>
-              <li><strong>Çifte Harcama Sorunu:</strong> Bir fotoğrafı arkadaşınıza gönderince kopyası sizde kalır; peki internette kopyalanmadan değer göndermek nasıl mümkün olur?</li>
-              <li><strong>Seminerin Temel Sorusu:</strong> <em>"Arada bir banka olmadan, internet üzerinden birbirimize güvenli bir şekilde değer gönderebilir miyiz?"</em></li>
-            </ul>
-          </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu &amp; Zorunlu Uyarı:</strong> Seminerin en başında mutlaka belirt: <em>"Burada anlatılanlar finansal okuryazarlık amaçlıdır, kesinlikle yatırım tavsiyesi değildir."</em> Jargon kullanmadan, günlük hayattan SWIFT gecikmesi ve enflasyon örnekleriyle başla.
-          </div>
-        </article>
-
-        <!-- 1.2 -->
-        <article class="slide-card reveal">
-          <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 2. Bölüm — Bitcoin ve Blokzincir (Blockchain) Mantığı</span>
-            <span class="slide-type">⏱️ 25–30 Dakika • En Kritik Bölüm</span>
+            <span class="slide-num"><span class="slide-dot d1"></span> 1.1 — 2008 Krizi ve Güven Problemi</span>
+            <span class="slide-type">⏱️ 2 Dakika • Görsel: The Times Manşeti</span>
           </div>
           <div class="slide-canvas">
             <div class="slide-cols">
               <div>
-                <h3>Dijital Altın ve Şeffaf Ortak Hesap Defteri</h3>
+                <h3>Merkezi Kurumlara Duyulan Güvenin Çöküşü</h3>
                 <ul class="slide-bullets b1">
-                  <li><strong>Bitcoin Nedir?</strong> Satoshi Nakamoto'nun 2008 küresel finansal krizine tepkisi. Sadece <strong>21 milyon adet</strong> ile sınırlı arz ve "Dijital Altın" kavramı.</li>
-                  <li><strong>Blokzincir Analojisi:</strong> Mahalledeki herkesin aynı anda not tuttuğu, şeffaf ve kimsenin gizlice sayfasını yırtamadığı ortak hesap defteri (ortak Excel dosyası).</li>
-                  <li><strong>Merkeziyetsizlik &amp; Madencilik:</strong> Bu defteri tek bir patron değil; "muhasebeci ve güvenlik görevlisi" gibi çalışan madenciler korur ve emeklerinin karşılığında Bitcoin ödülü kazanır.</li>
+                  <li>2008 küresel finansal krizini salt ekonomik bir çöküş değil, <strong>merkezi kurumlara duyulan güvenin kırılması</strong> olarak çerçevele.</li>
+                  <li><strong>Genesis Block Görseli:</strong> Bitcoin'in 3 Ocak 2009'da üretilen ilk bloğuna kazınan <em>The Times</em> manşeti: <code>"Chancellor on brink of second bailout for banks"</code>.</li>
                 </ul>
               </div>
               <div class="svg-frame">
-                <svg viewBox="0 0 430 235" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="btcG" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#fbbf24" />
-                      <stop offset="100%" stop-color="#d97706" />
-                    </linearGradient>
-                  </defs>
-                  <rect x="10" y="12" width="182" height="140" rx="14" fill="var(--surface)" stroke="var(--border-strong)" />
-                  <text x="101" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">MERKEZİ (BANKA)</text>
-                  <line x1="101" y1="92" x2="50" y2="62" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="101" y1="92" x2="152" y2="62" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="101" y1="92" x2="50" y2="124" stroke="#94a3b8" stroke-width="1.5" />
-                  <line x1="101" y1="92" x2="152" y2="124" stroke="#94a3b8" stroke-width="1.5" />
-                  <circle cx="101" cy="92" r="19" fill="#475569" />
-                  <text x="101" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">MERKEZ</text>
-                  <circle cx="50" cy="62" r="7" fill="#94a3b8" /><circle cx="152" cy="62" r="7" fill="#94a3b8" />
-                  <circle cx="50" cy="124" r="7" fill="#94a3b8" /><circle cx="152" cy="124" r="7" fill="#94a3b8" />
-
-                  <rect x="238" y="12" width="182" height="140" rx="14" fill="var(--surface)" stroke="#f59e0b" stroke-width="1.6" />
-                  <text x="329" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">ORTAK DEFTER (P2P)</text>
-                  <g stroke="#f59e0b" stroke-width="1.5" class="svg-flow">
-                    <line x1="276" y1="68" x2="329" y2="56" /><line x1="329" y1="56" x2="382" y2="72" />
-                    <line x1="276" y1="68" x2="288" y2="124" /><line x1="288" y1="124" x2="372" y2="124" />
-                    <line x1="372" y1="124" x2="382" y2="72" /><line x1="276" y1="68" x2="372" y2="124" />
-                    <line x1="329" y1="56" x2="288" y2="124" />
-                  </g>
-                  <circle class="svg-pulse" cx="276" cy="68" r="8.5" fill="url(#btcG)" />
-                  <circle class="svg-pulse" cx="329" cy="56" r="8.5" fill="url(#btcG)" />
-                  <circle class="svg-pulse" cx="382" cy="72" r="8.5" fill="url(#btcG)" />
-                  <circle class="svg-pulse" cx="288" cy="124" r="8.5" fill="url(#btcG)" />
-                  <circle class="svg-pulse" cx="372" cy="124" r="8.5" fill="url(#btcG)" />
-
-                  <!-- Mini Blockchain Strip -->
-                  <rect x="22" y="172" width="108" height="48" rx="10" fill="url(#btcG)" />
-                  <text x="76" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #1</text>
-                  <text x="76" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">21M Sabit Arz</text>
-                  <line x1="130" y1="196" x2="161" y2="196" stroke="#f59e0b" stroke-width="2.5" class="svg-flow" />
-                  <rect x="161" y="172" width="108" height="48" rx="10" fill="url(#btcG)" opacity="0.9" />
-                  <text x="215" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #2</text>
-                  <text x="215" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">Değiştirilemez</text>
-                  <line x1="269" y1="196" x2="300" y2="196" stroke="#f59e0b" stroke-width="2.5" class="svg-flow" />
-                  <rect x="300" y="172" width="108" height="48" rx="10" fill="url(#btcG)" opacity="0.8" />
-                  <text x="354" y="194" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Blok #3</text>
-                  <text x="354" y="209" text-anchor="middle" font-size="8.5" fill="#fef3c7">Herkese Açık</text>
+                <svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="364" height="164" rx="12" fill="#f5efe2" stroke="#d6c7a9" stroke-width="2" />
+                  <text x="190" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="900" fill="#1c1917">THE TIMES • 03 JAN 2009</text>
+                  <line x1="28" y1="48" x2="352" y2="48" stroke="#78716c" />
+                  <text x="190" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="900" fill="#0c0a09">Chancellor on brink of</text>
+                  <text x="190" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="900" fill="#991b1b">second bailout for banks</text>
+                  <rect x="28" y="124" width="324" height="32" rx="6" fill="#1c1917" />
+                  <text x="190" y="144" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#fde047">Genesis Block #0 — Değiştirilemez Zaman Damgası</text>
                 </svg>
               </div>
             </div>
           </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu:</strong> <em>Hashrate, consensus, nonce</em> gibi teknik jargona girme! "İşlem gücü", "ortak onay", "dijital noter" gibi Türkçe benzetmelerle anlat. 10.000 BTC'ye alınan 2 pizza hikayesini bu bölümde ara espri olarak kullanabilirsin.
-          </div>
+          <div class="speaker-note"><strong>🎤 Konuşmacı Notu:</strong> Manşetin kasıtlı olarak bloğun coinbase verisine gömülmesi, Bitcoin'in neden var olduğunun teknik ve tarihsel manifestosudur.</div>
         </article>
 
-        <!-- 1.3 -->
         <article class="slide-card reveal">
           <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 3. Bölüm — Altcoinler, Ethereum ve Web3 Ekosistemi</span>
-            <span class="slide-type">⏱️ 15–20 Dakika</span>
+            <span class="slide-num"><span class="slide-dot d1"></span> 1.2 — Mit Yıkımı: Dijital Para Zaten Vardı</span>
+            <span class="slide-type">⏱️ 2 Dakika • Bilgisayar Bilimi Problemi</span>
           </div>
           <div class="slide-canvas">
-            <h3>Bitcoin Dışındaki Dünya Ne İşe Yarıyor?</h3>
-            <div class="slide-cols-even">
-              <div class="mini-card">
-                <h4>🪙 Altcoin &amp; Ethereum (Otomat Makinesi)</h4>
-                <p><strong>Altcoin:</strong> Bitcoin dışındaki tüm kripto paralar. <strong>Ethereum &amp; Akıllı Sözleşmeler:</strong> Tıpkı bir otomat makinesi gibidir — parayı atarsın, şart sağlanırsa ürünü alırsın; kasiyere veya notere gerek yoktur.</p>
-              </div>
-              <div class="mini-card">
-                <h4>💵 Stabil Coin, NFT ve DeFi (Kısaca)</h4>
-                <p><strong>Stabil Coin (USDT, USDC):</strong> Kripto dünyasının "doları"; fiyat oynaklığından korunma aracı.<br /><strong>NFT:</strong> Dijital tapu. <strong>DeFi:</strong> Banka şubesi olmadan çalışan finans.</p>
-              </div>
-            </div>
-          </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu:</strong> Bu bölümde detaya boğulma; özellikle "otomat makinesi" benzetmesi akıllı sözleşmeyi 10 saniyede herkesin zihninde oturtur.
-          </div>
-        </article>
-
-        <!-- Coffee Break 1 -->
-        <div class="coffee-card coffee-1 reveal">
-          <h3>☕ 10–15 Dakikalık Kahve Molası</h3>
-          <p>İlk 3 bölümdeki kavramsal temelin sindirilmesi ve katılımcı sorularının demlenmesi için ideal ara.</p>
-        </div>
-
-        <!-- 1.4 -->
-        <article class="slide-card reveal">
-          <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 4. Bölüm — Pratik Kullanım: Cüzdanlar ve Borsalar</span>
-            <span class="slide-type">⏱️ 20 Dakika</span>
-          </div>
-          <div class="slide-canvas">
-            <h3>"Peki Bu Meret Nerede Duruyor?"</h3>
-            <div class="slide-cols">
-              <div class="slide-bullets b1">
-                <li><strong>🏦 Kripto Borsaları (Paribu, BtcTurk, Binance):</strong> <em>"Burası bir döviz bürosu gibidir, kendi kişisel kasanız değildir"</em> vurgusu.</li>
-                <li><strong>📱 Sıcak vs. Soğuk Cüzdan:</strong> Sıcak cüzdan (mobil/tarayıcı) günlük cep cüzdanı; Soğuk cüzdan (USB benzeri donanım) çevrimdışı çelik kasadır.</li>
-                <li><strong>🔑 Altın Kural:</strong> <em>"Not your keys, not your coins"</em> (Anahtar sende değilse para senin değildir). 12/24 kelimelik kurtarma ifadesini (Seed Phrase) sadece kâğıda yaz!</li>
-              </div>
-              <div class="svg-frame">
-                <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg">
-                  <text x="210" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text-muted)">KRİPTO SAKLAMA HİYERARŞİSİ</text>
-                  <rect x="16" y="42" width="114" height="118" rx="12" fill="var(--surface)" stroke="var(--border-strong)" />
-                  <text x="73" y="74" text-anchor="middle" font-size="22">🏦</text>
-                  <text x="73" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Borsa</text>
-                  <text x="73" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Döviz Bürosu</text>
-                  <text x="73" y="135" text-anchor="middle" font-size="8.5" fill="#dc2626">Anahtar Sende Değil</text>
-
-                  <path d="M132 100 L150 100" stroke="#f59e0b" stroke-width="2" class="svg-flow" />
-
-                  <rect x="153" y="42" width="114" height="118" rx="12" fill="var(--surface)" stroke="#f59e0b" />
-                  <text x="210" y="74" text-anchor="middle" font-size="22">📱</text>
-                  <text x="210" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Sıcak Cüzdan</text>
-                  <text x="210" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Günlük Cep</text>
-                  <text x="210" y="135" text-anchor="middle" font-size="8.5" fill="#d97706">İnternete Bağlı</text>
-
-                  <path d="M269 100 L287 100" stroke="#10b981" stroke-width="2" class="svg-flow" />
-
-                  <rect x="290" y="42" width="114" height="118" rx="12" fill="var(--c1-soft)" stroke="#d97706" stroke-width="1.8" />
-                  <text x="347" y="74" text-anchor="middle" font-size="22">🔐</text>
-                  <text x="347" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">Soğuk Cüzdan</text>
-                  <text x="347" y="118" text-anchor="middle" font-size="9" fill="var(--text-muted)">Çelik Kasa (USB)</text>
-                  <text x="347" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="#059669">Çevrimdışı Güvenlik</text>
-
-                  <text x="210" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--c1)">🔑 12/24 Kelime = Kasanın Tek Anahtarı (Asla Dijital Fotoğraf Çekme!)</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu:</strong> Katılımcıların en çok yanıldığı nokta "coinler telefonumun veya USB'nin içinde duruyor" sanmasıdır. Kısaca açıkla: Coinler blokzincirde durur; cüzdan sadece o kasanın anahtarıdır!
-          </div>
-        </article>
-
-        <!-- 1.5 -->
-        <article class="slide-card reveal">
-          <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 5. Bölüm — Güvenlik, Dolandırıcılıklar ve Risk Yönetimi</span>
-            <span class="slide-type">⏱️ 15–20 Dakika</span>
-          </div>
-          <div class="slide-canvas">
-            <h3>Yeni Başlayanların En Çok Para Kaybettiği Tuzaklar</h3>
+            <h3>Çift Harcama (Double-Spending) Problemi</h3>
             <ul class="slide-bullets b1">
-              <li><strong>Klasik Dolandırıcılıklar:</strong> Sahte airdrop'lar, "Bana 1 gönder 2 göndereyim" tuzakları, Telegram/WhatsApp yatırım grupları ve sahte borsa linkleri (Phishing).</li>
-              <li><strong>Volatilite (Oynaklık) Gerçeği:</strong> Kripto paralar %200 yükselebildiği gibi, kısa sürede %50–70 de düşebilir.</li>
-              <li><strong>Yatırım Psikolojisi — FOMO &amp; DYOR:</strong> Fırsatı kaçırma paniğiyle (FOMO) tepe fiyattan alma; mutlaka kendi araştırmanı yap (DYOR). <strong>Borçla veya acil ihtiyaç parasıyla asla işlem yapma!</strong></li>
+              <li>Satoshi Nakamoto "dijital para" fikrini icat etmedi — 1980'lerden beri <strong>DigiCash</strong>, <strong>Bit Gold</strong> ve <strong>Hashcash</strong> gibi öncü denemeler vardı.</li>
+              <li><strong>Asıl Çözülemeyen Problem:</strong> Merkezi bir banka veya sunucu olmadan, dijital bir paranın kopyalanıp iki kez harcanmasını (<em>Double-Spending</em>) nasıl engellersin?</li>
             </ul>
           </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu:</strong> "Birisi size Telegram'da 'garanti 10 kat kazanç' diyorsa, tek garantisi sizin paranızın onun cebine gideceğidir" diyerek net bir uyarı bırak.
+          <div class="speaker-note"><strong>🎤 Konuşmacı Notu:</strong> Mühendislik öğrencilerine bunu bir dağıtık sistemler / Bizans Generalleri problemi olarak konumlandırmak ilgiyi anında yükseltir.</div>
+        </article>
+
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 1.3 — Çözüm: Blokzincir Mimarisi ve Proof of Work</span>
+            <span class="slide-type">⏱️ 4 Dakika • Mimari</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Aracısız Mutabakat: Kriptografik Zincir + Hesaplama Gücü</h3>
+            <ul class="slide-bullets b1">
+              <li><strong>Blokzincir:</strong> İşlemler kriptografik olarak birbirine bağlı (hash zinciri) bloklara yazılır; defterin kopyası tüm P2P ağa dağıtılır.</li>
+              <li><strong>Proof of Work (Madencilik):</strong> Ağ güvenliği tek bir kuruma değil, gerçek hesaplama gücüne dayandırılır; geçmişi sahtelemek ekonomik olarak imkânsız hale gelir.</li>
+            </ul>
           </div>
         </article>
 
-        <!-- 1.6 -->
         <article class="slide-card reveal">
           <div class="slide-top">
-            <span class="slide-num"><span class="slide-dot d1"></span> 6. Bölüm — Canlı Demo, Soru-Cevap ve Sunum İpuçları</span>
-            <span class="slide-type">⏱️ 15 Dakika • Kapanış</span>
+            <span class="slide-num"><span class="slide-dot d1"></span> 1.4 — İlk Günler ve Dokunulmayan 1.1 Milyon BTC</span>
+            <span class="slide-type">⏱️ 4 Dakika • Canlı Değer + Köprü Detayı</span>
           </div>
           <div class="slide-canvas">
-            <h3>Soyut Kavramı Somutlaştır: Canlı Blokzincir Turu</h3>
-            <div class="slide-cols-even">
-              <div class="mini-card">
-                <h4>🌐 Ekranda Canlı Gösterim</h4>
-                <p>Tarayıcıdan <strong>Mempool.space</strong> veya <strong>Etherscan</strong> açarak tam o saniyede dünya genelinde gerçekleşen gerçek transferleri ve dolan blokları canlı izlet.</p>
-              </div>
-              <div class="mini-card">
-                <h4>❓ Salondan Kesin Gelecek 3 Soru</h4>
-                <p>1) "Devletler yasaklar mı?"<br />2) "Bitcoin'in fişi çekilebilir mi?"<br />3) "Peki şimdi alınır mı?"</p>
-              </div>
-            </div>
-            <div class="quote-box">
-              🎯 Sunum İpuçları (Sıfır Kitle İçin): Jargon Yasağı (gas fee yerine işlem ücreti de) • Başta ve sonda "Yatırım tavsiyesi değildir" uyarısı • Bolca günlük benzetme (altın, noter, ortak Excel, otomat makinesi).
+            <h3>Satoshi'nin İlk Yılı ve Patoshi Pattern</h3>
+            <ul class="slide-bullets b1">
+              <li>Ağ ilk kurulduğunda kimse olmadığı için Satoshi, ağı ayakta tutmak ve erken saldırılardan korumak adına ilk yıl tek başına madencilik yaptı.</li>
+              <li>Bu süreçte biriken <strong>~1.1 Milyon BTC</strong>'nin güncel piyasa değeri: <strong id="guideSatoshiUsd">≈ $100+ Milyar (Canlı hesaplanıyor...)</strong></li>
+            </ul>
+            <div class="bridge-strip">
+              🔗 Köprü Detayı (2. Tur Monero'ya Bağlantı): Blokzincir tamamen şeffaf olduğu için bu cüzdanları ve Satoshi'nin blok üretim desenini (<strong>Patoshi Pattern</strong>) görebiliyoruz; 2009'dan beri tek bir satoshi bile yerinden oynamadı.
             </div>
           </div>
-          <div class="speaker-note">
-            <strong>🎤 Konuşmacı Notu:</strong> "Şimdi alınır mı?" sorusuna hazır cevap: "Benim işim size ne alacağınızı değil, neyi neden incelemeniz gerektiğini göstermek. Önce teknolojiyi ve güvenliği öğrenin, kararı kendi risk bütçenizle verin."
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. TUR -->
+    <section id="tur-2" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p2">2. Tur • 12 – 26 Dakika</span>
+          <h2>Bitcoin Sonrası Çağ ve Alternatif Mimariler</h2>
+        </div>
+        <div class="deck-meta">⏱️ 14 Dakika • Ethereum, L2, Solana ve Monero</div>
+      </div>
+
+      <div class="slides-list">
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 2.1 — Ethereum Neden Çıktı?</span>
+            <span class="slide-type">⏱️ 4 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Hesap Makinesinden Küresel Bilgisayara</h3>
+            <ul class="slide-bullets b2">
+              <li>Bitcoin tek amaçlı bir "hesap makinesi" gibi yalnızca değer transferi yapıyordu.</li>
+              <li><strong>Vitalik Buterin:</strong> <em>"Bu merkeziyetsiz yapının üzerine sadece para değil, kod da koyalım"</em> diyerek Ethereum'u çıkardı.</li>
+              <li><strong>Akıllı Sözleşmeler (Smart Contracts):</strong> Blokzincir, üzerinde uygulamalar çalışabilen küresel bir bilgisayara dönüştü.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 2.2 — Ölçeklenme Krizi ve Layer-2 (L2) Bölünmesi</span>
+            <span class="slide-type">⏱️ 4 Dakika • Viyadük Analojisi</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Gas Fee Patlaması ve Modüler Ölçeklenme</h3>
+            <ul class="slide-bullets b2">
+              <li>Herkes bu küresel bilgisayarı kullanınca ağ tıkandı ve işlem ücretleri (<strong>Gas Fee</strong>) fırladı.</li>
+              <li>Ethereum, güvenliğinden ve merkeziyetsizliğinden ödün vermemek için yükü <strong>Layer-2</strong> çözümlerine böldü (<code>Arbitrum</code>, <code>Optimism</code>, <code>Base</code>).</li>
+              <li><strong>Analoji:</strong> Ana yolu (Layer-1) genişletmek yerine, üstüne hızlı <em>ekspres viyadükler (Layer-2)</em> inşa edip işlemleri orada topluca işleyip ana ağa özet yazmak.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 2.3 — Solana Neden Çıktı?</span>
+            <span class="slide-type">⏱️ 3 Dakika • Monolitik Mimari</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Tek Katmanda Işık Hızı: Proof of History + PoS</h3>
+            <ul class="slide-bullets b2">
+              <li>Ethereum'un parçalı/modüler (L1 + L2) yaklaşımına karşı Solana, <strong>monolitik (tek katman)</strong> yaklaşımı benimsedi.</li>
+              <li><strong>Proof of History + PoS</strong> zaman damgası ve mutabakat mimarisiyle saniyede binlerce işlemi milisaniyeler içinde ve sentin kesirleriyle gerçekleştirmeyi hedefledi.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d2"></span> 2.4 — Monero Nedir?</span>
+            <span class="slide-type">⏱️ 3 Dakika • 1. Tur Köprüsüne Dönüş</span>
+          </div>
+          <div class="slide-canvas">
+            <h3>Takma Adlı (Pseudonymous) vs. Gerçek Dijital Nakit Gizliliği</h3>
+            <ul class="slide-bullets b2">
+              <li><strong>1. Tur'daki Şeffaf Defter Hatırlatması:</strong> Bitcoin ve Ethereum'da herkes herkesin bakiyesini ve geçmişini görebilir — takma adlıdır ama gizli değildir.</li>
+              <li><strong>Monero (XMR):</strong> <code>Ring Signatures</code> ve <code>Stealth Addresses</code> şifreleme teknikleriyle göndericiyi, alıcıyı ve tutarı tamamen gizleyerek gerçek dijital nakit gizliliği sağlar.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TUR -->
+    <section id="tur-3" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p3">3. Tur • 26 – 37 Dakika</span>
+          <h2>Pratik Altyapı: Cüzdanlar ve Borsalar</h2>
+        </div>
+        <div class="deck-meta">⏱️ 11 Dakika • Kriptografik Kimlik &amp; CEX vs. DEX</div>
+      </div>
+
+      <div class="slides-list">
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 3.1 — Kriptografik Kimlik: Public Key, Private Key &amp; Seed Phrase</span>
+            <span class="slide-type">⏱️ 5 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <p class="slide-lead">Kripto paralar "cüzdanda" değil, blokzincir defterinde durur. Cüzdan yalnızca o varlığı yöneten anahtar aracıdır.</p>
+            <ul class="slide-bullets b3">
+              <li><strong>Public Key (Cüzdan Adresi):</strong> IBAN numaran gibidir; para almak için herkesle paylaşabilirsin.</li>
+              <li><strong>Private Key (Özel Anahtar):</strong> Hesabının dijital imzasıdır; asla kimseyle paylaşılmaz.</li>
+              <li><strong>Seed Phrase (12/24 Kurtarma Kelimesi):</strong> Tüm özel anahtarlarını üreten ana şifredir. Kaybedersen banka müşteri hizmetleri yoktur.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d3"></span> 3.2 — Sıcak vs. Soğuk Cüzdan &amp; CEX vs. DEX</span>
+            <span class="slide-type">⏱️ 6 Dakika (2 dk + 4 dk)</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>📱 Sıcak vs. 🔐 Soğuk Cüzdan (2 dk)</h4>
+                <p><strong>Sıcak (MetaMask, Phantom):</strong> İnternete bağlıdır, günlük kullanım ve uygulamalarla etkileşim içindir.<br /><br /><strong>Soğuk (Ledger, Trezor):</strong> Özel anahtarı internetten tamamen izole bir donanımda saklar, uzun vadeli yüksek güvenlik içindir.</p>
+              </div>
+              <div class="mini-card">
+                <h4>🏦 CEX vs. 🦄 DEX (4 dk)</h4>
+                <p><strong>CEX (Binance, Paribu):</strong> Banka mantığı, KYC vardır, kontrol borsadadır (<em>"Not your keys, not your coins"</em>).<br /><br /><strong>DEX (Uniswap, Jupiter):</strong> Aracı şirket veya hesap açma yoktur; cüzdanını akıllı sözleşmeye bağlayıp likidite havuzlarıyla P2P takas yaparsın.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TUR -->
+    <section id="tur-4" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p4">4. Tur • 37 – 45 Dakika</span>
+          <h2>Büyük Resim: "Kripto Sadece Al-Sat Değildir"</h2>
+        </div>
+        <div class="deck-meta">⏱️ 8 Dakika • 4 × 2 dk Ekosistem Panoraması</div>
+      </div>
+
+      <div class="slides-list">
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d4"></span> 4.1–4.4 — Yeni Nesil Ağlar, DePIN, DeSoc ve RWA</span>
+            <span class="slide-type">⏱️ Her Biri 2 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <div class="slide-cols-even">
+              <div class="mini-card">
+                <h4>💧 Yeni Nesil Ağlar (Örn: Sui — 2 dk)</h4>
+                <p>Geleneksel hesap tabanlı yapı yerine <strong>nesne tabanlı (object-centric)</strong> veri modeli ve <code>Move</code> programlama diliyle oyun ve yüksek hacimli tüketici uygulamaları için paralelleştirme.</p>
+              </div>
+              <div class="mini-card">
+                <h4>📡 Merkeziyetsiz Depolama &amp; DePIN (2 dk)</h4>
+                <p>Verileri AWS/Google yerine kullanıcıların boş disk alanlarını kiraladığı ağlarda saklamak (<code>Filecoin</code>, <code>Arweave</code>) veya internet/harita ağlarını toplulukla kurmak.</p>
+              </div>
+              <div class="mini-card">
+                <h4>💬 Merkeziyetsiz Sosyal Medya (2 dk)</h4>
+                <p>Hesabının bir şirketin tek tuşuyla kapatılamadığı, takipçi kitleni ve içeriklerini kendi cüzdanında taşıyabildiğin protokoller (<code>Farcaster</code>, <code>Lens</code>).</p>
+              </div>
+              <div class="mini-card">
+                <h4>🏛️ RWA — Gerçek Dünya Varlıkları (2 dk)</h4>
+                <p>Gayrimenkul, devlet tahvili, altın veya sanat eserlerinin blokzincir üzerinde dijital paylara bölünerek 7/24 dünyanın her yerinden alınıp satılabilir hale gelmesi.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TUR -->
+    <section id="tur-5" class="deck-section">
+      <div class="deck-head reveal">
+        <div>
+          <span class="pill p1">5. Tur • 45 – 50 Dakika</span>
+          <h2>Soru – Cevap ve Kapanış</h2>
+        </div>
+        <div class="deck-meta">⏱️ 5 Dakika • Q&amp;A &amp; Atölye Daveti</div>
+      </div>
+
+      <div class="slides-list">
+        <article class="slide-card reveal">
+          <div class="slide-top">
+            <span class="slide-num"><span class="slide-dot d1"></span> 5.1 — Kapanış ve Derinlemesine Atölye</span>
+            <span class="slide-type">⏱️ 5 Dakika</span>
+          </div>
+          <div class="slide-canvas">
+            <ul class="slide-bullets b1">
+              <li><strong>Katılımcı Soruları:</strong> Mimari farklar, güvenlik, geliştirici ekosistemi ve merak edilen teknik detayların yanıtlanması.</li>
+              <li><strong>Atölye Daveti:</strong> Aynı etkinlik serisindeki <strong>2 saatlik derinlemesine uygulamalı atölyeye</strong> davet.</li>
+            </ul>
           </div>
         </article>
       </div>
 
-      <div class="ppt-launch l1 reveal">
+      <div class="ppt-launch reveal">
         <div>
-          <h4>📽️ Seminer 1 — Tam Ekran Renkli Sunum Hazır</h4>
-          <p>Sol tarafta başlık &amp; maddeler, sağ tarafta özel görseller • Klavye ok tuşları ve Tam Ekran (F) destekli.</p>
+          <h4>📽️ 1. Seminer — 13 Slaytlık Tam Ekran Renkli Sunum Hazır</h4>
+          <p>Ok tuşları, konuşmacı notları (N), Tam Ekran (F) ve Satoshi'nin 1.1M BTC bakiyesi için canlı değer hesaplayıcısı destekli.</p>
         </div>
         <a class="ppt-btn" href="sunumlar/seminer-1-kripto.html" target="_blank" rel="noopener">Sunumu Yeni Sayfada Aç →</a>
       </div>
@@ -858,34 +684,29 @@
   <button id="topBtn" type="button" title="Yukarı çık">↑</button>
 
   <footer>
-    <p><strong>Bitcoin ve Kripto Para Sunum Rehberi</strong> • Üstteki <strong>PDF</strong> butonuyla temiz çıktı alabilirsiniz.</p>
+    <p><strong>1. Seminer: Kripto Ekosisteminin Evrimi ve Mimarisi</strong> • IEEE • Üstteki <strong>PDF</strong> butonuyla temiz sahne çıktısı alabilirsiniz.</p>
   </footer>
 
   <script>
-    // 1. Scroll progress bar + Back to top + Active Nav highlighting
     const progressEl = document.getElementById("scrollProgress");
     const topBtn = document.getElementById("topBtn");
     const sections = document.querySelectorAll(".deck-section");
-    const navLinks = document.querySelectorAll("#mainNav a");
+    const navLinks = document.querySelectorAll("#mainNav a[href^='#']");
 
     window.addEventListener("scroll", () => {
       const doc = document.documentElement;
       const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
       progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-      topBtn.classList.toggle("show", window.scrollY > 500);
+      topBtn.classList.toggle("show", window.scrollY > 450);
 
       let currentId = "";
       sections.forEach(sec => {
         if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
       });
-      navLinks.forEach(a => {
-        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
-      });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
     });
-
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    // 2. Smooth Scroll-Reveal Animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -894,10 +715,8 @@
         }
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // 3. Dark / Light Theme Toggle
     const themeToggle = document.getElementById("themeToggle");
     themeToggle.addEventListener("click", () => {
       const html = document.documentElement;
@@ -906,12 +725,26 @@
       themeToggle.textContent = isDark ? "🌙 Koyu" : "☀️ Açık";
     });
 
-    // 4. Speaker Notes Show/Hide Toggle (Great for projecting clean slides!)
     const notesToggle = document.getElementById("notesToggle");
     notesToggle.addEventListener("click", () => {
       const hidden = document.body.classList.toggle("hide-notes");
       notesToggle.textContent = hidden ? "🎤 Notlar: Gizli" : "🎤 Notlar: Açık";
     });
+
+    // Live BTC price for Satoshi's ~1.1M BTC in the guide
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+      .then(r => r.json())
+      .then(data => {
+        const price = data?.bitcoin?.usd;
+        if (!price) return;
+        const billions = ((1100000 * price) / 1e9).toFixed(1);
+        const el = document.getElementById("guideSatoshiUsd");
+        if (el) el.textContent = `≈ $${billions} Milyar (1 BTC ≈ $${price.toLocaleString("en-US")})`;
+      })
+      .catch(() => {
+        const el = document.getElementById("guideSatoshiUsd");
+        if (el) el.textContent = "≈ $100+ Milyar (Güncel piyasa değeri)";
+      });
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunum 1 — Bitcoin ve Merkeziyetsiz Para Dünyası</title>
+  <title>1. Seminer — Kripto Ekosisteminin Evrimi ve Mimarisi (IEEE)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -18,10 +18,10 @@
 
     .slide {
       position: absolute; inset: 0;
-      padding: 46px 64px 86px;
+      padding: 42px 60px 84px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 40px;
       align-items: center;
       opacity: 0;
       pointer-events: none;
@@ -30,37 +30,59 @@
     }
     .slide.active { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
 
-    /* Colorful Vibrant Slide Themes */
-    .bg-1 { background: radial-gradient(circle at 15% 20%, #f59e0b 0%, #b45309 42%, #1e1b4b 100%); }
-    .bg-2 { background: radial-gradient(circle at 85% 20%, #ec4899 0%, #7e22ce 45%, #172554 100%); }
-    .bg-3 { background: radial-gradient(circle at 20% 80%, #10b981 0%, #0f766e 45%, #0f172a 100%); }
-    .bg-4 { background: radial-gradient(circle at 80% 75%, #3b82f6 0%, #4338ca 48%, #1e1b4b 100%); }
-    .bg-5 { background: radial-gradient(circle at 15% 30%, #f97316 0%, #be123c 48%, #1f1235 100%); }
-    .bg-6 { background: radial-gradient(circle at 80% 20%, #ef4444 0%, #991b1b 45%, #111827 100%); }
-    .bg-7 { background: radial-gradient(circle at 30% 20%, #06b6d4 0%, #2563eb 48%, #0f172a 100%); }
+    /* Vibrant Slide Themes */
+    .bg-1  { background: radial-gradient(circle at 15% 20%, #f59e0b 0%, #b45309 42%, #1e1b4b 100%); }
+    .bg-2  { background: radial-gradient(circle at 85% 20%, #dc2626 0%, #7f1d1d 44%, #111827 100%); }
+    .bg-3  { background: radial-gradient(circle at 20% 80%, #ec4899 0%, #7e22ce 45%, #172554 100%); }
+    .bg-4  { background: radial-gradient(circle at 80% 25%, #10b981 0%, #0f766e 45%, #0f172a 100%); }
+    .bg-5  { background: radial-gradient(circle at 18% 25%, #d97706 0%, #92400e 42%, #0f172a 100%); }
+    .bg-6  { background: radial-gradient(circle at 80% 75%, #6366f1 0%, #4338ca 48%, #1e1b4b 100%); }
+    .bg-7  { background: radial-gradient(circle at 20% 20%, #0ea5e9 0%, #1d4ed8 46%, #0f172a 100%); }
+    .bg-8  { background: radial-gradient(circle at 85% 25%, #14b8a6 0%, #6d28d9 48%, #0f172a 100%); }
+    .bg-9  { background: radial-gradient(circle at 20% 75%, #f97316 0%, #374151 48%, #090d16 100%); }
+    .bg-10 { background: radial-gradient(circle at 80% 20%, #eab308 0%, #b45309 42%, #1e1b4b 100%); }
+    .bg-11 { background: radial-gradient(circle at 15% 30%, #f43f5e 0%, #7e22ce 48%, #111827 100%); }
+    .bg-12 { background: radial-gradient(circle at 80% 70%, #06b6d4 0%, #4f46e5 48%, #0f172a 100%); }
+    .bg-13 { background: radial-gradient(circle at 30% 20%, #0284c7 0%, #1d4ed8 46%, #090d16 100%); }
 
-    .left { display: flex; flex-direction: column; gap: 18px; z-index: 2; }
+    .left { display: flex; flex-direction: column; gap: 16px; z-index: 2; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-      padding: 7px 16px; border-radius: 999px;
+      padding: 6px 15px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     }
-    h1 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
-    h2 { font-size: clamp(1.7rem, 3vw, 2.55rem); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
-    .lead { font-size: clamp(1rem, 1.35vw, 1.2rem); color: rgba(255, 255, 255, 0.9); line-height: 1.55; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.6rem, 2.8vw, 2.45rem); line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(0.98rem, 1.3vw, 1.16rem); color: rgba(255, 255, 255, 0.9); line-height: 1.52; }
 
-    .bullets { list-style: none; display: grid; gap: 12px; }
+    .bullets { list-style: none; display: grid; gap: 11px; }
     .bullets li {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(10px);
-      padding: 14px 18px; border-radius: 14px;
-      font-size: clamp(0.92rem, 1.18vw, 1.06rem); line-height: 1.5;
+      padding: 13px 17px; border-radius: 14px;
+      font-size: clamp(0.9rem, 1.14vw, 1.03rem); line-height: 1.48;
     }
     .bullets li strong { color: #fef08a; }
+    .bullets li code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px; border-radius: 6px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.9em; color: #7dd3fc;
+    }
+
+    .bridge-box {
+      background: rgba(254, 240, 138, 0.14);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: clamp(0.86rem, 1.06vw, 0.96rem);
+      color: #fef9c3;
+      line-height: 1.45;
+    }
 
     .right {
       display: flex; align-items: center; justify-content: center;
@@ -68,11 +90,11 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       backdrop-filter: blur(16px);
       border-radius: 26px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
       min-height: 360px;
     }
-    .right svg { width: 100%; max-height: 62vh; height: auto; display: block; }
+    .right svg { width: 100%; max-height: 64vh; height: auto; display: block; }
 
     .flow { stroke-dasharray: 7 5; animation: dash 1.8s linear infinite; }
     @keyframes dash { to { stroke-dashoffset: -24; } }
@@ -83,16 +105,17 @@
     .controls {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: center; gap: 10px; z-index: 50;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 8px 14px; border-radius: 999px;
+      flex-wrap: nowrap; white-space: nowrap;
     }
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.12); color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 7px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.2s;
       text-decoration: none;
     }
     .ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
@@ -102,16 +125,16 @@
 
     .note-drawer {
       position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
-      width: min(820px, 92vw);
-      background: rgba(15, 23, 42, 0.94); border: 1px solid #fbbf24;
+      width: min(860px, 92vw);
+      background: rgba(15, 23, 42, 0.95); border: 1px solid #fbbf24;
       color: #fef3c7; padding: 14px 20px; border-radius: 14px;
       font-size: 0.92rem; line-height: 1.5; z-index: 45; display: none;
     }
     .note-drawer.open { display: block; }
 
     @media (max-width: 900px) {
-      .slide { grid-template-columns: 1fr; padding: 26px 24px 84px; overflow-y: auto; }
-      .right { min-height: 220px; padding: 18px; }
+      .slide { grid-template-columns: 1fr; padding: 24px 22px 84px; overflow-y: auto; }
+      .right { min-height: 220px; padding: 16px; }
     }
   </style>
 </head>
@@ -120,14 +143,16 @@
 
   <div class="deck" id="deck">
     <!-- SLAYT 1: KAPAK -->
-    <section class="slide bg-1 active" data-note="Seminerin başında mutlaka belirt: Burada anlatılanlar finansal okuryazarlık amaçlıdır, kesinlikle yatırım tavsiyesi değildir! 10.000 BTC pizza hikayesiyle salonu ısıt.">
+    <section class="slide bg-1 active" data-note="IEEE mühendislik ve teknoloji öğrencilerine özel 45–50 dakikalık teknik ve mimari odaklı seminer. Başta kısa bir çerçeve çiz: Bu sunum fiyat tahmini değil, kriptografi ve dağıtık sistemler tarihinin canlı bir okumasıdır.">
       <div class="left">
-        <span class="badge">₿ Seminer 01 • 90–120 Dakika</span>
-        <h1>Bitcoin ile Başlayan Merkeziyetsiz Para Dünyası</h1>
-        <p class="lead">Sıfır bilgi düzeyinden başlayarak paranın evrimini, blokzincir mantığını, cüzdan güvenliğini ve kripto dünyasının gerçeklerini keşfediyoruz.</p>
+        <span class="badge">₿ 1. Seminer • IEEE • 45–50 Dakika</span>
+        <h1>Kripto Ekosisteminin Evrimi ve Mimarisi</h1>
+        <p class="lead">Sıfırdan başlayan mühendislik ve teknoloji öğrencileri için: 2008 krizinden Bitcoin'e, Ethereum ve L2'lerden Solana, Monero, Sui ve DePIN'e kadar büyük mimari yolculuk.</p>
         <ul class="bullets">
-          <li><strong>Hedef:</strong> Fiyat grafiği veya yatırım tavsiyesi değil — teknoloji ve para mantığı.</li>
-          <li><strong>Uyarı:</strong> Tüm içerik finansal okuryazarlık amaçlıdır (YTD).</li>
+          <li><strong>1. Tur (0–12 dk):</strong> Paradigma Değişimi ve Bitcoin'in Doğuşu</li>
+          <li><strong>2. Tur (12–26 dk):</strong> Bitcoin Sonrası Çağ — Ethereum, L2, Solana, Monero</li>
+          <li><strong>3. Tur (26–37 dk):</strong> Pratik Altyapı — Anahtarlar, Cüzdanlar, CEX vs. DEX</li>
+          <li><strong>4. &amp; 5. Tur (37–50 dk):</strong> Sui, DePIN, DeSoc, RWA ve Soru–Cevap</li>
         </ul>
       </div>
       <div class="right">
@@ -139,207 +164,492 @@
               <stop offset="100%" stop-color="#b45309" />
             </radialGradient>
           </defs>
-          <circle cx="210" cy="170" r="130" fill="rgba(254,240,138,0.12)" stroke="rgba(255,255,255,0.28)" stroke-dasharray="8 6" class="flow" />
+          <circle cx="210" cy="170" r="134" fill="rgba(254,240,138,0.1)" stroke="rgba(255,255,255,0.28)" stroke-dasharray="8 6" class="flow" />
           <g class="float">
-            <circle cx="210" cy="170" r="92" fill="url(#coinG)" stroke="#fef9c3" stroke-width="4" />
-            <text x="210" y="202" text-anchor="middle" font-size="108" font-weight="900" fill="#fff">₿</text>
+            <circle cx="210" cy="170" r="82" fill="url(#coinG)" stroke="#fef9c3" stroke-width="4" />
+            <text x="210" y="198" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">₿</text>
           </g>
-          <rect x="20" y="24" width="128" height="44" rx="12" fill="rgba(255,255,255,0.18)" />
-          <text x="84" y="51" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">21 Milyon Arz</text>
-          <rect x="272" y="272" width="128" height="44" rx="12" fill="rgba(255,255,255,0.18)" />
-          <text x="336" y="299" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2008 → Bugün</text>
+          <rect x="14" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
+          <text x="76" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">BTC • PoW</text>
+          <rect x="282" y="20" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
+          <text x="344" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#c7d2fe">ETH &amp; L2</text>
+          <rect x="14" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
+          <text x="76" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#99f6e4">SOL • XMR</text>
+          <rect x="282" y="280" width="124" height="40" rx="11" fill="rgba(255,255,255,0.18)" />
+          <text x="344" y="305" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">SUI • DePIN</text>
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 2: PARANIN EVRİMİ -->
-    <section class="slide bg-2" data-note="Günlük hayattan SWIFT bekleme süreleri ve enflasyon örnekleriyle başla. Çifte harcama sorununu 'arkadaşına fotoğraf atınca kopyası sende kalır' örneğiyle anlat.">
+    <!-- SLAYT 2: 2008 KRİZİ VE GÜVEN PROBLEMİ -->
+    <section class="slide bg-2" data-note="2008 küresel finansal krizini sadece ekonomik bir kriz değil, 'merkezi kurumlara duyulan güvenin çöküşü' olarak çerçevele. The Times manşetinin bizzat Genesis Block'a kazınmış olması, Bitcoin'in neden var olduğunun en net zaman damgasıdır.">
       <div class="left">
-        <span class="badge">1. Bölüm • 15–20 Dakika</span>
-        <h2>Paranın Evrimi ve "Neden Kripto?"</h2>
+        <span class="badge">1. Tur • 0–2 dk • Paradigma Değişimi</span>
+        <h2>2008 Krizi ve Güven Problemi</h2>
+        <p class="lead">Bitcoin bir ödeme uygulaması olarak değil, merkezi kurumlara duyulan güvenin çöküşüne teknik bir yanıt olarak doğdu.</p>
         <ul class="bullets">
-          <li><strong>Kısa Tarih:</strong> Takas → Altın → Kâğıt Para → Dijital Bankacılık.</li>
-          <li><strong>Mevcut Sistemin Sorunları:</strong> Enflasyon (sınırsız para basımı), aracı kurumlara bağımlılık (SWIFT bekleme), yüksek ücret ve sansür ihtimali.</li>
-          <li><strong>Temel Soru:</strong> Arada banka olmadan, internette kopyalanmadan değer gönderebilir miyiz? (<em>Çifte harcama sorunu</em>).</li>
+          <li><strong>Merkezi Güvenin Çöküşü:</strong> 2008'de "batamayacak kadar büyük" bankalar çöktü ve kamu kaynaklarıyla kurtarıldı.</li>
+          <li><strong>Tarihi Zaman Damgası:</strong> Satoshi Nakamoto, 3 Ocak 2009'da üretilen ilk bloğun (<strong>Genesis Block #0</strong>) içine günün <em>The Times</em> manşetini kazıdı.</li>
+          <li><strong>Mühendislik Sorusu:</strong> Finansal güveni insanlara ve kurumlara değil, doğrulanabilir koda ve matematiğe emanet edebilir miyiz?</li>
         </ul>
       </div>
       <div class="right">
         <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
-          <g font-weight="800" fill="#fff" text-anchor="middle">
-            <rect x="30" y="24" width="360" height="58" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
-            <text x="210" y="59" font-size="16">🐚 Takas → 🪙 Altın (Kıtlık)</text>
-            <path d="M210 84 L210 106" stroke="#fde047" stroke-width="3" class="flow" />
-            <rect x="30" y="108" width="360" height="58" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" />
-            <text x="210" y="143" font-size="16">💵 Kâğıt Para &amp; Dijital Banka (Aracılar)</text>
-            <path d="M210 168 L210 190" stroke="#fde047" stroke-width="3" class="flow" />
-            <rect x="30" y="192" width="360" height="110" rx="18" fill="rgba(254,240,138,0.2)" stroke="#fde047" stroke-width="2" />
-            <text x="210" y="232" font-size="18" fill="#fef08a">⚡ 2008 Kırılması → Kripto</text>
-            <text x="210" y="262" font-size="13" fill="#fff">Aracısız • 7/24 • Sınır Tanımayan Değer</text>
-            <text x="210" y="284" font-size="12" fill="#e2e8f0">Çifte Harcama Probleminin Matematiksel Çözümü</text>
+          <!-- Newspaper card -->
+          <rect x="26" y="18" width="368" height="226" rx="14" fill="#f5efe2" stroke="#d6c7a9" stroke-width="3" />
+          <text x="210" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="900" fill="#1c1917" letter-spacing="2">THE TIMES</text>
+          <line x1="46" y1="64" x2="374" y2="64" stroke="#44403c" stroke-width="2" />
+          <text x="210" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#57534e">SATURDAY, JANUARY 3, 2009 • LONDON</text>
+          <line x1="46" y1="90" x2="374" y2="90" stroke="#a8a29e" stroke-width="1" />
+          <text x="210" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="900" fill="#0c0a09">Chancellor on brink of</text>
+          <text x="210" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="900" fill="#991b1b">second bailout for banks</text>
+          <rect x="48" y="182" width="324" height="44" rx="8" fill="#1c1917" />
+          <text x="210" y="201" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fde047">GENESIS BLOCK #0 • COINBASE HEX</text>
+          <text x="210" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#e7e5e4">"The Times 03/Jan/2009 Chancellor on brink..."</text>
+          <!-- Bottom caption -->
+          <rect x="46" y="264" width="328" height="54" rx="12" fill="rgba(255,255,255,0.14)" stroke="#fca5a5" stroke-width="1.5" />
+          <text x="210" y="287" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">Block #0 Hash</text>
+          <text x="210" y="307" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#fff">000000000019d6689c085ae165831e93...</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: MİT YIKIMI - ÇİFT HARCAMA PROBLEMİ -->
+    <section class="slide bg-3" data-note="Satoshi dijital parayı icat etmedi — 80'lerden beri DigiCash, Bit Gold, Hashcash vardı. Asıl çözülemeyen bilgisayar bilimi problemi 'Double-Spending' (Çift Harcama) idi: Merkezi sunucu olmadan kopyalanmayı nasıl önlersin?">
+      <div class="left">
+        <span class="badge">1. Tur • 2–4 dk • Bilgisayar Bilimi Problemi</span>
+        <h2>Mit Yıkımı: Dijital Para Zaten Vardı!</h2>
+        <ul class="bullets">
+          <li><strong>80'ler &amp; 90'lar Denemeleri:</strong> <code>DigiCash</code> (David Chaum), <code>Hashcash</code> (Adam Back), <code>b-money</code> ve <code>Bit Gold</code> (Nick Szabo) Bitcoin'den çok önce vardı.</li>
+          <li><strong>Neden Başarısız Oldular?</strong> Merkezi bir sunucuya bağımlıydılar; sunucu kapanınca sistem de duruyordu.</li>
+          <li><strong>Çözülemeyen Problem (Double-Spending):</strong> Bir PDF veya MP3 dosyası sonsuz kez kopyalanabilir. <em>Merkezi bir banka olmadan, dijital bir paranın iki kez harcanmasını nasıl engellersin?</em></li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <text x="210" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">ÇİFT HARCAMA (DOUBLE-SPENDING) PROBLEMİ</text>
+          <!-- Original coin -->
+          <rect x="135" y="48" width="150" height="58" rx="14" fill="rgba(254,240,138,0.22)" stroke="#fde047" stroke-width="2" />
+          <text x="210" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">🪙 1 Dijital Coin</text>
+          <text x="210" y="94" text-anchor="middle" font-size="10.5" fill="#fef08a">Ctrl+C → Ctrl+V Riski</text>
+
+          <!-- Split arrows -->
+          <path d="M175 108 L95 162" stroke="#f472b6" stroke-width="3" class="flow" />
+          <path d="M245 108 L325 162" stroke="#f472b6" stroke-width="3" class="flow" />
+
+          <rect x="22" y="166" width="156" height="66" rx="14" fill="rgba(255,255,255,0.14)" stroke="#f472b6" />
+          <text x="100" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Ali'ye Gönder</text>
+          <text x="100" y="216" text-anchor="middle" font-size="11" fill="#fbcfe8">Aynı 1 Coin (#A1)</text>
+
+          <rect x="242" y="166" width="156" height="66" rx="14" fill="rgba(255,255,255,0.14)" stroke="#f472b6" />
+          <text x="320" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Ayşe'ye Gönder</text>
+          <text x="320" y="216" text-anchor="middle" font-size="11" fill="#fbcfe8">Aynı 1 Coin (#A1)</text>
+
+          <!-- Timeline of precursors -->
+          <rect x="22" y="256" width="376" height="66" rx="14" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.28)" />
+          <text x="210" y="280" text-anchor="middle" font-size="11.5" font-weight="800" fill="#93c5fd">ÖNCEKİ DENEMELER (1989–2005)</text>
+          <text x="210" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DigiCash → Hashcash → Bit Gold → <tspan fill="#fde047">2008: Bitcoin</tspan></text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: BLOKZİNCİR MİMARİSİ & PROOF OF WORK -->
+    <section class="slide bg-4" data-note="Satoshi mevcut parçaları (hash zinciri, P2P ağ, Proof of Work) tek bir mimaride birleştirdi. Tüm düğümler defterin kopyasını tutar; geçmişi değiştirmek için tüm ağın hesaplama gücünü aşman gerekir.">
+      <div class="left">
+        <span class="badge">1. Tur • 4–8 dk • Mimari Çözüm</span>
+        <h2>Çözüm: Blokzincir &amp; Proof of Work</h2>
+        <ul class="bullets">
+          <li><strong>Kriptografik Blok Zinciri:</strong> İşlemler bloklara paketlenir; her blok bir önceki bloğun <code>SHA-256</code> özetini (hash) içerir. Geçmişte tek bir bit değişirse tüm zincir bozulur.</li>
+          <li><strong>Dağıtık Defter (P2P):</strong> Tek bir merkezi veritabanı yoktur; defterin birebir kopyası dünya genelindeki binlerce düğümde (Node) senkronize tutulur.</li>
+          <li><strong>Proof of Work (Madencilik):</strong> Ağ güvenliği oy hakkına değil, gerçek fiziksel enerji ve hesaplama gücüne dayanır. Saldırı maliyeti ekonomik olarak imkânsızlaşır.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Blocks chain -->
+          <rect x="18" y="28" width="112" height="114" rx="14" fill="rgba(255,255,255,0.14)" stroke="#34d399" stroke-width="2" />
+          <text x="74" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">Blok #N-1</text>
+          <text x="74" y="78" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#d1fae5">Prev: 0000a3...</text>
+          <text x="74" y="98" text-anchor="middle" font-size="10" fill="#fff">İşlemler (TX)</text>
+          <text x="74" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#6ee7b7">Hash: 0000f8...</text>
+
+          <line x1="132" y1="85" x2="152" y2="85" stroke="#34d399" stroke-width="3" class="flow" />
+
+          <rect x="154" y="28" width="112" height="114" rx="14" fill="rgba(255,255,255,0.14)" stroke="#34d399" stroke-width="2" />
+          <text x="210" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">Blok #N</text>
+          <text x="210" y="78" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#d1fae5">Prev: 0000f8...</text>
+          <text x="210" y="98" text-anchor="middle" font-size="10" fill="#fff">İşlemler (TX)</text>
+          <text x="210" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#6ee7b7">Hash: 00009c...</text>
+
+          <line x1="268" y1="85" x2="288" y2="85" stroke="#34d399" stroke-width="3" class="flow" />
+
+          <rect x="290" y="28" width="112" height="114" rx="14" fill="rgba(255,255,255,0.14)" stroke="#fde047" stroke-width="2" />
+          <text x="346" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">Blok #N+1</text>
+          <text x="346" y="78" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#d1fae5">Prev: 00009c...</text>
+          <text x="346" y="98" text-anchor="middle" font-size="10" fill="#fff">Nonce + PoW</text>
+          <text x="346" y="122" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#fde047">Hash: 00004b...</text>
+
+          <!-- P2P Mesh below -->
+          <rect x="24" y="176" width="372" height="138" rx="16" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.22)" />
+          <text x="210" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#a7f3d0">KÜRESEL P2P AĞ &amp; PROOF OF WORK GÜVENLİĞİ</text>
+          <g stroke="#34d399" stroke-width="1.8" class="flow">
+            <line x1="88" y1="246" x2="170" y2="232" /><line x1="170" y1="232" x2="256" y2="246" />
+            <line x1="256" y1="246" x2="332" y2="234" /><line x1="88" y1="246" x2="145" y2="286" />
+            <line x1="145" y1="286" x2="278" y2="286" /><line x1="278" y1="286" x2="332" y2="234" />
+            <line x1="170" y1="232" x2="278" y2="286" />
           </g>
+          <circle cx="88" cy="246" r="10" fill="#10b981" /><circle cx="170" cy="232" r="10" fill="#10b981" />
+          <circle cx="256" cy="246" r="10" fill="#fde047" /><circle cx="332" cy="234" r="10" fill="#10b981" />
+          <circle cx="145" cy="286" r="10" fill="#10b981" /><circle cx="278" cy="286" r="10" fill="#10b981" />
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 3: BITCOIN & BLOKZİNCİR -->
-    <section class="slide bg-3" data-note="Hashrate, consensus gibi jargon yasak! Mahalledeki herkesin aynı anda tuttuğu şeffaf defter benzetmesini kullan; madencilerin muhasebeci ve güvenlik görevlisi olduğunu vurgula.">
+    <!-- SLAYT 5: İLK GÜNLER & DOKUNULMAYAN 1.1 MİLYON BTC -->
+    <section class="slide bg-5" data-note="İlk yıl ağda kimse olmadığı için Satoshi tek başına madencilik yaparak ağı erken %51 saldırılarından korudu. Köprü detayı kritik: Blokzincir şeffaf olduğu için Patoshi Pattern'i görebiliyoruz — bunu 2. Tur'da Monero'ya bağlayacağız!">
       <div class="left">
-        <span class="badge">2. Bölüm • 25–30 Dakika • En Kritik Bölüm</span>
-        <h2>Bitcoin ve Blokzincir Mantığı</h2>
+        <span class="badge">1. Tur • 8–12 dk • Şeffaflık Köprüsü</span>
+        <h2>İlk Günler ve Dokunulmayan 1.1 Milyon BTC</h2>
         <ul class="bullets">
-          <li><strong>Bitcoin Nedir?</strong> Satoshi Nakamoto'nun 2008 krizine tepkisi; 21 milyon sabit arzlı "Dijital Altın".</li>
-          <li><strong>Blokzincir Analojisi:</strong> Mahalledeki herkesin aynı anda not tuttuğu, şeffaf ve değiştirilemez ortak hesap defteri.</li>
-          <li><strong>Madencilik (Mining):</strong> Defteri koruyan küresel muhasebeciler ve güvenlik görevlileri; emek karşılığı BTC ödülü kazanır.</li>
+          <li><strong>Ağı Ayakta Tutma Dönemi (2009):</strong> Başlangıçta neredeyse hiç katılımcı yoktu; Satoshi ağı çalışır tutmak ve erken saldırılardan korumak için ilk yıl tek başına madencilik yaptı.</li>
+          <li><strong>~1.1 Milyon BTC Birikti:</strong> Toplam 21 milyonluk arzın yaklaşık <strong>%5,2'si</strong> bu erken dönem bloklarından oluşuyor.</li>
+          <li><strong>Hiç Harcanmadı:</strong> 2009'dan bugüne kadar bu adreslerden <strong>tek bir satoshi bile</strong> yerinden oynamadı.</li>
         </ul>
+        <div class="bridge-box">
+          <strong>🔗 Köprü Detayı (2. Tur'a Not):</strong> Blokzincir tamamen şeffaf olduğu için bu cüzdanları ve Satoshi'nin blok üretim desenini (<strong>Patoshi Pattern</strong>) herkes izleyebiliyor.
+        </div>
       </div>
       <div class="right">
-        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
-          <rect x="16" y="18" width="176" height="150" rx="16" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.25)" />
-          <text x="104" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">MERKEZİ BANKA</text>
-          <line x1="104" y1="106" x2="54" y2="74" stroke="#94a3b8" stroke-width="2" />
-          <line x1="104" y1="106" x2="154" y2="74" stroke="#94a3b8" stroke-width="2" />
-          <line x1="104" y1="106" x2="54" y2="140" stroke="#94a3b8" stroke-width="2" />
-          <line x1="104" y1="106" x2="154" y2="140" stroke="#94a3b8" stroke-width="2" />
-          <circle cx="104" cy="106" r="22" fill="#64748b" />
-          <text x="104" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">TEK MERKEZ</text>
-          <circle cx="54" cy="74" r="8" fill="#cbd5e1" /><circle cx="154" cy="74" r="8" fill="#cbd5e1" />
-          <circle cx="54" cy="140" r="8" fill="#cbd5e1" /><circle cx="154" cy="140" r="8" fill="#cbd5e1" />
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="20" width="372" height="130" rx="18" fill="rgba(254,240,138,0.14)" stroke="#fde047" stroke-width="2" />
+          <text x="210" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">SATOSHI'NİN TAHMİNİ BAKİYESİ</text>
+          <text x="210" y="92" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">~1.100.000 BTC</text>
+          <text x="210" y="128" text-anchor="middle" font-size="17" font-weight="800" fill="#34d399" id="satoshiUsd">≈ $100+ Milyar (Canlı hesaplanıyor...)</text>
 
-          <rect x="224" y="18" width="180" height="150" rx="16" fill="rgba(254,240,138,0.14)" stroke="#fde047" stroke-width="2" />
-          <text x="314" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#fef08a">ORTAK DEFTER (P2P)</text>
-          <g stroke="#fde047" stroke-width="2" class="flow">
-            <line x1="264" y1="80" x2="314" y2="66" /><line x1="314" y1="66" x2="364" y2="82" />
-            <line x1="264" y1="80" x2="274" y2="138" /><line x1="274" y1="138" x2="354" y2="138" />
-            <line x1="354" y1="138" x2="364" y2="82" /><line x1="264" y1="80" x2="354" y2="138" />
+          <!-- Patoshi Pattern visual -->
+          <rect x="24" y="170" width="372" height="148" rx="18" fill="rgba(15,23,42,0.58)" stroke="rgba(255,255,255,0.25)" />
+          <text x="210" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#fdba74">PATOSHI PATTERN • ŞEFFAF ZİNCİR İZİ (2009–2010)</text>
+          <g fill="#f59e0b">
+            <rect x="48" y="220" width="12" height="58" rx="3" /><rect x="68" y="232" width="12" height="46" rx="3" />
+            <rect x="88" y="216" width="12" height="62" rx="3" /><rect x="108" y="240" width="12" height="38" rx="3" />
+            <rect x="128" y="224" width="12" height="54" rx="3" /><rect x="148" y="218" width="12" height="60" rx="3" />
+            <rect x="168" y="236" width="12" height="42" rx="3" /><rect x="188" y="222" width="12" height="56" rx="3" />
+            <rect x="208" y="230" width="12" height="48" rx="3" /><rect x="228" y="246" width="12" height="32" rx="3" />
+            <rect x="248" y="254" width="12" height="24" rx="3" /><rect x="268" y="264" width="12" height="14" rx="3" />
           </g>
-          <circle cx="264" cy="80" r="10" fill="#fbbf24" /><circle cx="314" cy="66" r="10" fill="#fbbf24" />
-          <circle cx="364" cy="82" r="10" fill="#fbbf24" /><circle cx="274" cy="138" r="10" fill="#fbbf24" />
-          <circle cx="354" cy="138" r="10" fill="#fbbf24" />
-
-          <rect x="20" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
-          <text x="75" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #1</text>
-          <text x="75" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Kilitli Kayıt</text>
-          <line x1="132" y1="242" x2="154" y2="242" stroke="#34d399" stroke-width="3" class="flow" />
-          <rect x="155" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
-          <text x="210" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #2</text>
-          <text x="210" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Zincire Bağlı</text>
-          <line x1="267" y1="242" x2="289" y2="242" stroke="#34d399" stroke-width="3" class="flow" />
-          <rect x="290" y="200" width="110" height="84" rx="14" fill="rgba(255,255,255,0.16)" stroke="#34d399" stroke-width="2" />
-          <text x="345" y="236" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Blok #3</text>
-          <text x="345" y="258" text-anchor="middle" font-size="10" fill="#a7f3d0">Değiştirilemez</text>
+          <rect x="292" y="220" width="84" height="58" rx="10" fill="rgba(255,255,255,0.1)" stroke="#94a3b8" stroke-dasharray="4 3" />
+          <text x="334" y="246" text-anchor="middle" font-size="11" font-weight="800" fill="#e2e8f0">0 Hareket</text>
+          <text x="334" y="264" text-anchor="middle" font-size="10" fill="#fde047">2009 → Bugün</text>
+          <text x="210" y="302" text-anchor="middle" font-size="10.5" fill="#cbd5e1" id="btcPriceHint">22.000+ blok • Herkese açık blokzincir verisi</text>
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 4: ETHEREUM & WEB3 -->
-    <section class="slide bg-4" data-note="Otomat makinesi örneği akıllı sözleşmeyi 10 saniyede oturtur. Bu slayttan sonra 10-15 dakikalık kahve molası ver!">
+    <!-- SLAYT 6: ETHEREUM NEDEN ÇIKTI? -->
+    <section class="slide bg-6" data-note="Mühendislik öğrencileri için en net benzetme: Bitcoin tek amaçlı bir 'hesap makinesi' (sadece değer transferi); Ethereum ise üzerinde Turing-complete kod çalışan 'küresel bir bilgisayar' (EVM + Akıllı Sözleşmeler).">
       <div class="left">
-        <span class="badge">3. Bölüm • 15–20 Dakika • Sonrası Kahve Molası ☕</span>
-        <h2>Altcoinler, Ethereum ve Web3 Ekosistemi</h2>
+        <span class="badge">2. Tur • 12–16 dk • Bitcoin Sonrası Çağ</span>
+        <h2>Ethereum Neden Çıktı?</h2>
         <ul class="bullets">
-          <li><strong>Altcoin:</strong> Bitcoin dışındaki tüm kripto paralar.</li>
-          <li><strong>Ethereum &amp; Akıllı Sözleşmeler:</strong> "Otomat makinesi" mantığı — parayı atarsın, şart sağlanırsa ürünü alırsın; kasiyere gerek yok.</li>
-          <li><strong>Stabil Coinler (USDT, USDC):</strong> Kripto dünyasının "doları"; fiyat oynaklığından korunma aracı.</li>
-          <li><strong>NFT &amp; DeFi:</strong> Dijital tapu ve bankasız finans dünyası.</li>
+          <li><strong>Bitcoin = Hesap Makinesi:</strong> Tek bir işi mükemmel yapar — güvenli, sansüre dayanıklı değer transferi. Programlanabilirliği kasıtlı olarak sınırlıdır.</li>
+          <li><strong>Vitalik Buterin'in Vizyonu (2015):</strong> <em>"Bu merkeziyetsiz yapının üzerine sadece para değil, çalışan kod da koyalım."</em></li>
+          <li><strong>Akıllı Sözleşmeler (Smart Contracts):</strong> Blokzincir üzerinde koşullara bağlı otomatik çalışan kodlar. Bitcoin defterken, Ethereum <strong>küresel bir bilgisayara (EVM)</strong> dönüştü.</li>
         </ul>
       </div>
       <div class="right">
-        <svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">
-          <rect x="85" y="20" width="230" height="290" rx="24" fill="rgba(255,255,255,0.14)" stroke="#93c5fd" stroke-width="2.5" />
-          <text x="200" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#fef08a">AKILLI SÖZLEŞME OTOMATI</text>
-          <rect x="110" y="72" width="180" height="108" rx="12" fill="rgba(15,23,42,0.55)" stroke="#60a5fa" />
-          <text x="200" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#93c5fd">EĞER ödeme = 100 USDC</text>
-          <text x="200" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">→ Ürünü / Tapuyu Gönder</text>
-          <text x="200" y="160" text-anchor="middle" font-size="11" fill="#cbd5e1">(Noter / Kasiyer Yok!)</text>
-          <rect x="115" y="204" width="170" height="36" rx="10" fill="#3b82f6" />
-          <text x="200" y="227" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Otomatik &amp; 7/24 Çalışır</text>
-          <rect x="135" y="256" width="130" height="34" rx="8" fill="rgba(0,0,0,0.45)" />
-          <text x="200" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">🎁 Çıktı Hazır</text>
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left box: Bitcoin -->
+          <rect x="20" y="36" width="164" height="256" rx="18" fill="rgba(245,158,11,0.16)" stroke="#fbbf24" stroke-width="2" />
+          <text x="102" y="72" text-anchor="middle" font-size="28">🧮</text>
+          <text x="102" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#fef08a">Bitcoin</text>
+          <text x="102" y="122" text-anchor="middle" font-size="11.5" fill="#fde68a">Hesap Makinesi</text>
+          <line x1="42" y1="140" x2="162" y2="140" stroke="rgba(255,255,255,0.2)" />
+          <text x="102" y="172" text-anchor="middle" font-size="12" fill="#fff">• Değer Transferi</text>
+          <text x="102" y="200" text-anchor="middle" font-size="12" fill="#fff">• Dijital Altın</text>
+          <text x="102" y="228" text-anchor="middle" font-size="12" fill="#fff">• Maksimum Sadelik</text>
+          <text x="102" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Tek Amaçlı</text>
+
+          <!-- Arrow -->
+          <path d="M190 164 L228 164" stroke="#a5b4fc" stroke-width="3.5" class="flow" />
+
+          <!-- Right box: Ethereum -->
+          <rect x="234" y="36" width="166" height="256" rx="18" fill="rgba(99,102,241,0.24)" stroke="#818cf8" stroke-width="2.5" />
+          <text x="317" y="72" text-anchor="middle" font-size="28">💻</text>
+          <text x="317" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#c7d2fe">Ethereum</text>
+          <text x="317" y="122" text-anchor="middle" font-size="11.5" fill="#a5b4fc">Küresel Bilgisayar</text>
+          <line x1="256" y1="140" x2="378" y2="140" stroke="rgba(255,255,255,0.2)" />
+          <text x="317" y="172" text-anchor="middle" font-size="12" fill="#fff">• Akıllı Sözleşmeler</text>
+          <text x="317" y="200" text-anchor="middle" font-size="12" fill="#fff">• DeFi • NFT • DAO</text>
+          <text x="317" y="228" text-anchor="middle" font-size="12" fill="#fff">• EVM &amp; Solidity</text>
+          <text x="317" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">Programlanabilir</text>
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 5: CÜZDANLAR & BORSALAR -->
-    <section class="slide bg-5" data-note="Coinler USB'nin veya telefonun içinde değil, blokzincirde durur; cüzdan sadece o kasanın anahtarıdır! 12/24 kelimenin asla fotoğrafı çekilmez.">
+    <!-- SLAYT 7: ÖLÇEKLENME KRİZİ & LAYER-2 -->
+    <section class="slide bg-7" data-note="Viyadük analojisini mutlaka çizerek/işaret ederek anlat: Ana yolu (L1) fazla genişletirsen merkeziyetsizlik bozulur (node çalıştırmak zorlaşır). Bunun yerine üste hızlı ekspres viyadükler (L2) kurulup özet ana yola yazılır.">
       <div class="left">
-        <span class="badge">4. Bölüm • 20 Dakika</span>
-        <h2>"Peki Bu Meret Nerede Duruyor?" Cüzdan &amp; Borsa</h2>
+        <span class="badge">2. Tur • 16–20 dk • Modüler Ölçeklenme</span>
+        <h2>Ölçeklenme Krizi ve Ethereum Neden L2'lere Bölündü?</h2>
         <ul class="bullets">
-          <li><strong>Borsalar (Paribu, BtcTurk, Binance):</strong> Bir döviz bürosu gibidir; kendi kişisel kasanız değildir.</li>
-          <li><strong>Sıcak vs. Soğuk Cüzdan:</strong> Mobil uygulamalar günlük cep cüzdanı; USB benzeri donanımlar çevrimdışı çelik kasadır.</li>
-          <li><strong>Altın Kural:</strong> <em>"Not your keys, not your coins"</em> — 12/24 kelimelik kurtarma ifadesi (Seed Phrase) hayati önemdedir.</li>
+          <li><strong>Ağ Tıkanması &amp; Gas Fee:</strong> Herkes aynı küresel bilgisayarı kullanınca blok alanı doldu; basit bir transferin ücreti onlarca dolara fırladı.</li>
+          <li><strong>Layer-2 (Katman-2) Çözümü:</strong> Ethereum güvenliğinden ve merkeziyetsizliğinden ödün vermemek için yükü <strong>Arbitrum, Optimism, Base</strong> gibi L2 ağlarına böldü.</li>
+          <li><strong>Viyadük Analojisi:</strong> Ana yolu (L1) sonsuz genişletmek yerine, üstüne hızlı <em>ekspres viyadükler (L2)</em> inşa edip işlemleri orada topluca işleyip ana ağa kriptografik özet yazmak.</li>
         </ul>
       </div>
       <div class="right">
-        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- L2 Express Viaducts -->
+          <text x="210" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">LAYER-2 EKSPRES VİYADÜKLERİ (HIZLI &amp; UCUZ)</text>
+          <rect x="20" y="48" width="116" height="72" rx="14" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+          <text x="78" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Arbitrum</text>
+          <text x="78" y="102" text-anchor="middle" font-size="10.5" fill="#bae6fd">Toplu İşlem (Rollup)</text>
+
+          <rect x="152" y="48" width="116" height="72" rx="14" fill="rgba(248,113,113,0.22)" stroke="#f87171" stroke-width="2" />
+          <text x="210" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Optimism</text>
+          <text x="210" y="102" text-anchor="middle" font-size="10.5" fill="#fecaca">Toplu İşlem (Rollup)</text>
+
+          <rect x="284" y="48" width="116" height="72" rx="14" fill="rgba(96,165,250,0.24)" stroke="#60a5fa" stroke-width="2" />
+          <text x="342" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Base</text>
+          <text x="342" y="102" text-anchor="middle" font-size="10.5" fill="#dbeafe">Toplu İşlem (Rollup)</text>
+
+          <!-- Batch proof arrows -->
+          <path d="M78 122 L150 202" stroke="#fde047" stroke-width="2.5" class="flow" />
+          <path d="M210 122 L210 202" stroke="#fde047" stroke-width="2.5" class="flow" />
+          <path d="M342 122 L270 202" stroke="#fde047" stroke-width="2.5" class="flow" />
+          <rect x="118" y="148" width="184" height="30" rx="8" fill="rgba(15,23,42,0.8)" stroke="#fde047" />
+          <text x="210" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">📦 Sıkıştırılmış Özet + Kanıt</text>
+
+          <!-- L1 Main Highway -->
+          <rect x="24" y="206" width="372" height="106" rx="18" fill="rgba(99,102,241,0.28)" stroke="#a5b4fc" stroke-width="2.5" />
+          <text x="210" y="242" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">ETHEREUM LAYER-1 (ANA YOL)</text>
+          <text x="210" y="268" text-anchor="middle" font-size="12" fill="#e0e7ff">Nihai Güvenlik • Merkeziyetsizlik • Kesinleşme (Finality)</text>
+          <text x="210" y="294" text-anchor="middle" font-size="11" fill="#fde047">L2 hızını verir, güvenliği L1'den miras alır</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 8: SOLANA NEDEN ÇIKTI? -->
+    <section class="slide bg-8" data-note="Ethereum'un modüler (L1+L2) mimarisine karşı Solana'nın monolitik felsefesini karşılaştır. Proof of History'yi 'tüm doğrulayıcıların ortak bir kriptografik saat kullanması' olarak özetleyebilirsin.">
+      <div class="left">
+        <span class="badge">2. Tur • 20–23 dk • Monolitik Mimari</span>
+        <h2>Solana Neden Çıktı?</h2>
+        <ul class="bullets">
+          <li><strong>Modüler vs. Monolitik Felsefe:</strong> Ethereum işi katmanlara bölerken Solana <em>"Her şeyi tek bir katmanda ve ışık hızında çözelim"</em> yaklaşımıyla çıktı.</li>
+          <li><strong>Proof of History (PoH) + PoS:</strong> İşlemlere kriptografik zaman damgası vurarak doğrulayıcıların sırayı tartışmadan paralel onay vermesini sağlar.</li>
+          <li><strong>Performans Hedefi:</strong> Saniyede binlerce işlem (TPS), milisaniyeler içinde onay ve <strong>sentin kesirleri</strong> düzeyinde işlem ücreti.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top: Modular -->
+          <rect x="24" y="20" width="372" height="122" rx="16" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.28)" />
+          <text x="210" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">MODÜLER YAKLAŞIM (ETHEREUM + L2)</text>
+          <rect x="44" y="60" width="96" height="30" rx="8" fill="rgba(99,102,241,0.45)" /><text x="92" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L2-A</text>
+          <rect x="162" y="60" width="96" height="30" rx="8" fill="rgba(99,102,241,0.45)" /><text x="210" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L2-B</text>
+          <rect x="280" y="60" width="96" height="30" rx="8" fill="rgba(99,102,241,0.45)" /><text x="328" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L2-C</text>
+          <rect x="44" y="100" width="332" height="28" rx="8" fill="rgba(129,140,248,0.35)" /><text x="210" y="119" text-anchor="middle" font-size="11" font-weight="800" fill="#e0e7ff">Ethereum L1 Güvenlik Katmanı</text>
+
+          <!-- Bottom: Monolithic Solana -->
+          <rect x="24" y="166" width="372" height="152" rx="18" fill="rgba(20,184,166,0.22)" stroke="#2dd4bf" stroke-width="2.5" />
+          <text x="210" y="196" text-anchor="middle" font-size="14" font-weight="900" fill="#99f6e4">⚡ MONOLİTİK YAKLAŞIM (SOLANA)</text>
+          <text x="210" y="220" text-anchor="middle" font-size="11.5" fill="#fff">Tek Birleşik Katman • Proof of History + PoS</text>
+          <rect x="44" y="238" width="102" height="60" rx="12" fill="rgba(0,0,0,0.34)" />
+          <text x="95" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">1.000+ TPS</text>
+          <text x="95" y="284" text-anchor="middle" font-size="10" fill="#ccfbf1">Yüksek Kapasite</text>
+
+          <rect x="159" y="238" width="102" height="60" rx="12" fill="rgba(0,0,0,0.34)" />
+          <text x="210" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#5eead4">~400 ms</text>
+          <text x="210" y="284" text-anchor="middle" font-size="10" fill="#ccfbf1">Blok Süresi</text>
+
+          <rect x="274" y="238" width="102" height="60" rx="12" fill="rgba(0,0,0,0.34)" />
+          <text x="325" y="264" text-anchor="middle" font-size="15" font-weight="900" fill="#a78bfa">&lt; $0.001</text>
+          <text x="325" y="284" text-anchor="middle" font-size="10" fill="#ccfbf1">Sentin Kesri</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 9: MONERO NEDİR? -->
+    <section class="slide bg-9" data-note="1. Tur'daki Satoshi'nin 1.1M BTC'si ve şeffaf defter köprüsüne tam burada geri dön! Bitcoin/Ethereum 'gizli' değil, sadece 'takma adlıdır'. Monero gerçek dijital nakit gizliliği için kriptografi kullanır.">
+      <div class="left">
+        <span class="badge">2. Tur • 23–26 dk • Gizlilik Mimarisi</span>
+        <h2>Monero Nedir? Şeffaflık vs. Gizlilik</h2>
+        <ul class="bullets">
+          <li><strong>1. Tur'a Geri Dönüş:</strong> Bitcoin ve Ethereum tamamen şeffaftır; cüzdan adresini bilen herkes bakiyeni ve tüm işlem geçmişini görebilir (<em>takma adlı / pseudonymous</em>, gizli değil).</li>
+          <li><strong>Monero'nun Amacı:</strong> Fiziksel nakit paranın sahip olduğu gizliliği dijital dünyaya taşımak.</li>
+          <li><strong>Kriptografik Kalkan:</strong> <code>Ring Signatures</code> (göndericiyi gizler), <code>Stealth Addresses</code> (alıcıyı gizler) ve <code>RingCT</code> (tutarı gizler).</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Transparent ledger -->
+          <rect x="24" y="22" width="372" height="122" rx="16" fill="rgba(255,255,255,0.12)" stroke="#fbbf24" stroke-width="1.8" />
+          <text x="210" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fef08a">👁️ ŞEFFAF DEFTER (BITCOIN / ETHEREUM)</text>
+          <rect x="42" y="64" width="336" height="62" rx="10" fill="rgba(0,0,0,0.42)" />
+          <text x="210" y="88" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#fde68a">0x71C...9A2  →  0x4B8...E11</text>
+          <text x="210" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Tutar: 2.50 ETH • Herkese Açık Kayıt</text>
+
+          <!-- Private ledger -->
+          <rect x="24" y="168" width="372" height="148" rx="18" fill="rgba(249,115,22,0.22)" stroke="#fb923c" stroke-width="2.5" />
+          <text x="210" y="196" text-anchor="middle" font-size="13" font-weight="900" fill="#fed7aa">🕶️ GİZLİ DEFTER (MONERO • XMR)</text>
+          <rect x="42" y="212" width="104" height="84" rx="12" fill="rgba(0,0,0,0.45)" />
+          <text x="94" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#fb923c">Gönderici</text>
+          <text x="94" y="264" text-anchor="middle" font-size="10.5" fill="#fff">Ring</text>
+          <text x="94" y="280" text-anchor="middle" font-size="10.5" fill="#fff">Signatures</text>
+
+          <rect x="158" y="212" width="104" height="84" rx="12" fill="rgba(0,0,0,0.45)" />
+          <text x="210" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#fb923c">Alıcı</text>
+          <text x="210" y="264" text-anchor="middle" font-size="10.5" fill="#fff">Stealth</text>
+          <text x="210" y="280" text-anchor="middle" font-size="10.5" fill="#fff">Addresses</text>
+
+          <rect x="274" y="212" width="104" height="84" rx="12" fill="rgba(0,0,0,0.45)" />
+          <text x="326" y="242" text-anchor="middle" font-size="12" font-weight="800" fill="#fb923c">Tutar</text>
+          <text x="326" y="264" text-anchor="middle" font-size="10.5" fill="#fff">RingCT</text>
+          <text x="326" y="280" text-anchor="middle" font-size="10.5" fill="#fde047">[Şifreli]</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 10: KRİPTOGRAFİK KİMLİK & CÜZDANLAR -->
+    <section class="slide bg-10" data-note="En yaygın yanılgıyı düzelt: Coinler MetaMask'ın veya Ledger'ın içinde durmaz, blokzincir defterinde durur! Cüzdan sadece o adresteki varlığı imzalayan anahtar yönetim aracıdır.">
+      <div class="left">
+        <span class="badge">3. Tur • 26–33 dk • Pratik Altyapı</span>
+        <h2>Kriptografik Kimlik &amp; Sıcak/Soğuk Cüzdanlar</h2>
+        <ul class="bullets">
+          <li><strong>Public Key (Cüzdan Adresi):</strong> IBAN numaran gibidir; ödeme almak için herkesle paylaşabilirsin.</li>
+          <li><strong>Private Key &amp; Seed Phrase:</strong> Özel anahtar dijital imzandır; <strong>12/24 kurtarma kelimesi</strong> tüm anahtarları üreten ana şifredir. Kaybedersen müşteri hizmetleri yoktur!</li>
+          <li><strong>Sıcak vs. Soğuk Cüzdan:</strong> <em>Sıcak</em> (MetaMask, Phantom) internete bağlıdır, günlük dApp kullanımı içindir. <em>Soğuk</em> (Ledger, Trezor) özel anahtarı çevrimdışı donanımda izole tutar.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
           <g text-anchor="middle" font-weight="800">
-            <rect x="24" y="24" width="372" height="78" rx="16" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)" />
-            <text x="210" y="56" font-size="16" fill="#fff">🏦 Borsa = Döviz Bürosu</text>
-            <text x="210" y="82" font-size="12" fill="#fecaca">Al-sat için pratik • Anahtar borsada</text>
+            <rect x="24" y="18" width="372" height="66" rx="14" fill="rgba(255,255,255,0.14)" stroke="#93c5fd" />
+            <text x="210" y="45" font-size="14" fill="#93c5fd">📬 Public Key = IBAN (Herkese Açık)</text>
+            <text x="210" y="68" font-family="Consolas, monospace" font-size="11" fill="#fff">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</text>
 
-            <rect x="24" y="122" width="372" height="78" rx="16" fill="rgba(255,255,255,0.16)" stroke="#fde047" />
-            <text x="210" y="154" font-size="16" fill="#fef08a">📱 Sıcak Cüzdan = Cep Cüzdanı</text>
-            <text x="210" y="180" font-size="12" fill="#fff">İnternete bağlı • Günlük kullanım</text>
+            <rect x="24" y="96" width="372" height="72" rx="14" fill="rgba(239,68,68,0.22)" stroke="#fca5a5" stroke-width="2" />
+            <text x="210" y="124" font-size="14" fill="#fef08a">🔑 Private Key &amp; 12/24 Seed Phrase</text>
+            <text x="210" y="148" font-size="11.5" fill="#fecaca">Asla paylaşma • Fotoğraf çekme • Şifremi unuttum yok!</text>
 
-            <rect x="24" y="220" width="372" height="84" rx="16" fill="rgba(16,185,129,0.25)" stroke="#34d399" stroke-width="2.5" />
-            <text x="210" y="254" font-size="17" fill="#a7f3d0">🔐 Soğuk Cüzdan = Çelik Kasa</text>
-            <text x="210" y="280" font-size="12" fill="#fff">Çevrimdışı USB Donanım + Kâğıtta 12/24 Kelime</text>
+            <rect x="24" y="188" width="176" height="132" rx="16" fill="rgba(255,255,255,0.13)" stroke="#fde047" />
+            <text x="112" y="220" font-size="24">📱</text>
+            <text x="112" y="248" font-size="14" fill="#fef08a">Sıcak Cüzdan</text>
+            <text x="112" y="270" font-size="11" fill="#fff">MetaMask • Phantom</text>
+            <text x="112" y="294" font-size="10.5" fill="#cbd5e1">İnternete bağlı • Pratik</text>
+
+            <rect x="220" y="188" width="176" height="132" rx="16" fill="rgba(16,185,129,0.24)" stroke="#34d399" stroke-width="2" />
+            <text x="308" y="220" font-size="24">🔐</text>
+            <text x="308" y="248" font-size="14" fill="#a7f3d0">Soğuk Cüzdan</text>
+            <text x="308" y="270" font-size="11" fill="#fff">Ledger • Trezor</text>
+            <text x="308" y="294" font-size="10.5" fill="#d1fae5">Çevrimdışı • Çelik Kasa</text>
           </g>
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 6: GÜVENLİK & RİSK -->
-    <section class="slide bg-6" data-note="Telegram/WhatsApp 'tüyo' gruplarına dikkat çek. Borçla veya acil ihtiyaç parasıyla asla işlem yapılmaması gerektiğini net vurgula.">
+    <!-- SLAYT 11: CEX VS. DEX -->
+    <section class="slide bg-11" data-note="CEX'i banka şubesi/döviz bürosu, DEX'i ise doğrudan akıllı sözleşmeye bağlanıp likidite havuzu üzerinden takas yaptığın açık protokol olarak karşılaştır. 'Not your keys, not your coins' ilkesini vurgula.">
       <div class="left">
-        <span class="badge">5. Bölüm • 15–20 Dakika</span>
-        <h2>Dolandırıcılıklar, Oynaklık ve Risk Psikolojisi</h2>
+        <span class="badge">3. Tur • 33–37 dk • Takas Mimarisi</span>
+        <h2>Merkezi Borsa (CEX) vs. Merkeziyetsiz Borsa (DEX)</h2>
         <ul class="bullets">
-          <li><strong>Klasik Tuzaklar:</strong> Sahte airdrop'lar, "1 gönder 2 al" yalanı, Telegram/WhatsApp grupları ve sahte borsa linkleri (Phishing).</li>
-          <li><strong>Volatilite Gerçeği:</strong> %200 yükselebildiği gibi %50–70 de düşebilir.</li>
-          <li><strong>FOMO &amp; DYOR:</strong> Fırsatı kaçırma paniğiyle alma; kendi araştırmanı yap. <strong>Borçla asla işlem yapma!</strong></li>
+          <li><strong>CEX (Binance, Paribu vb.):</strong> Banka mantığıyla çalışır; kimlik doğrulaması (KYC) gerekir. Kullanımı kolaydır ancak varlıkların özel anahtarı borsadadır (<em>"Not your keys, not your coins"</em>).</li>
+          <li><strong>DEX (Uniswap, Jupiter vb.):</strong> Aracı şirket, üyelik veya hesap açma yoktur. Kendi cüzdanını doğrudan akıllı sözleşmeye bağlarsın.</li>
+          <li><strong>Likidite Havuzları (AMM):</strong> DEX'lerde alıcı-satıcı eşleştiren merkezi emir defteri yerine, akıllı sözleşme havuzları üzerinden 7/24 eşler arası (P2P) takas yapılır.</li>
         </ul>
       </div>
       <div class="right">
-        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
-          <text x="210" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#fef08a">⚠️ RİSK &amp; TUZAK RADARI</text>
-          <polyline points="35,230 95,120 145,210 215,75 280,255 345,140 390,175" fill="none" stroke="#f87171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="215" cy="75" r="10" fill="#fde047" />
-          <text x="215" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">FOMO (Tepeden Alma!)</text>
-          <circle cx="280" cy="255" r="10" fill="#f87171" />
-          <text x="280" y="282" text-anchor="middle" font-size="12" font-weight="800" fill="#fecaca">Panik Satışı (%-60)</text>
-          <rect x="45" y="294" width="330" height="28" rx="8" fill="rgba(255,255,255,0.16)" />
-          <text x="210" y="313" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Kural: DYOR + Üzülmeyeceğin Bütçe + Sıfır Borç</text>
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- CEX -->
+          <rect x="20" y="26" width="176" height="284" rx="18" fill="rgba(255,255,255,0.12)" stroke="#fda4af" stroke-width="2" />
+          <text x="108" y="64" text-anchor="middle" font-size="28">🏦</text>
+          <text x="108" y="96" text-anchor="middle" font-size="16" font-weight="900" fill="#fecdd3">CEX</text>
+          <text x="108" y="116" text-anchor="middle" font-size="11" fill="#ffe4e6">Binance • Paribu</text>
+          <line x1="40" y1="134" x2="176" y2="134" stroke="rgba(255,255,255,0.2)" />
+          <text x="108" y="166" text-anchor="middle" font-size="11.5" fill="#fff">✓ KYC &amp; Hesap</text>
+          <text x="108" y="194" text-anchor="middle" font-size="11.5" fill="#fff">✓ Banka / TL Girişi</text>
+          <text x="108" y="222" text-anchor="middle" font-size="11.5" fill="#fda4af">✗ Anahtar Borsada</text>
+          <rect x="36" y="252" width="144" height="38" rx="10" fill="rgba(244,63,94,0.3)" />
+          <text x="108" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Aracılı Güven</text>
+
+          <text x="210" y="174" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">VS</text>
+
+          <!-- DEX -->
+          <rect x="224" y="26" width="176" height="284" rx="18" fill="rgba(168,85,247,0.22)" stroke="#c084fc" stroke-width="2.5" />
+          <text x="312" y="64" text-anchor="middle" font-size="28">🦄</text>
+          <text x="312" y="96" text-anchor="middle" font-size="16" font-weight="900" fill="#e9d5ff">DEX</text>
+          <text x="312" y="116" text-anchor="middle" font-size="11" fill="#f3e8ff">Uniswap • Jupiter</text>
+          <line x1="244" y1="134" x2="380" y2="134" stroke="rgba(255,255,255,0.2)" />
+          <text x="312" y="166" text-anchor="middle" font-size="11.5" fill="#fff">✓ Aracı / KYC Yok</text>
+          <text x="312" y="194" text-anchor="middle" font-size="11.5" fill="#fff">✓ Likidite Havuzu</text>
+          <text x="312" y="222" text-anchor="middle" font-size="11.5" fill="#86efac">✓ Anahtar Sende</text>
+          <rect x="240" y="252" width="144" height="38" rx="10" fill="rgba(168,85,247,0.45)" />
+          <text x="312" y="276" text-anchor="middle" font-size="11" font-weight="800" fill="#fef08a">Doğrudan Kod (P2P)</text>
         </svg>
       </div>
     </section>
 
-    <!-- SLAYT 7: CANLI DEMO & SORU-CEVAP -->
-    <section class="slide bg-7" data-note="Tarayıcıdan Mempool.space veya Etherscan aç! Gelecek 3 kesin soru: Devletler yasaklar mı? Fişi çekilebilir mi? Şimdi alınır mı?">
+    <!-- SLAYT 12: BÜYÜK RESİM - KRİPTO SADECE AL-SAT DEĞİLDİR -->
+    <section class="slide bg-12" data-note="Kriptonun sadece borsa grafiğinden ibaret olmadığını göster: Sui (object-centric + Move + paralelleştirme), DePIN (Filecoin, Arweave), Merkeziyetsiz Sosyal Medya (Farcaster, Lens) ve RWA (tahvil, gayrimenkul, altın tokenizasyonu).">
       <div class="left">
-        <span class="badge">6. Bölüm • 15 Dakika • Final</span>
-        <h2>Canlı Blokzincir Demosu ve Soru-Cevap</h2>
+        <span class="badge">4. Tur • 37–45 dk • Büyük Resim</span>
+        <h2>"Kripto Sadece Al-Sat Değildir"</h2>
         <ul class="bullets">
-          <li><strong>Canlı Gösterim:</strong> <code>Mempool.space</code> veya <code>Etherscan</code> açarak tam şu saniye dünyada yapılan transferleri izliyoruz!</li>
-          <li><strong>En Çok Sorulan 3 Soru:</strong> "Devletler yasaklar mı?", "Bitcoin'in fişi çekilebilir mi?", "Şimdi alınır mı?"</li>
-          <li><strong>Son Söz:</strong> Önce teknolojiyi ve güvenliği öğren; kararı kendi risk bütçenle ver.</li>
+          <li><strong>Yeni Nesil Ağlar (Sui):</strong> Hesap tabanlı yapı yerine <em>nesne tabanlı (object-centric)</em> veri modeli ve <code>Move</code> diliyle oyun ve tüketici uygulamaları için doğal paralelleştirme.</li>
+          <li><strong>Depolama &amp; DePIN:</strong> AWS/Google yerine kullanıcıların boş disk ve donanımlarını paylaştığı ağlar (<code>Filecoin</code>, <code>Arweave</code>, topluluk harita/internet ağları).</li>
+          <li><strong>Merkeziyetsiz Sosyal Medya:</strong> Tek tuşla kapatılamayan, takipçi ve içeriklerini kendi cüzdanında taşıdığın protokoller (<code>Farcaster</code>, <code>Lens</code>).</li>
+          <li><strong>RWA (Gerçek Dünya Varlıkları):</strong> Gayrimenkul, devlet tahvili, altın ve sanatın 7/24 küresel dijital paylara bölünmesi.</li>
         </ul>
       </div>
       <div class="right">
-        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
-          <rect x="28" y="34" width="364" height="252" rx="20" fill="rgba(15,23,42,0.72)" stroke="#38bdf8" stroke-width="2.5" />
-          <circle cx="56" cy="58" r="6" fill="#f87171" /><circle cx="76" cy="58" r="6" fill="#fbbf24" /><circle cx="96" cy="58" r="6" fill="#34d399" />
-          <text x="210" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#7dd3fc">mempool.space — CANLI AĞ</text>
-          <rect x="52" y="92" width="90" height="90" rx="14" fill="#0284c7" class="float" />
-          <text x="97" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Blok #870k</text>
-          <text x="97" y="156" text-anchor="middle" font-size="10" fill="#bae6fd">3.412 İşlem</text>
-          <rect x="165" y="92" width="90" height="90" rx="14" fill="#0ea5e9" />
-          <text x="210" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Sıradaki</text>
-          <text x="210" y="156" text-anchor="middle" font-size="10" fill="#e0f2fe">~10 dk</text>
-          <rect x="278" y="92" width="90" height="90" rx="14" fill="#38bdf8" opacity="0.7" />
-          <text x="323" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Bekleyen</text>
-          <text x="323" y="156" text-anchor="middle" font-size="10" fill="#0f172a">Canlı Akış</text>
-          <text x="210" y="242" text-anchor="middle" font-size="16" font-weight="800" fill="#fef08a">🎤 Sorularınızı Alalım!</text>
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="22" width="184" height="140" rx="16" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+          <text x="110" y="56" text-anchor="middle" font-size="24">💧</text>
+          <text x="110" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#7dd3fc">Sui &amp; Move</text>
+          <text x="110" y="108" text-anchor="middle" font-size="11" fill="#fff">Nesne Tabanlı Model</text>
+          <text x="110" y="128" text-anchor="middle" font-size="10.5" fill="#bae6fd">Yüksek Paralelleştirme</text>
+
+          <rect x="218" y="22" width="184" height="140" rx="16" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="2" />
+          <text x="310" y="56" text-anchor="middle" font-size="24">📡</text>
+          <text x="310" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="#6ee7b7">DePIN &amp; Storage</text>
+          <text x="310" y="108" text-anchor="middle" font-size="11" fill="#fff">Filecoin • Arweave</text>
+          <text x="310" y="128" text-anchor="middle" font-size="10.5" fill="#d1fae5">Dağıtık Fiziksel Altyapı</text>
+
+          <rect x="18" y="178" width="184" height="140" rx="16" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="2" />
+          <text x="110" y="212" text-anchor="middle" font-size="24">💬</text>
+          <text x="110" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#ddd6fe">DeSoc (Sosyal)</text>
+          <text x="110" y="264" text-anchor="middle" font-size="11" fill="#fff">Farcaster • Lens</text>
+          <text x="110" y="284" text-anchor="middle" font-size="10.5" fill="#ede9fe">Taşınabilir Kimlik</text>
+
+          <rect x="218" y="178" width="184" height="140" rx="16" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2" />
+          <text x="310" y="212" text-anchor="middle" font-size="24">🏛️</text>
+          <text x="310" y="240" text-anchor="middle" font-size="14" font-weight="900" fill="#fef08a">RWA Tokenizasyon</text>
+          <text x="310" y="264" text-anchor="middle" font-size="11" fill="#fff">Tahvil • Altın • Emlak</text>
+          <text x="310" y="284" text-anchor="middle" font-size="10.5" fill="#fef3c7">7/24 Küresel Erişim</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 13: SORU - CEVAP VE KAPANIŞ -->
+    <section class="slide bg-13" data-note="Katılımcı sorularını al. Eğer aynı etkinlik serisinde 2 saatlik uygulamalı atölye (cüzdan kurulumu, testnet işlemi, akıllı sözleşme inceleme vb.) varsa salondakileri davet ederek kapanışı yap.">
+      <div class="left">
+        <span class="badge">5. Tur • 45–50 dk • Kapanış</span>
+        <h2>Soru – Cevap &amp; Sıradaki Adım</h2>
+        <p class="lead">2008'den bugüne kripto ekosistemi; sadece bir para deneyi değil, dağıtık sistemler ve kriptografi mühendisliğinin en canlı laboratuvarı.</p>
+        <ul class="bullets">
+          <li><strong>🎤 Sorularınızı Alalım:</strong> Mimari, güvenlik, ölçeklenme veya kariyer/geliştirme üzerine merak ettiğiniz her şey.</li>
+          <li><strong>🛠️ 2 Saatlik Derinlemesine Atölye Daveti:</strong> Teoriden pratiğe geçip kendi cüzdanımızı, testnet işlemlerimizi ve akıllı sözleşmeleri uygulamalı inceleyelim.</li>
+        </ul>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="34" width="364" height="270" rx="22" fill="rgba(15,23,42,0.68)" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="210" y="102" text-anchor="middle" font-size="48" class="float">🎤</text>
+          <text x="210" y="156" text-anchor="middle" font-size="24" font-weight="900" fill="#fef08a">Sorularınızı Alalım!</text>
+          <text x="210" y="192" text-anchor="middle" font-size="13" fill="#e0f2fe">IEEE • Kripto Ekosisteminin Evrimi ve Mimarisi</text>
+          <rect x="64" y="224" width="292" height="50" rx="12" fill="rgba(56,189,248,0.22)" stroke="#7dd3fc" />
+          <text x="210" y="254" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🛠️ 2 Saatlik Derinlemesine Atölyede Görüşmek Üzere</text>
         </svg>
       </div>
     </section>
@@ -350,7 +660,7 @@
   <div class="controls">
     <a href="../index.html" class="ctrl-btn">← Ana Sayfa</a>
     <button class="ctrl-btn" id="prevBtn" type="button">◀ Önceki</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 13</span>
     <button class="ctrl-btn" id="nextBtn" type="button">Sonraki ▶</button>
     <button class="ctrl-btn" id="noteBtn" type="button">🎤 Not (N)</button>
     <button class="ctrl-btn" id="fsBtn" type="button">⛶ Tam Ekran (F)</button>
@@ -386,6 +696,23 @@
       if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
     });
     render();
+
+    // Fetch live BTC price to display real-time value of Satoshi's ~1.1M BTC
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+      .then(r => r.json())
+      .then(data => {
+        const price = data?.bitcoin?.usd;
+        if (!price) return;
+        const billions = ((1100000 * price) / 1e9).toFixed(1);
+        const usdEl = document.getElementById("satoshiUsd");
+        const hintEl = document.getElementById("btcPriceHint");
+        if (usdEl) usdEl.textContent = `≈ $${billions} Milyar (Canlı Değer)`;
+        if (hintEl) hintEl.textContent = `1 BTC ≈ $${price.toLocaleString("en-US")} • Canlı piyasa verisi`;
+      })
+      .catch(() => {
+        const usdEl = document.getElementById("satoshiUsd");
+        if (usdEl) usdEl.textContent = "≈ $100+ Milyar (Güncel Değer)";
+      });
   </script>
 </body>
 </html>
