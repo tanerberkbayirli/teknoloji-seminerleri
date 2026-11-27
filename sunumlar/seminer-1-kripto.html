@@ -205,15 +205,50 @@
     .ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
     .counter { font-size: 0.86rem; font-weight: 800; padding: 0 8px; color: #fde68a; }
 
-    .note-drawer {
-      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(14px);
-      width: min(860px, 92vw);
-      background: rgba(15, 23, 42, 0.95); border: 1px solid #fbbf24;
-      color: #fef3c7; padding: 14px 20px; border-radius: 14px;
-      font-size: 0.92rem; line-height: 1.5; z-index: 45;
-      opacity: 0; pointer-events: none; transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Bottom-left Info / Speech Script Button */
+    .info-btn {
+      position: fixed; bottom: 20px; left: 22px; z-index: 55;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #fef08a;
+      font-family: Georgia, serif; font-style: italic; font-weight: 800; font-size: 1.15rem;
+      cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .note-drawer.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .info-btn:hover, .info-btn.active {
+      background: rgba(245, 158, 11, 0.28);
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.38);
+    }
+
+    .note-drawer {
+      position: fixed; bottom: 72px; left: 22px;
+      width: min(640px, calc(100vw - 44px));
+      max-height: 46vh; overflow-y: auto;
+      background: rgba(11, 15, 26, 0.95);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #f8fafc; padding: 16px 20px; border-radius: 16px;
+      font-size: 0.93rem; line-height: 1.62; z-index: 52;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      opacity: 0; pointer-events: none;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .note-drawer.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .note-drawer .note-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fde68a; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .note-close {
+      background: none; border: none; color: #94a3b8; font-size: 1.1rem; cursor: pointer; padding: 0 4px;
+    }
+    .note-close:hover { color: #fff; }
 
     @media (max-width: 900px) {
       .slide { grid-template-columns: 1fr; padding: 24px 22px 84px; overflow-y: auto; }
@@ -227,7 +262,7 @@
 
   <div class="deck" id="deck">
     <!-- SLAYT 1: KAPAK -->
-    <section class="slide bg-1 active" data-note="IEEE mühendislik ve teknoloji öğrencilerine özel 45–50 dakikalık teknik ve mimari odaklı seminer. Başta kısa bir çerçeve çiz: Bu sunum fiyat tahmini değil, kriptografi ve dağıtık sistemler tarihinin canlı bir okumasıdır.">
+    <section class="slide bg-1 active" data-note="Merhaba arkadaşlar. Bugün burada kripto ekosistemini grafikler, fiyat tahminleri ya da 'hangi coin yükselir' muhabbeti üzerinden değil; doğrudan bir mühendislik ve dağıtık sistemler problemi olarak ele alacağız. Sıfırdan başlayacağız ama yüzeysellikte kalmayacağız. Önümüzdeki 45-50 dakikada 2008 krizindeki o ilk kıvılcımdan başlayıp Bitcoin'in mimarisine, Ethereum'un neden katmanlara bölündüğüne, Solana ve Monero'nun farklı yaklaşımlarına, kendi anahtarlarımızı nasıl yöneteceğimize ve işin 'al-sat' dışındaki gerçek dünyasına kadar büyük resmi tamamlayacağız.">
       <div class="left">
         <h1>Kripto Ekosisteminin Evrimi ve Mimarisi</h1>
         <p class="lead">Sıfırdan başlayan mühendislik ve teknoloji öğrencileri için: 2008 krizinden Bitcoin'e, Ethereum ve L2'lerden Solana, Monero, Sui ve DePIN'e kadar büyük mimari yolculuk.</p>
@@ -261,7 +296,7 @@
     </section>
 
     <!-- SLAYT 2: 2008 KRİZİ VE GÜVEN PROBLEMİ -->
-    <section class="slide bg-2" data-note="2008 küresel finansal krizini sadece ekonomik bir kriz değil, 'merkezi kurumlara duyulan güvenin çöküşü' olarak çerçevele. The Times manşetinin bizzat Genesis Block'a kazınmış olması, Bitcoin'in neden var olduğunun en net zaman damgasıdır.">
+    <section class="slide bg-2" data-note="Hikâyeyi anlamak için 2008 yılına gitmemiz gerekiyor. Küresel finans krizi patladığında 'batamayacak kadar büyük' denilen dev bankalar tek tek çöktü ve devletler halkın vergileriyle bu bankaları kurtardı. İşte tam o atmosferde, kimliği hâlâ bilinmeyen Satoshi Nakamoto 3 Ocak 2009'da Bitcoin ağını başlattı. Sağdaki ekranda gördüğünüz şey sıradan bir gazete kupürü değil; Bitcoin'in ilk bloğunun, yani Genesis Block'un ham verisinin içine bizzat kazınmış bir mesaj: 'The Times, 3 Ocak 2009: Şansölye bankalar için ikinci kurtarma paketinin eşiğinde.' Satoshi burada bize şunu soruyor: Finansal sistemdeki güveni insanlara ve kurumlara değil, doğrulanabilir koda ve matematiğe emanet edebilir miyiz?">
       <div class="left">
         <span class="badge">1. Tur • 0–2 dk • Paradigma Değişimi</span>
         <h2>2008 Krizi ve Güven Problemi</h2>
@@ -294,7 +329,7 @@
     </section>
 
     <!-- SLAYT 3: MİT YIKIMI - ÇİFT HARCAMA PROBLEMİ -->
-    <section class="slide bg-3" data-note="Satoshi dijital parayı icat etmedi — 80'lerden beri DigiCash, Bit Gold, Hashcash vardı. Asıl çözülemeyen bilgisayar bilimi problemi 'Double-Spending' (Çift Harcama) idi: Merkezi sunucu olmadan kopyalanmayı nasıl önlersin?">
+    <section class="slide bg-3" data-note="Burada dışarıda çok yanlış bilinen bir efsaneyi yıkarak başlayalım: Satoshi Nakamoto 'dijital para' fikrini icat etmedi. 1980'lerden beri David Chaum'un DigiCash'i, Adam Back'in Hashcash'i, Nick Szabo'nun Bit Gold'u vardı. Ama hepsinin ortak bir zayıf noktası vardı: Hepsi merkezi bir sunucuya bağlıydı; sunucunun fişini çektiğiniz an para da yok oluyordu. Peki merkezi bir banka olmadan dijital para neden yapılamıyordu? Çünkü bilgisayar biliminde dijital bir dosya—mesela bir MP3 ya da PDF—sonsuz kez kopyalanabilir. Ekrandaki şemada gördüğünüz gibi, elimdeki 1 dijital coini kopyalayıp aynı anda hem Ali'ye hem Ayşe'ye göndermemi engelleyecek merkezi bir otorite yoksa ne olur? İşte buna Çift Harcama (Double-Spending) Problemi deniyor. Satoshi'nin çözdüğü tek ve asıl problem tam olarak buydu.">
       <div class="left">
         <span class="badge">1. Tur • 2–4 dk • Bilgisayar Bilimi Problemi</span>
         <h2>Mit Yıkımı: Dijital Para Zaten Vardı!</h2>
@@ -333,7 +368,7 @@
     </section>
 
     <!-- SLAYT 4: BLOKZİNCİR MİMARİSİ & PROOF OF WORK -->
-    <section class="slide bg-4" data-note="Satoshi mevcut parçaları (hash zinciri, P2P ağ, Proof of Work) tek bir mimaride birleştirdi. Tüm düğümler defterin kopyasını tutar; geçmişi değiştirmek için tüm ağın hesaplama gücünü aşman gerekir.">
+    <section class="slide bg-4" data-note="Satoshi bu problemi mevcut kriptografik araçları dahiyane bir mimaride birleştirerek çözdü. İlk olarak işlemleri bloklara paketledi ve her bloğun içine bir önceki bloğun SHA-256 özetini (hash) koydu. Yani geçmişteki tek bir bloğun içindeki tek bir biti bile değiştirirseniz, ondan sonraki tüm zincirin matematiği bozuluyor. İkinci olarak bu defteri tek bir sunucuda tutmak yerine dünyadaki binlerce düğüme (node) dağıttı. Üçüncü ve en kritik parça ise Proof of Work, yani madencilik. Ağda kimin yeni blok yazacağına oy çokluğuyla değil, harcanan gerçek fiziksel enerji ve hesaplama gücüyle karar veriliyor. Böylece geçmişi değiştirmeye çalışmak ekonomik olarak imkânsız hale geliyor ve banka olmadan mutabakat sağlanıyor.">
       <div class="left">
         <span class="badge">1. Tur • 4–8 dk • Mimari Çözüm</span>
         <h2>Çözüm: Blokzincir &amp; Proof of Work</h2>
@@ -385,7 +420,7 @@
     </section>
 
     <!-- SLAYT 5: İLK GÜNLER & DOKUNULMAYAN 1.1 MİLYON BTC -->
-    <section class="slide bg-5" data-note="İlk yıl ağda kimse olmadığı için Satoshi tek başına madencilik yaparak ağı erken %51 saldırılarından korudu. Köprü detayı kritik: Blokzincir şeffaf olduğu için Patoshi Pattern'i görebiliyoruz — bunu 2. Tur'da Monero'ya bağlayacağız!">
+    <section class="slide bg-5" data-note="2009 yılında ağ ilk ayağa kalktığında ortada ne borsalar vardı ne de binlerce madenci. Ağın saldırılara açık olduğu o ilk dönemde sistemi ayakta tutmak ve dışarıdan gelebilecek erken saldırılardan korumak için Satoshi ilk yıl neredeyse tek başına madencilik yaptı. Blok üretim desenindeki o karakteristik izden—literatürde buna Patoshi Pattern diyoruz—Satoshi'nin o dönem yaklaşık 1.1 milyon Bitcoin kazdığını biliyoruz. Ekranda gördüğünüz gibi bu bugün devasa bir servet yapıyor. Ama asıl çarpıcı olan şu: 2009'dan bugüne bu cüzdanlardan tek bir satoshi bile hareket etmedi. Burada cebinize koymanızı istediğim kritik bir detay var: Kimliği gizli birinin 1.1 milyon BTC'si olduğunu nasıl biliyoruz? Çünkü blokzincir tamamen şeffaf. Bunu aklınızda tutun, birazdan Monero'da buraya geri döneceğiz.">
       <div class="left">
         <span class="badge">1. Tur • 8–12 dk • Şeffaflık Köprüsü</span>
         <h2>İlk Günler ve Dokunulmayan 1.1 Milyon BTC</h2>
@@ -425,7 +460,7 @@
     </section>
 
     <!-- SLAYT 6: ETHEREUM NEDEN ÇIKTI? -->
-    <section class="slide bg-6" data-note="Mühendislik öğrencileri için en net benzetme: Bitcoin tek amaçlı bir 'hesap makinesi' (sadece değer transferi); Ethereum ise üzerinde Turing-complete kod çalışan 'küresel bir bilgisayar' (EVM + Akıllı Sözleşmeler).">
+    <section class="slide bg-6" data-note="Bitcoin 2009'dan 2015'e kadar rüştünü ispatladı ama bir sınırı vardı: Bitcoin çok sağlam bir hesap makinesi gibiydi; tek bir işi mükemmel yapıyordu, o da değer transferi. 2015'te Vitalik Buterin çıktı ve dedi ki: 'Bu merkeziyetsiz ve sansüre dayanıklı yapının üzerine sadece para transferi değil, çalışan kod da koyalım.' İşte Ethereum böyle doğdu. Akıllı Sözleşmeler (Smart Contracts) sayesinde blokzincir, üzerinde herkesin uygulama geliştirebildiği küresel bir bilgisayara, yani Ethereum Sanal Makinesi'ne (EVM) dönüştü. Bugün duyduğunuz DeFi, NFT, DAO gibi kavramların tamamı bu programlanabilirlik sayesinde ortaya çıktı.">
       <div class="left">
         <span class="badge">2. Tur • 12–16 dk • Bitcoin Sonrası Çağ</span>
         <h2>Ethereum Neden Çıktı?</h2>
@@ -466,7 +501,7 @@
     </section>
 
     <!-- SLAYT 7: ÖLÇEKLENME KRİZİ & LAYER-2 -->
-    <section class="slide bg-7" data-note="Viyadük analojisini mutlaka çizerek/işaret ederek anlat: Ana yolu (L1) fazla genişletirsen merkeziyetsizlik bozulur (node çalıştırmak zorlaşır). Bunun yerine üste hızlı ekspres viyadükler (L2) kurulup özet ana yola yazılır.">
+    <section class="slide bg-7" data-note="Tabii küresel bir bilgisayar kurup herkesi davet edince ortaya klasik bir mühendislik problemi çıktı: Ölçeklenebilirlik. Ağ doldu, blok alanı yetmedi ve basit bir işlemin maliyeti (Gas Fee) onlarca dolara fırladı. Ethereum'un önünde iki yol vardı: Ya donanım gereksinimlerini aşırı artırıp merkeziyetsizlikten vazgeçecekti ya da modüler bir mimariye geçecekti. İkinciyi seçti ve Layer-2 çözümlerine bölündü. Bunu ekrandaki gibi bir otoyol ve viyadük analojisiyle düşünün: Ana yolu (Ethereum L1) sonsuz genişletemiyorsanız, üstüne Arbitrum, Optimism, Base gibi hızlı ekspres viyadükler kurarsınız. Binlerce işlem bu L2'lerde milisaniyeler içinde ve çok ucuza işlenir; ardından sadece sıkıştırılmış kriptografik özeti ana yola, yani Ethereum L1'e yazılır. Böylece L2 hızı verirken güvenliği L1'den miras alır.">
       <div class="left">
         <span class="badge">2. Tur • 16–20 dk • Modüler Ölçeklenme</span>
         <h2>Ölçeklenme Krizi ve Ethereum Neden L2'lere Bölündü?</h2>
@@ -509,7 +544,7 @@
     </section>
 
     <!-- SLAYT 8: SOLANA NEDEN ÇIKTI? -->
-    <section class="slide bg-8" data-note="Ethereum'un modüler (L1+L2) mimarisine karşı Solana'nın monolitik felsefesini karşılaştır. Proof of History'yi 'tüm doğrulayıcıların ortak bir kriptografik saat kullanması' olarak özetleyebilirsin.">
+    <section class="slide bg-8" data-note="Ethereum 'işi katmanlara bölelim' derken, karşı taraftan bambaşka bir mühendislik felsefesi geldi: Solana. Solana dedi ki: 'Kullanıcıyı katmanlar ve köprülerle uğraştırmayalım; her şeyi tek bir birleşik katmanda (monolitik) ve ışık hızında çözelim.' Bunu yapabilmek için mimariye Proof of History adını verdikleri kriptografik bir saat eklediler. İşlemler ağa girdiği anda zaman damgası yediği için doğrulayıcılar işlemlerin sırasını tartışmadan paralel onay verebiliyor. Sonuçta saniyede binlerce işlem, yaklaşık 400 milisaniye blok süresi ve sentin kesirleri düzeyinde maliyetle çalışan yüksek performanslı bir yapı ortaya çıktı.">
       <div class="left">
         <span class="badge">2. Tur • 20–23 dk • Monolitik Mimari</span>
         <h2>Solana Neden Çıktı?</h2>
@@ -549,7 +584,7 @@
     </section>
 
     <!-- SLAYT 9: MONERO NEDİR? -->
-    <section class="slide bg-9" data-note="1. Tur'daki Satoshi'nin 1.1M BTC'si ve şeffaf defter köprüsüne tam burada geri dön! Bitcoin/Ethereum 'gizli' değil, sadece 'takma adlıdır'. Monero gerçek dijital nakit gizliliği için kriptografi kullanır.">
+    <section class="slide bg-9" data-note="Şimdi 5. slaytta bıraktığımız o köprüye geri dönelim. Dışarıda insanların çoğu kripto paraların 'tamamen gizli ve takip edilemez' olduğunu sanır. Oysa Bitcoin ve Ethereum tamamen şeffaftır; sadece gerçek isminiz yerine 0x71C... gibi bir cüzdan adresiniz vardır. Adresiniz bir kez kimliğinizle eşleşirse tüm geçmişiniz herkesin önündedir. İşte Monero, fiziksel nakit paranın gizliliğini dijital dünyaya taşımak için çıktı. Ekrandaki üç kriptografik kalkanı kullanır: Ring Signatures ile göndericiyi bir grubun içine gizler, Stealth Addresses ile alıcı için tek kullanımlık gizli adresler üretir ve RingCT ile transfer tutarını şifreler. Kısacası blokzincirde ne kimin gönderdiği, ne kimin aldığı ne de ne kadar gönderildiği görünür.">
       <div class="left">
         <span class="badge">2. Tur • 23–26 dk • Gizlilik Mimarisi</span>
         <h2>Monero Nedir? Şeffaflık vs. Gizlilik</h2>
@@ -590,7 +625,7 @@
     </section>
 
     <!-- SLAYT 10: KRİPTOGRAFİK KİMLİK & CÜZDANLAR -->
-    <section class="slide bg-10" data-note="En yaygın yanılgıyı düzelt: Coinler MetaMask'ın veya Ledger'ın içinde durmaz, blokzincir defterinde durur! Cüzdan sadece o adresteki varlığı imzalayan anahtar yönetim aracıdır.">
+    <section class="slide bg-10" data-note="Gelelim işin pratik mutfağına. Önce en büyük teknik yanılgıyı düzeltelim: Kripto paralarınız telefonunuzdaki MetaMask'ın ya da cebinizdeki Ledger'ın içinde durmaz; hepsi blokzincir defterinde durur. Cüzdan dediğimiz şey sadece o adresteki varlığı yönetmenizi sağlayan anahtar aracıdır. Burada üç temel kavram var: Public Key sizin IBAN numaranızdır, herkesle paylaşırsınız. Private Key sizin dijital imzanızdır. 12 veya 24 kelimelik Seed Phrase ise tüm anahtarlarınızı üreten ana şifredir. Burada banka müşteri hizmetleri veya 'şifremi unuttum' butonu yoktur; kelimeleri kaybederseniz varlıklar sonsuza dek kilitlenir. Günlük uygulamalar için internete bağlı sıcak cüzdanları, yüksek tutarları uzun vadeli korumak içinse özel anahtarı internetten tamamen izole tutan soğuk cüzdanları kullanırız.">
       <div class="left">
         <span class="badge">3. Tur • 26–33 dk • Pratik Altyapı</span>
         <h2>Kriptografik Kimlik &amp; Sıcak/Soğuk Cüzdanlar</h2>
@@ -628,7 +663,7 @@
     </section>
 
     <!-- SLAYT 11: CEX VS. DEX -->
-    <section class="slide bg-11" data-note="CEX'i banka şubesi/döviz bürosu, DEX'i ise doğrudan akıllı sözleşmeye bağlanıp likidite havuzu üzerinden takas yaptığın açık protokol olarak karşılaştır. 'Not your keys, not your coins' ilkesini vurgula.">
+    <section class="slide bg-11" data-note="Peki bu varlıkları nasıl alıp satıyoruz? Karşımızda iki farklı mimari var. Soldaki CEX—yani Binance, Paribu gibi merkezi borsalar—geleneksel banka mantığıyla çalışır. Kimlik doğrulaması (KYC) yaparsınız, TL yatırıp çekebilirsiniz ama teknik olarak varlıkların özel anahtarı borsanın cüzdanındadır. Kriptonun meşhur bir sözü vardır: 'Not your keys, not your coins' — anahtar sende değilse coin de senin değildir. Sağdaki DEX—yani Uniswap veya Jupiter gibi merkeziyetsiz borsalar—ise ortada bir şirket, üyelik ya da emir defteri olmadan çalışır. Kendi cüzdanını doğrudan akıllı sözleşmeye bağlarsın ve likidite havuzları üzerinden 7/24 eşler arası (P2P) takas yaparsın.">
       <div class="left">
         <span class="badge">3. Tur • 33–37 dk • Takas Mimarisi</span>
         <h2>Merkezi Borsa (CEX) vs. Merkeziyetsiz Borsa (DEX)</h2>
@@ -670,7 +705,7 @@
     </section>
 
     <!-- SLAYT 12: BÜYÜK RESİM - KRİPTO SADECE AL-SAT DEĞİLDİR -->
-    <section class="slide bg-12" data-note="Kriptonun sadece borsa grafiğinden ibaret olmadığını göster: Sui (object-centric + Move + paralelleştirme), DePIN (Filecoin, Arweave), Merkeziyetsiz Sosyal Medya (Farcaster, Lens) ve RWA (tahvil, gayrimenkul, altın tokenizasyonu).">
+    <section class="slide bg-12" data-note="Sunumu kapatırken kafanızdaki çerçeveyi biraz daha genişletmek istiyorum. Kripto ekosistemi sadece borsa ekranındaki yeşil-kırmızı mumlardan ibaret değil. Teknoloji dört ana kolda hızla evriliyor: Birincisi, Sui gibi yeni nesil ağlar; klasik hesap tabanlı yapı yerine nesne tabanlı (object-centric) veri modeli ve Move dili kullanarak oyun ve yüksek hacimli uygulamalar için doğal paralelleştirme sunuyor. İkincisi DePIN ve merkeziyetsiz depolama; verilerimizi dev teknoloji şirketlerinin sunucuları yerine Filecoin ve Arweave gibi dağıtık ağlarda tutuyoruz. Üçüncüsü merkeziyetsiz sosyal medya; Farcaster ve Lens gibi protokollerde takipçi kitleniz bir şirketin insafına değil, kendi cüzdanınıza bağlı. Dördüncüsü ise RWA; yani devlet tahvili, altın ve gayrimenkul gibi gerçek dünya varlıklarının blokzincir üzerinde 7/24 alınıp satılabilir dijital paylara dönüşmesi.">
       <div class="left">
         <span class="badge">4. Tur • 37–45 dk • Büyük Resim</span>
         <h2>"Kripto Sadece Al-Sat Değildir"</h2>
@@ -719,7 +754,7 @@
     </section>
 
     <!-- SLAYT 13: SORU - CEVAP VE KAPANIŞ -->
-    <section class="slide bg-13" data-note="Katılımcı sorularını al. Eğer aynı etkinlik serisinde 2 saatlik uygulamalı atölye (cüzdan kurulumu, testnet işlemi, akıllı sözleşme inceleme vb.) varsa salondakileri davet ederek kapanışı yap.">
+    <section class="slide bg-13" data-note="Özetle 2008'de basit bir çift harcama problemini çözmek için başlayan bu yolculuk, bugün dağıtık sistemler, kriptografi ve oyun teorisinin birleştiği devasa bir mühendislik laboratuvarına dönüştü. Şimdi hem anlattığımız mimariler hem güvenlik hem de bu alanda geliştirici olarak nereden başlanabileceği üzerine sorularınızı alabilirim.">
       <div class="left">
         <span class="badge">5. Tur • 45–50 dk • Kapanış</span>
         <h2>Soru – Cevap &amp; Sıradaki Adım</h2>
@@ -740,6 +775,7 @@
     </section>
   </div>
 
+  <button class="info-btn" id="infoBtn" type="button" title="Konuşma Metni (i / N)" aria-label="Konuşma Metni">i</button>
   <div class="note-drawer" id="noteDrawer"></div>
 
   <div class="controls">
@@ -747,7 +783,6 @@
     <button class="ctrl-btn" id="prevBtn" type="button">◀ Önceki</button>
     <span class="counter" id="counter">1 / 13</span>
     <button class="ctrl-btn" id="nextBtn" type="button">Sonraki ▶</button>
-    <button class="ctrl-btn" id="noteBtn" type="button">🎤 Not (N)</button>
     <button class="ctrl-btn" id="fsBtn" type="button">⛶ Tam Ekran (F)</button>
   </div>
 
@@ -795,10 +830,18 @@
       ["#38bdf8", "#627eea", "#2563eb"], // 13: Closing Blue
     ];
 
+    const infoBtn = document.getElementById("infoBtn");
+
+    function toggleNotes() {
+      const open = noteDrawer.classList.toggle("open");
+      infoBtn.classList.toggle("active", open);
+    }
+
     function updateMeta() {
       counter.textContent = `${idx + 1} / ${slides.length}`;
       prog.style.width = `${((idx + 1) / slides.length) * 100}%`;
-      noteDrawer.innerHTML = `<strong>🎤 Konuşmacı Notu:</strong> ${slides[idx].dataset.note || ""}`;
+      noteDrawer.innerHTML = `<div class="note-head"><span>🎤 Konuşma Metni — Slayt ${idx + 1} / ${slides.length}</span><button class="note-close" type="button" aria-label="Kapat">×</button></div><div>${slides[idx].dataset.note || ""}</div>`;
+      noteDrawer.querySelector(".note-close").onclick = toggleNotes;
       const pal = orbPalettes[idx] || orbPalettes[0];
       orbEls.forEach((el, i) => { if (pal[i]) el.style.background = pal[i]; });
     }
@@ -817,7 +860,7 @@
 
     document.getElementById("nextBtn").onclick = next;
     document.getElementById("prevBtn").onclick = prev;
-    document.getElementById("noteBtn").onclick = () => noteDrawer.classList.toggle("open");
+    infoBtn.onclick = toggleNotes;
     document.getElementById("fsBtn").onclick = () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen();
       else document.exitFullscreen();
@@ -825,7 +868,8 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
       if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
-      if (e.key.toLowerCase() === "n") noteDrawer.classList.toggle("open");
+      if (e.key.toLowerCase() === "n" || e.key.toLowerCase() === "i") toggleNotes();
+      if (e.key === "Escape" && noteDrawer.classList.contains("open")) toggleNotes();
       if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
     });
     updateMeta();
